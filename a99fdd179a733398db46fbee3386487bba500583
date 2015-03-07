@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_420738ca",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "Well, the idea is that if you have a subnet_id, then you have ip-address. Otherwise you will not get subnet-id. Neutron (north of us) helps with this...but, I get your point...it is good idea",
+      "parentUuid": "9a80dd14_7edce373",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_9ee5173a",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 2
@@ -155,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_c26968bf",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "Oh well - may be in the next iteration. Are you OK with that?",
+      "parentUuid": "9a80dd14_521f135b",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_729df758",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -166,6 +202,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "Using names would explain why there is no {1} in this string.",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_e2ad8cea",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "you got it...with names or without names :-)\nIt is all about substitution.....",
+      "parentUuid": "9a80dd14_729df758",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -189,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_82c850a9",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "good catch...will fix it",
+      "parentUuid": "9a80dd14_9e0197b1",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_1263db42",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -200,6 +272,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "This is not very readable. You are looping through all the commands and passing all the format string values to each command. But each command uses only one format string value.\n\nConsider removing the loop or adding a comment describing why all the string values are passed to each command.",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_27a89676",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "The criteria is not that each command uses one parameter - we may add more commands later which may use more parameters - hence the loop is needed and all the parameters need to be passed. Each command uses what ever it needs to use",
+      "parentUuid": "9a80dd14_1263db42",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -223,6 +313,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_47b82ac8",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "same answer as above",
+      "parentUuid": "9a80dd14_9256eb5a",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_d24ce3ca",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -234,6 +342,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "ditto",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_67bd2eb7",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "same answer",
+      "parentUuid": "9a80dd14_d24ce3ca",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -257,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_a7b3a6e7",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "same answer",
+      "parentUuid": "9a80dd14_f249e7b7",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_72ec1790",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -268,6 +412,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "Doc string is missing. Can you describe what this method does?",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_07d9d221",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "all commands run from dicts - which dict to pick? This method figures out based upon the configuration.",
+      "parentUuid": "9a80dd14_72ec1790",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -291,6 +453,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_c7409aa7",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "No reason, it could split at any place - but, needs to be split into two lines.",
+      "parentUuid": "9a80dd14_d29143f2",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_b2af6f29",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -302,6 +482,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "loop comment applies here as well",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_074712bd",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "same answer applies here as well :-)",
+      "parentUuid": "9a80dd14_b2af6f29",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -325,6 +523,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_870a2277",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "In VARP config, we use router ID (which is computed from the highest IP address space) otherwise, we use gateway IP address.",
+      "parentUuid": "9a80dd14_b2768fd5",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_1234bbfa",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -336,6 +552,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "loop comment applies here",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_c727ba10",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "Same answer applies here as well",
+      "parentUuid": "9a80dd14_1234bbfa",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -359,6 +593,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_c70dfa3f",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "Route domain - router create needs it - it is random number",
+      "parentUuid": "9a80dd14_920eeb39",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_357c4983",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -370,6 +622,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "Can you add a comment here saying that its ok to fail on one MLAG peer?",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_07047216",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "sure...",
+      "parentUuid": "9a80dd14_357c4983",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -393,6 +663,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_4201f803",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "sure..",
+      "parentUuid": "9a80dd14_75a961de",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_952895e3",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -404,6 +692,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "This is not required as mlag_peer_failed is initialized to False.",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_821e905d",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "It is actually needed - think of a case where first peer passed and the second failed. Moreover, it is harmless.",
+      "parentUuid": "9a80dd14_952895e3",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -427,6 +733,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_e2382cd5",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "yes - agree \n\nI did some harmless consolidation - but, I chose to defer this for now.",
+      "parentUuid": "9a80dd14_15cae51a",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_9504154b",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -438,6 +762,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "Doc strings.",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_424f386b",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "Sure. I usually do not put doc string on helper function - but, it is a good idea anyway",
+      "parentUuid": "9a80dd14_9504154b",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -461,6 +803,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_a25ab427",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "9a80dd14_d5fa0d42",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_1598251b",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -472,6 +832,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "Doc strings.",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_c242483d",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "9a80dd14_1598251b",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -495,6 +873,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_e23f4cb2",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "9a80dd14_359d290c",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_958b35c2",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -506,6 +902,24 @@
       "writtenOn": "2015-03-06T18:56:46Z",
       "side": 1,
       "message": "Doc strings.",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_427658a5",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-03-07T00:20:52Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "9a80dd14_958b35c2",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
