@@ -191,6 +191,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_7024cf0c",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2015-03-09T20:38:29Z",
+      "side": 1,
+      "message": "Sure",
+      "parentUuid": "9a80dd14_c26968bf",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_729df758",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -290,6 +308,24 @@
       "side": 1,
       "message": "The criteria is not that each command uses one parameter - we may add more commands later which may use more parameters - hence the loop is needed and all the parameters need to be passed. Each command uses what ever it needs to use",
       "parentUuid": "9a80dd14_1263db42",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_5070ab0a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2015-03-09T20:38:29Z",
+      "side": 1,
+      "message": "Yeah, it was not apparent. Maybe add a comment on the behaviour?",
+      "parentUuid": "9a80dd14_27a89676",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -605,6 +641,24 @@
       "side": 1,
       "message": "Route domain - router create needs it - it is random number",
       "parentUuid": "9a80dd14_920eeb39",
+      "revId": "a99fdd179a733398db46fbee3386487bba500583",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_3001776a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2015-03-09T20:38:29Z",
+      "side": 1,
+      "message": "Sorry, I was referring to 6553. I am assuming you meant 65536? And also can you add a comment as to why its required?",
+      "parentUuid": "9a80dd14_c70dfa3f",
       "revId": "a99fdd179a733398db46fbee3386487bba500583",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
