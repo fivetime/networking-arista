@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a50d1a3_f31ac4c5",
+        "filename": "setup.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2015-08-01T03:07:43Z",
+      "side": 1,
+      "message": "What\u0027s going on here?",
+      "revId": "f8968088fae7b0fccef400201858132a3768e7d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_33682c21",
+        "filename": "setup.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2015-08-01T03:07:43Z",
+      "side": 1,
+      "message": "Extra whitespace does not matter, but it does stick out rather prominently in gerrit reviews.",
+      "revId": "f8968088fae7b0fccef400201858132a3768e7d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
