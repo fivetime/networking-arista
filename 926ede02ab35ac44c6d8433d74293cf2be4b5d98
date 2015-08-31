@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_65bf6861",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2015-08-31T18:10:24Z",
+      "side": 0,
+      "message": "A similar check is required here as well",
+      "revId": "926ede02ab35ac44c6d8433d74293cf2be4b5d98",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
