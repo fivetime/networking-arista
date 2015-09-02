@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_ef175752",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-02T21:37:29Z",
+      "side": 1,
+      "message": "What happens if you do not connect to master? \nShould we not bail out?",
+      "revId": "2d3a50f79d8799da86a69963c718ac79074e127f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
