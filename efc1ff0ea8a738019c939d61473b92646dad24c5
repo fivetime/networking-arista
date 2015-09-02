@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_0f15eb99",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-02T21:35:00Z",
+      "side": 1,
+      "message": "This is not really error - I would not log an error message - I would say something like trying another HA member. Actually, you are logging it as warning - but, calling it an error in the message - I would tone it down",
+      "revId": "efc1ff0ea8a738019c939d61473b92646dad24c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_af82bfc6",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-02T21:35:00Z",
+      "side": 1,
+      "message": "This may be a place to log an error message - saying no CVX instance is available",
+      "revId": "efc1ff0ea8a738019c939d61473b92646dad24c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
