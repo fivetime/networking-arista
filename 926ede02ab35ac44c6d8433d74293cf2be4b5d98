@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_c80af225",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-30T23:06:57Z",
+      "side": 0,
+      "message": "This probably will break the backward compatibility - you may want to carry a flag or some status",
+      "revId": "926ede02ab35ac44c6d8433d74293cf2be4b5d98",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

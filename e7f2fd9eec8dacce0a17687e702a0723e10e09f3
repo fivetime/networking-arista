@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_48d90256",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-30T23:06:57Z",
+      "side": 1,
+      "message": "Please use full region command here.",
+      "revId": "e7f2fd9eec8dacce0a17687e702a0723e10e09f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_68dac618",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-30T23:06:57Z",
+      "side": 1,
+      "message": "Do you really need this here?",
+      "revId": "e7f2fd9eec8dacce0a17687e702a0723e10e09f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_0359ad34",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-30T23:06:57Z",
+      "side": 1,
+      "message": "Here, when you send a sync end, you could send the command to clear the config entry for the sync command.",
+      "revId": "e7f2fd9eec8dacce0a17687e702a0723e10e09f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
