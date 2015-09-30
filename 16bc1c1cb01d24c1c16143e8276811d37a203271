@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_c31e550b",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2015-09-30T23:32:30Z",
+      "side": 1,
+      "message": "Please take this out - this is redundant",
+      "revId": "16bc1c1cb01d24c1c16143e8276811d37a203271",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
