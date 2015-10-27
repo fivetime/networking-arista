@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a26ad4f_391ac76f",
+        "filename": "networking_arista/db/migration/alembic_migrations/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2015-10-27T07:28:18Z",
+      "side": 1,
+      "message": "You should use Arista here (applies to other files in this change too).",
+      "revId": "a2bcc87791ed08a0a1e71c4c67bb28d719503356",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a26ad4f_96988a6c",
+        "filename": "networking_arista/db/migration/alembic_migrations/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2015-10-27T07:28:18Z",
+      "side": 1,
+      "message": "You need a table for this project\u0027s migration versions. See [1] where ODL_VERSION_TABLE is defined and used. You need to create ARISTA_VERSION_TABLE for this env.\n\n- [1] https://review.openstack.org/#/c/226437/3/networking_odl/db/migration/alembic_migrations/env.py",
+      "revId": "a2bcc87791ed08a0a1e71c4c67bb28d719503356",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a26ad4f_f61c5e79",
+        "filename": "networking_arista/db/migration/alembic_migrations/script.py.mako",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2015-10-27T07:28:18Z",
+      "side": 1,
+      "message": "This file is a template for generating alembic revision scripts, so this line should be:\n\n # Copyright ${create_date.year} \u003cPUT YOUR NAME/COMPANY HERE\u003e \n\n(Once a revision is generated, the date will be replaced by mako and the developer should put their name/company after it.)",
+      "revId": "a2bcc87791ed08a0a1e71c4c67bb28d719503356",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a26ad4f_3948875b",
+        "filename": "networking_arista/db/migration/alembic_migrations/versions/liberty/contract/47036dc8697a_initial_db_version_contract.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2015-10-27T07:28:18Z",
+      "side": 1,
+      "message": "This number should match revision on line 26.",
+      "revId": "a2bcc87791ed08a0a1e71c4c67bb28d719503356",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a26ad4f_b97257ac",
+        "filename": "networking_arista/db/migration/alembic_migrations/versions/liberty/expand/1c6993ce7db0_initial_db_version_expand.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2015-10-27T07:28:18Z",
+      "side": 1,
+      "message": "This number should match the revision on line 26.",
+      "revId": "a2bcc87791ed08a0a1e71c4c67bb28d719503356",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
