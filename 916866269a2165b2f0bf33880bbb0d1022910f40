@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a740942_fc7be7f2",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-09T06:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a740942_51c78463",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_71ec00bb",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-09T06:44:19Z",
       "side": 1,
       "message": "Should we do this once at the initialization time? \nIs there a reason to do it here on every invocation?",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_5c1a3bc7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-09T06:59:55Z",
+      "side": 1,
+      "message": "We\u0027re re-creating the list each time, placing the last known EOS master first so that in the general case, we execute the command once and verify that it still is the master. \n\nIn the event that there has been a switchover, we\u0027ll iterate over the list and find the new master. \n\nSo, we can not do this just once during initialization.",
+      "parentUuid": "7a740942_71ec00bb",
       "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
