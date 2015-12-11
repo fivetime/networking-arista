@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a740942_d332f50f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-11T18:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a740942_79447773",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_045626d2",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7a740942_76120f59",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-11T18:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a740942_045626d2",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_0435c6d8",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-12-10T21:42:15Z",
       "side": 1,
       "message": "Should we log a message here?",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_96553bc3",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-11T18:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a740942_0435c6d8",
       "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7a740942_96fbfb7a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-11T18:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a740942_046dc697",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_71ec00bb",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -140,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "7a740942_d62c2304",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-11T18:35:49Z",
+      "side": 1,
+      "message": "Updated to read configuration one time at init and then re-use that list here.",
+      "parentUuid": "7a740942_5c1a3bc7",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_64ab6ad7",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -151,6 +241,24 @@
       "writtenOn": "2015-12-10T21:42:15Z",
       "side": 1,
       "message": "Since you are using this message to match with the results - it may be better to define it as a constant - so that no body can accidentally break it.",
+      "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_d67ae3f0",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2015-12-11T18:35:49Z",
+      "side": 1,
+      "message": "This is just a message that\u0027s logged and is not used to identify/ match with any results (that was an earlier one, which I\u0027ve defined as a global string based on your earlier comment).",
+      "parentUuid": "7a740942_64ab6ad7",
       "revId": "916866269a2165b2f0bf33880bbb0d1022910f40",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
