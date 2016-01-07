@@ -16,6 +16,24 @@
       "revId": "0cdbe92f62413deb701fcdd9a3f31b7d6b688a62",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69d971_95e1359d",
+        "filename": "networking_arista/db/migration/alembic_migrations/versions/HEADS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6524
+      },
+      "writtenOn": "2016-01-07T19:35:23Z",
+      "side": 1,
+      "message": "One for the contract branch and one for the expand branch.",
+      "parentUuid": "fa69d971_b5c9d95c",
+      "revId": "0cdbe92f62413deb701fcdd9a3f31b7d6b688a62",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
