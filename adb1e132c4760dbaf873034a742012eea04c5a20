@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da6ed579_e082db93",
+        "filename": "requirements.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 9656
+      },
+      "writtenOn": "2016-01-13T15:59:36Z",
+      "side": 1,
+      "message": "you should use version requirement that would align with neutron kilo dependency:\n\noslo.config\u003c1.10.0,\u003e\u003d1.9.3 # Apache-2.0",
+      "revId": "adb1e132c4760dbaf873034a742012eea04c5a20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
