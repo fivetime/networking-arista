@@ -16,6 +16,24 @@
       "revId": "adb1e132c4760dbaf873034a742012eea04c5a20",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_1b744266",
+        "filename": "requirements.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-01-13T16:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da6ed579_e082db93",
+      "revId": "adb1e132c4760dbaf873034a742012eea04c5a20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
