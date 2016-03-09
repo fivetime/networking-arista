@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aef4532_eb4b5985",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 9656
+      },
+      "writtenOn": "2016-03-09T17:54:01Z",
+      "side": 1,
+      "message": "You change defaults. It\u0027s not allowed in stable branches.",
+      "revId": "b6fb349027fb41877e3254483ae4e350b74775ae",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_8b53b538",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 9656
+      },
+      "writtenOn": "2016-03-09T17:54:01Z",
+      "side": 1,
+      "message": "Does that reflect the default from jsonrpclib? It should.",
+      "revId": "b6fb349027fb41877e3254483ae4e350b74775ae",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_060cbc39",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 9656
+      },
+      "writtenOn": "2016-03-09T17:54:01Z",
+      "side": 1,
+      "message": "ideally, that dep would go into requirements file. But I see that neutron/liberty already pulls that for you.\n\nNow, that would not be an issue if that requests library would be used in core neutron code. But it\u0027s only in contrail and oneconvergence plugins, so in theory packagers could skip the dependency [as well as the plugins]. And that would mean you put a new dependency onto them if they want to continue using your liberty branch. Which is not allowed by stable policy.",
+      "revId": "b6fb349027fb41877e3254483ae4e350b74775ae",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
