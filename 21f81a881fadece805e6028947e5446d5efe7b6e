@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_e9d1a558",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-03-17T22:17:30Z",
+      "side": 1,
+      "message": "Log informational message for troubleshooting",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
