@@ -1,0 +1,571 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa0719c6_9243d412",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Should we make port_id the key in this dict?",
+      "range": {
+        "startLine": 303,
+        "startChar": 13,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_a1e9ae82",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "This should get significantly cleaner once host commands are under region config mode.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_21959edd",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "This will be under the \u0027show openstack config region \u003cregionName\u003e\u0027 command once hosts are moved under region.",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_01a7ba4f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Should we do some error checking to ensure that profile contains switch_id and port_id?",
+      "range": {
+        "startLine": 316,
+        "startChar": 16,
+        "endLine": 317,
+        "endChar": 59
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_a16ecefe",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Reminder to remove this.",
+      "range": {
+        "startLine": 321,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 42
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_51402134",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "This is going to cause problems if they try to boot a baremetal on an old version of CVX. We should change this to:\n\ninstance_type \u003d \u0027virtual\u0027\nif vnic_type \u003d\u003d portbindings.VNIC_BAREMETAL:\n    if not self.cli_commands[\u0027baremetal\u0027]:\n         LOG.warning(_LW(\"Baremetal instances are not supported on this version of EOS\") )\n         return\n   instance_type \u003d \u0027baremetal\u0027\n\ncmds \u003d [\u0027tenant %s\u0027 % tenant_id ]\nif self.cli_commands[\u0027baremetal\u0027]:\n   cmds.append(\u0027instance id %s hostid %s type %s\u0027 % (vm_id, host, instance_type))\nelse:\n   cmds.append(\u0027vm id %s hostid %s\u0027 % (vm_id, host))",
+      "range": {
+        "startLine": 337,
+        "startChar": 8,
+        "endLine": 343,
+        "endChar": 38
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_614b1688",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "We\u0027re eventually not going to unconditionally want to create a native VLAN port. We should discuss how we can support adding allowed VLANs to the baremetal\u0027s trunk port.",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_34559bf9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "We need to check if there are any baremetal hosts for this instance that need to be deleted as a result of this port delete somewhere in this function.",
+      "range": {
+        "startLine": 369,
+        "startChar": 3,
+        "endLine": 371,
+        "endChar": 47
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_2108fe2b",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Can we check for type virtual (or whatever it\u0027s called) here? There will be presumably be other VNIC_TYPEs in the future.",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_9e9ac86c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "See above comment about issues with old version of EOS, try something like\n:\ninstance_type \u003d \u0027virtual\u0027\nif vnic_type \u003d\u003d portbindings.VNIC_BAREMETAL:\n    if not self.cli_commands[\u0027baremetal\u0027]:\n         LOG.warning(_LW(\"Baremetal instances are not supported on this version of EOS\") )\n         return\n   instance_type \u003d \u0027baremetal\u0027\ncmds \u003d [\u0027tenant %s\u0027 % tenant_id ]\nif self.cli_commands[\u0027baremetal\u0027]:\n   cmds.append(\u0027instance id %s hostid %s type %s\u0027 % (vm_id, host, instance_type))\nelse:\n   cmds.append(\u0027vm id %s hostid %s\u0027 % (vm_id, host))\n\ncmds.extend([\u0027no port id %s\u0027 % port_id,\n               \u0027exit\u0027,\n               \u0027exit\u0027])",
+      "range": {
+        "startLine": 383,
+        "startChar": 12,
+        "endLine": 393,
+        "endChar": 27
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_f319bd7a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Reminder to remove this.",
+      "range": {
+        "startLine": 398,
+        "startChar": 16,
+        "endLine": 399,
+        "endChar": 75
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_91ed99b9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "You already have code in the sync method to delete hosts. Let\u0027s keep deleting instances and hosts separate, and remove this snippet from here.",
+      "range": {
+        "startLine": 540,
+        "startChar": 15,
+        "endLine": 544,
+        "endChar": 71
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_74e9d3e5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Delete this",
+      "range": {
+        "startLine": 644,
+        "startChar": 11,
+        "endLine": 645,
+        "endChar": 48
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_74d0b31f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Can you use more descriptive names? What is p? What is hp?",
+      "range": {
+        "startLine": 648,
+        "startChar": 16,
+        "endLine": 648,
+        "endChar": 38
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_69f77cf5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Again, should we do any error checking on local_link_info?",
+      "range": {
+        "startLine": 660,
+        "startChar": 20,
+        "endLine": 661,
+        "endChar": 62
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_c9de886c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Reminder to remove this.",
+      "range": {
+        "startLine": 663,
+        "startChar": 16,
+        "endLine": 668,
+        "endChar": 72
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_94710747",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "This is only needed for the delete, see comment below and get rid of this.",
+      "range": {
+        "startLine": 670,
+        "startChar": 16,
+        "endLine": 671,
+        "endChar": 48
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_3480fbf6",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Why delete hosts here and in the main sync thread? Get rid of this.",
+      "range": {
+        "startLine": 681,
+        "startChar": 12,
+        "endLine": 681,
+        "endChar": 65
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_29cbc41f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Just call this delete_baremetal_hosts_bulk for consistency.",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_944467b7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "We should do a check for hosts to update, rather than relying on vms to update to figure out which hosts to update/delete since it\u0027s possible to delete a host or instance from CVX or Neutron without deleting the associated host/instance",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_297d84e7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Can you call this something more descriptive? Maybe ports_to_create",
+      "range": {
+        "startLine": 1067,
+        "startChar": 16,
+        "endLine": 1067,
+        "endChar": 33
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_c96e882e",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "bm_ports_to_create",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_81ebcaaf",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "hp \u003d host_port?",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_b2b37809",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Why not take a set difference between the set of host_ids on eos and the set that we provisioned then delete all those in the difference? Saves having to loop through everything in bm_port_profiles. Something like:\n\ndb_hosts \u003d frozenset( [ hp[\u0027host_id\u0027] for hp in bm_port_profiles ] )\nhosts_to_delete \u003d db_hosts.difference( frozenset( eos_bm_hosts.keys() ) )\nself.delete_baremetal_hosts_bulk( hosts_to_delete)\n\nAdditionally, you could move this further up in the function to where we do the other deletes.",
+      "range": {
+        "startLine": 1090,
+        "startChar": 8,
+        "endLine": 1095,
+        "endChar": 73
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_b2aa5883",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "nit: the case changes are weird here, can you go all lowercase?",
+      "range": {
+        "startLine": 211,
+        "startChar": 36,
+        "endLine": 211,
+        "endChar": 60
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_56197787",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "missing the word store/save, also weird case changes again",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_d60d873f",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-03-24T01:43:34Z",
+      "side": 1,
+      "message": "Missing word save or store and case changes",
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
