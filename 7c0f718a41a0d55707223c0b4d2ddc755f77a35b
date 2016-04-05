@@ -1249,6 +1249,30 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_e86e31c8",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-04-05T00:04:56Z",
+      "side": 1,
+      "message": "How can tenant_id in if block be None? \nBased on the logic in this function, the tenant_id in the if block cannot be None as network_id and tenant_id both are check in the if statement, otherwise I\u0027m missing something.",
+      "parentUuid": "ba0121b8_05f2ce99",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 55
+      },
+      "revId": "7c0f718a41a0d55707223c0b4d2ddc755f77a35b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa0719c6_d60d873f",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 7
