@@ -16,6 +16,75 @@
       "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_bc95a489",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-08T18:48:42Z",
+      "side": 1,
+      "message": "Ideally, it should not hit this code path if resource-pool CLI option is not available. However agree in general for log message where ever possible",
+      "parentUuid": "1af94dfe_e9d1a558",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_95cc2136",
+        "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-08T18:48:42Z",
+      "side": 1,
+      "message": "I see two issues with this: \n1) We should not have a separate sync timer for this\n2) If we have to have it, this should be moved to config file",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_b51a057b",
+        "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-08T18:48:42Z",
+      "side": 1,
+      "message": "Do you need to call this here? If yes, you may want put check_vlan_type_driver_commands() into the check_cli_commands() to keep things simple",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_d00a271f",
+        "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-08T18:48:42Z",
+      "side": 1,
+      "message": "Do we really need this? We should look at tying it with the main sync loop",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
