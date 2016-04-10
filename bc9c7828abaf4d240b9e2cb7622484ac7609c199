@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_3dbe9cff",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-04-10T00:08:13Z",
+      "side": 1,
+      "message": "Can you clarify this line\u0027s importance (after raising exception) ?",
+      "range": {
+        "startLine": 308,
+        "startChar": 16,
+        "endLine": 308,
+        "endChar": 28
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_6b0d0037",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-04-10T00:08:13Z",
+      "side": 1,
+      "message": "Adding the same question that I raised before  patch 9, in case it is missed:\n\n\u003d\u003d\u003d\u003d\n\u003e Sukhdev Kapur\n\u003e Apr 3 4:19 PM\n\u003e The intent here is that if end up with tenant_id None (which happens in HA router\n\u003e case), then use the tenant ID from the context.\n\n\n\u003e Nader Lahouti\n\u003e Apr 4 5:04 PM\n\u003e How can tenant_id in if block be None? \n\u003e Based on the logic in this function, the tenant_id in the if block cannot be None\n\u003e as network_id and tenant_id both are checked in the if statement, otherwise I\u0027m \n\u003e missing something.",
+      "range": {
+        "startLine": 311,
+        "startChar": 16,
+        "endLine": 311,
+        "endChar": 19
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_dd64c0e6",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-04-10T00:08:13Z",
+      "side": 1,
+      "message": "Is the intention to create 10 vms? \nIf so, in this for statement there will be only  9 VMs.",
+      "range": {
+        "startLine": 456,
+        "startChar": 21,
+        "endLine": 456,
+        "endChar": 38
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_1d5f580f",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-04-10T00:08:13Z",
+      "side": 1,
+      "message": "Similar to previous comment, \nnum_ports_per_vm \u003d 2 may be confusing if the intention is to create only one port per VM. Because this loop only creates 1 port per VM.",
+      "range": {
+        "startLine": 463,
+        "startChar": 27,
+        "endLine": 463,
+        "endChar": 53
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_7d81344d",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-04-10T00:08:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 591,
+        "startChar": 19,
+        "endLine": 591,
+        "endChar": 24
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_5d86f065",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-04-10T00:08:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 602,
+        "startChar": 70,
+        "endLine": 602,
+        "endChar": 77
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
