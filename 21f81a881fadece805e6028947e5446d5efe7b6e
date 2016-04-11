@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5a18252c_d85c11f0",
+        "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-11T22:31:16Z",
+      "side": 1,
+      "message": "I created a separate sync timer so that the VLAN type driver can operate without the ML2 driver. (More on this above.)\n\nI initially put it here because the config file was still in neutron in Kilo, and I forgot to move it while moving the patch to master. I\u0027ll move it there now.",
+      "parentUuid": "9a061dce_95cc2136",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_b51a057b",
         "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
         "patchSetId": 1
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a18252c_78c85d75",
+        "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-11T22:31:16Z",
+      "side": 1,
+      "message": "As of the current state of the RPC wrapper, no this isn\u0027t strictly necessary, but if I removed this, it\u0027d be pretty easy to make a small change to the RPC wrapper and break the VLAN type driver. Since this is a standard part of the RPC setup, it seems prudent to keep it here. \n\nThe reason I don\u0027t want to put check_vlan_type_driver_commands into check_cli_commands is to keep them separate so that they can each operate standalone - if a user saw a message in their logs saying that the Arista VLAN type driver is not supported when they haven\u0027t configured the VLAN type driver, they might get confused.",
+      "parentUuid": "9a061dce_b51a057b",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_d00a271f",
         "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
         "patchSetId": 1
@@ -82,6 +118,24 @@
       "writtenOn": "2016-04-08T18:48:42Z",
       "side": 1,
       "message": "Do we really need this? We should look at tying it with the main sync loop",
+      "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_58aac171",
+        "filename": "networking_arista/ml2/drivers/type_arista_vlan.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-11T22:31:16Z",
+      "side": 1,
+      "message": "The intention is to allow the VLAN type driver to operate without enabling the ML2 driver and vice versa. Integrating this into the main loop makes it unnecessarily complicated to operate either one without the other as it would require that the sync thread to check flags to determine what is enabled. Further, a user might want to synchronize VLANs more or less often than ML2 info and separating the sync threads makes that possible.",
+      "parentUuid": "9a061dce_d00a271f",
       "revId": "21f81a881fadece805e6028947e5446d5efe7b6e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
