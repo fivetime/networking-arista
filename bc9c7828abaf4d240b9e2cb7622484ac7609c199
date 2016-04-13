@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5a18252c_0fe9b0e6",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "Can you combine this into \u0027if vnic_type \u003d\u003d portbindings.VNIX_BAREMETAL and not self._baremetal_supported():\u0027? It\u0027ll make it a little cleaner since neither has an \u0027else\u0027 condition.",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_3dbe9cff",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -18,6 +41,282 @@
         "startChar": 16,
         "endLine": 308,
         "endChar": 28
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_2faaac70",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "Expanding on Nader\u0027s comment on the False return value in the case of an exception, couldn\u0027t we get rid of the if statement here, and simply call self._baremetal_support_check(vnic_type). If it fails, it\u0027ll throw an error, halting execution and if it passes, execution of plug_host_into_network will continue.",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 18
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_af0d1c39",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 334,
+        "startChar": 47,
+        "endLine": 334,
+        "endChar": 53
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_2fd8ec1c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "See above",
+      "range": {
+        "startLine": 406,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 18
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_d5abcad4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "Can you add a comment explaining why we need to go through the ports and filter out the virtual ports for baremetal instances.",
+      "range": {
+        "startLine": 578,
+        "startChar": 11,
+        "endLine": 578,
+        "endChar": 48
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_632cbc02",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "Python doesn\u0027t support deleting from a list while iterating over it. This can throw an exception or result in the wrong element being deleted if the delete case is hit. You either need to iterate over a copy of vm[\u0027ports\u0027], do a list comprehension or set a do not create flag in the port.",
+      "range": {
+        "startLine": 599,
+        "startChar": 12,
+        "endLine": 605,
+        "endChar": 26
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_1548a25a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "Can you be more specific with this comment? Eg. \"Now we are left with only the ports that we need to provision, having filtered out virtual ports from baremetal instances\"",
+      "range": {
+        "startLine": 607,
+        "startChar": 50,
+        "endLine": 607,
+        "endChar": 70
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_e3c56c8e",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "This is all bm_hosts in neutron. If we\u0027re going to use this to figure out what to delete on cvx, we should also use it to figure out what to create on cvx. Using one set for deleting and another set with reference to our db for creating is going to get us in trouble.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 12,
+        "endLine": 1053,
+        "endChar": 77
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_588c0f35",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "You can do the inverse of this to get bm_hosts_to_update:\n\nbm_hosts_to_update \u003d (db_bm_hosts.difference(frozenset(eos_bm_hosts_key_set)))\n\nThis should significantly cleanup the lower part of the sync.",
+      "range": {
+        "startLine": 1079,
+        "startChar": 12,
+        "endLine": 1080,
+        "endChar": 72
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_f84cfb43",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "Why start the try here? Shouldn\u0027t it only wrap the RPC calls? (And not the filtering?)",
+      "range": {
+        "startLine": 1114,
+        "startChar": 12,
+        "endLine": 1114,
+        "endChar": 16
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_d83bff36",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "I think this comment is inaccurate. You don\u0027t actually do the filtering here, you do it inside create_instance_bulk. And I don\u0027t like the name ports_of_interest since this is actually every port in neutron (and we likely aren\u0027t interested in all of them.) This is pretty confusing, can you cleanup the comment and change the name of variable?",
+      "range": {
+        "startLine": 1115,
+        "startChar": 16,
+        "endLine": 1117,
+        "endChar": 38
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_b85ba386",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "See above comment about finding hosts_to_update. I think you can get rid of this using that.",
+      "range": {
+        "startLine": 1124,
+        "startChar": 16,
+        "endLine": 1134,
+        "endChar": 75
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_383673e6",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this go in db_lib?",
+      "range": {
+        "startLine": 1206,
+        "startChar": 4,
+        "endLine": 1212,
+        "endChar": 63
       },
       "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -59,6 +358,30 @@
       "writtenOn": "2016-04-10T00:08:13Z",
       "side": 1,
       "message": "Is the intention to create 10 vms? \nIf so, in this for statement there will be only  9 VMs.",
+      "range": {
+        "startLine": 456,
+        "startChar": 21,
+        "endLine": 456,
+        "endChar": 38
+      },
+      "revId": "bc9c7828abaf4d240b9e2cb7622484ac7609c199",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a18252c_be642be5",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-04-13T19:25:07Z",
+      "side": 1,
+      "message": "xrange(num_vms) will get you 10, and xrange is more efficient than range.",
+      "parentUuid": "9a061dce_dd64c0e6",
       "range": {
         "startLine": 456,
         "startChar": 21,
