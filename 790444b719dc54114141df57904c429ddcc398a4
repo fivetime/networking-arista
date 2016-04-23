@@ -25,6 +25,54 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_d625b0ae",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-23T00:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a122d0e_33d6b6c3",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 328,
+        "endChar": 31
+      },
+      "revId": "790444b719dc54114141df57904c429ddcc398a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_f6226ca2",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-23T00:25:43Z",
+      "side": 1,
+      "message": "cut-n-paste :-)",
+      "parentUuid": "1a122d0e_33d6b6c3",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 328,
+        "endChar": 31
+      },
+      "revId": "790444b719dc54114141df57904c429ddcc398a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_d3494290",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 2
@@ -48,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_563a40ce",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-23T00:25:43Z",
+      "side": 1,
+      "message": "We could do it either way - returning dict makes this method reusable for other logic down the road",
+      "parentUuid": "1a122d0e_d3494290",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 335,
+        "endChar": 18
+      },
+      "revId": "790444b719dc54114141df57904c429ddcc398a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_f3a1de47",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 2
@@ -59,6 +131,30 @@
       "writtenOn": "2016-04-22T23:53:26Z",
       "side": 1,
       "message": "Put this inside the \u0027if\u0027 statement - it might save us a few db queries.",
+      "range": {
+        "startLine": 168,
+        "startChar": 12,
+        "endLine": 168,
+        "endChar": 68
+      },
+      "revId": "790444b719dc54114141df57904c429ddcc398a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_f6b6ecf7",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-04-23T00:25:43Z",
+      "side": 1,
+      "message": "good point",
+      "parentUuid": "1a122d0e_f3a1de47",
       "range": {
         "startLine": 168,
         "startChar": 12,
