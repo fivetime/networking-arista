@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "dab17558_94945843",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-05-10T20:15:51Z",
+      "side": 1,
+      "message": "Can we rename this? I\u0027m guessing while it\u0027s useful for DVR right now, there\u0027s nothing DVR specific in looking up a port based on port_id, host_id?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_94cd7887",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-05-10T20:15:51Z",
+      "side": 1,
+      "message": "Comment needs update?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_eb56d6d0",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 2
@@ -64,6 +98,23 @@
       "writtenOn": "2016-05-10T04:53:10Z",
       "side": 1,
       "message": "where do you use this method? I did not see it anywhere",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_f44cc4c9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-05-10T20:15:51Z",
+      "side": 1,
+      "message": "Why do we need to sort the list of tenants?",
       "revId": "366599550cd56470735a3efcc38797c4e67270e8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
