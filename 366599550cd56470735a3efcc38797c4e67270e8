@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dab17558_7a127b58",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "Right, you can actually use the original function is_port_provisioned() and set the host_id as optional parameter. If it is specified, then use it for filtering otherwise port_id is used.",
+      "parentUuid": "dab17558_94945843",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_94cd7887",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 2
@@ -104,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "dab17558_e02d1aa9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "Ignore this comment - I see it now.",
+      "parentUuid": "dab17558_01d4db44",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_f44cc4c9",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -121,6 +157,29 @@
     },
     {
       "key": {
+        "uuid": "dab17558_c0ed76b8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "I think this is problematic if there are multiple ports connected one instance /VM\n\nTo deal with this, for baremetal, I had to reorganize the vms to include list of ports.  I have a feeling if you tested it for VMs with multiple ports, this may not work effectively",
+      "range": {
+        "startLine": 1038,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 70
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_262c9501",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 2
@@ -132,6 +191,109 @@
       "writtenOn": "2016-05-10T04:53:10Z",
       "side": 1,
       "message": "should we check the port status at this point? If it not bound, it may be in down status. If this driver gets invoked out of order, can this become problematic?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ba67c3b5",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "See my comment on db_lib file. You can use only one method and pass an optional parameter - \n\nThis is just a nit - otherwise, there is nothing wrong with the logic. It looks just fine",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 78
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_9a8bdfc2",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "see my comment on line 348",
+      "range": {
+        "startLine": 315,
+        "startChar": 28,
+        "endLine": 315,
+        "endChar": 49
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_1a624f3e",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "Any reason you changed the code to look into the context as oppose to port record in the context. \nI am assuming DVR implementation updates the host information directly in the context structure - nova updates through port structure. \nI wonder if they could ever get out of sync?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_651e5c60",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "Are we sure we want to delete the port if it is in down state?",
+      "range": {
+        "startLine": 349,
+        "startChar": 33,
+        "endLine": 349,
+        "endChar": 76
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_e59d2c67",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T21:59:55Z",
+      "side": 1,
+      "message": "see my earlier comment",
       "revId": "366599550cd56470735a3efcc38797c4e67270e8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
