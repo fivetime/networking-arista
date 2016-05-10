@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_eb56d6d0",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T04:53:10Z",
+      "side": 1,
+      "message": "nit: any reason to add blank line?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_81d9eb85",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T04:53:10Z",
+      "side": 1,
+      "message": "set the value for test_region_name",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ebf3769c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T04:53:10Z",
+      "side": 1,
+      "message": "nit: port on a?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_01d4db44",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T04:53:10Z",
+      "side": 1,
+      "message": "where do you use this method? I did not see it anywhere",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_262c9501",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-10T04:53:10Z",
+      "side": 1,
+      "message": "should we check the port status at this point? If it not bound, it may be in down status. If this driver gets invoked out of order, can this become problematic?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
