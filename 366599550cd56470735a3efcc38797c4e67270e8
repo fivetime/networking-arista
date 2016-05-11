@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dab17558_4a7a4078",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "I could see confusion arising about the difference between this and forget_vm_port. Can you either rename this to make that clear, or add host_id as an optional param to forget_vm_port (maybe rename that to forget_port) and filter on host_id if it\u0027s provided?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 34
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_94945843",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 2
@@ -71,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "dab17558_2af6dcf8",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "Can you call this something more descriptive? Something like network_ports",
+      "range": {
+        "startLine": 380,
+        "startChar": 4,
+        "endLine": 380,
+        "endChar": 10
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_81d9eb85",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -88,6 +134,29 @@
     },
     {
       "key": {
+        "uuid": "dab17558_ca6ab080",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "Was this a bad merge resolution? Why are you altering the arista_vlan type driver helpers for DVR? I would think/hope that the two are unrelated. I think you want to put this in check_cli_commands. I think this might also explain your Jenkins failure.",
+      "range": {
+        "startLine": 226,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_ebf3769c",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -99,6 +168,29 @@
       "writtenOn": "2016-05-10T04:53:10Z",
       "side": 1,
       "message": "nit: port on a?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_4a0a407a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "Can you add a comment indicating that we delete the router instance on EOS when no ports remain on the router?",
+      "range": {
+        "startLine": 472,
+        "startChar": 16,
+        "endLine": 472,
+        "endChar": 57
+      },
       "revId": "366599550cd56470735a3efcc38797c4e67270e8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -140,6 +232,52 @@
     },
     {
       "key": {
+        "uuid": "dab17558_4afc0072",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "nit: Can you call this arista_ports for clarity?",
+      "range": {
+        "startLine": 617,
+        "startChar": 53,
+        "endLine": 617,
+        "endChar": 58
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ea0a1489",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "nit: Can you write out neutron_port for clarity?",
+      "range": {
+        "startLine": 629,
+        "startChar": 12,
+        "endLine": 629,
+        "endChar": 14
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_f44cc4c9",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -151,6 +289,24 @@
       "writtenOn": "2016-05-10T20:15:51Z",
       "side": 1,
       "message": "Why do we need to sort the list of tenants?",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_2ad41cbb",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "I suspect this was done to get tests to pass. If so, can we fix the tests to allow tenants to be synced in any order, rather than adding complexity to the sync itself?",
+      "parentUuid": "dab17558_f44cc4c9",
       "revId": "366599550cd56470735a3efcc38797c4e67270e8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -173,6 +329,29 @@
         "startChar": 0,
         "endLine": 1038,
         "endChar": 70
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_4d6c1ad0",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "Can you add a comment detailing what\u0027s being done here and why? I can see this becoming an issue when we go to change this in the future without considering all the intricacies of the DVR case.\nIe. Why wouldn\u0027t a port already exist in update port? Why do we check if it\u0027s status is PORT_STATUS_DOWN? What is the difference between a DVR port and other ports?",
+      "range": {
+        "startLine": 292,
+        "startChar": 7,
+        "endLine": 292,
+        "endChar": 32
       },
       "revId": "366599550cd56470735a3efcc38797c4e67270e8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -208,6 +387,30 @@
       "writtenOn": "2016-05-10T21:59:55Z",
       "side": 1,
       "message": "See my comment on db_lib file. You can use only one method and pass an optional parameter - \n\nThis is just a nit - otherwise, there is nothing wrong with the logic. It looks just fine",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 78
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0d285285",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "dab17558_ba67c3b5",
       "range": {
         "startLine": 298,
         "startChar": 1,
@@ -294,6 +497,52 @@
       "writtenOn": "2016-05-10T21:59:55Z",
       "side": 1,
       "message": "see my earlier comment",
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0d017205",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "Going back to my earlier comment about forget_vm_port vs delete_port, if you\u0027re replacing forget_vm_port, can you just get rid of it in db_lib?",
+      "range": {
+        "startLine": 386,
+        "startChar": 16,
+        "endLine": 386,
+        "endChar": 52
+      },
+      "revId": "366599550cd56470735a3efcc38797c4e67270e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ca7f50a9",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-05-11T00:08:51Z",
+      "side": 1,
+      "message": "I think it makes more sense to put this in db_lib. Maybe just replace is_network_provisioned with this. (Are there any cases where we wouldn\u0027t want to check for shared networks?)",
+      "range": {
+        "startLine": 487,
+        "startChar": 4,
+        "endLine": 496,
+        "endChar": 9
+      },
       "revId": "366599550cd56470735a3efcc38797c4e67270e8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
