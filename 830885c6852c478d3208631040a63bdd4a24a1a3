@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_34a83120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 6854
+      },
+      "writtenOn": "2016-05-16T08:52:50Z",
+      "side": 1,
+      "message": "DO NOT REVIEW or something in the first line would save reviewer\u0027s time",
+      "revId": "830885c6852c478d3208631040a63bdd4a24a1a3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
