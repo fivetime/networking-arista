@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_818faf73",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-05-23T17:54:20Z",
+      "side": 1,
+      "message": "Doesn\u0027t neutron ensure this?",
+      "revId": "67fad0aab65a56ef216179fa65f62add69c9394f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
