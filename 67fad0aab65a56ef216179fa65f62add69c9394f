@@ -16,6 +16,24 @@
       "revId": "67fad0aab65a56ef216179fa65f62add69c9394f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab6814e_32a60fae",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-05-24T21:14:19Z",
+      "side": 1,
+      "message": "Apparently, there is an issue. We have seen the network is deleted, when there are still existing ports on it. If a driver fails the port delete, neutron seem to delete the network anyways. So, we end up in a situation when the network is gone, but, the port exists.",
+      "parentUuid": "bab6814e_818faf73",
+      "revId": "67fad0aab65a56ef216179fa65f62add69c9394f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
