@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abb7d3a_fda2eefa",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-06-01T00:46:10Z",
+      "side": 1,
+      "message": "What ports do we filter out here and why don\u0027t we care about them?",
+      "range": {
+        "startLine": 381,
+        "startChar": 32,
+        "endLine": 381,
+        "endChar": 55
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_bdea260d",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-06-01T00:46:10Z",
+      "side": 1,
+      "message": "s/querry/query?",
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_b3d09220",
+        "filename": "networking_arista/ml2/arista_sec_gp.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-06-01T00:46:10Z",
+      "side": 1,
+      "message": "We should look at moving away from this and using requests instead.",
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
