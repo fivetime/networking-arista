@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_b74a9c81",
+        "filename": "etc/ml2_conf_arista.ini",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Fixed the nit\n\nAs to your other comment - yes, the comments should be the same here as well as in conf.py",
+      "parentUuid": "9abb7d3a_cc181021",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_fda2eefa",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2016-06-01T00:46:10Z",
       "side": 1,
       "message": "What ports do we filter out here and why don\u0027t we care about them?",
+      "range": {
+        "startLine": 381,
+        "startChar": 32,
+        "endLine": 381,
+        "endChar": 55
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_7166ddbb",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "We are basically interested in all valid ports - the filter is to ensure that we have a valid ID value (non None) for tenant, host, VM, network and port",
+      "parentUuid": "9abb7d3a_fda2eefa",
       "range": {
         "startLine": 381,
         "startChar": 32,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_311e150c",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "It is just a variable name - as long as it is consistent we are good :-)",
+      "parentUuid": "9abb7d3a_bdea260d",
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_563f8f86",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 8
@@ -76,6 +142,30 @@
       "writtenOn": "2016-06-01T07:12:45Z",
       "side": 1,
       "message": "1. It seems the return code is not checked when this function is called. It can be removed.\n\n2. This function raises AristaConfigError exception, but the caller only catches AristaRpcError. So the raised exception won\u0027t be caught in here.",
+      "range": {
+        "startLine": 366,
+        "startChar": 8,
+        "endLine": 366,
+        "endChar": 19
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_fd6d2505",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_563f8f86",
       "range": {
         "startLine": 366,
         "startChar": 8,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_7d07751c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "yes - this is needed to support the space in the name",
+      "parentUuid": "9abb7d3a_b97cecb5",
+      "range": {
+        "startLine": 418,
+        "startChar": 48,
+        "endLine": 418,
+        "endChar": 57
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_9628d7e3",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 8
@@ -122,6 +236,30 @@
       "writtenOn": "2016-06-01T07:12:45Z",
       "side": 1,
       "message": "nit:\nrollback",
+      "range": {
+        "startLine": 429,
+        "startChar": 37,
+        "endLine": 429,
+        "endChar": 46
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_a826b9b7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done - this comment is gone",
+      "parentUuid": "9abb7d3a_9628d7e3",
       "range": {
         "startLine": 429,
         "startChar": 37,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_283be9d2",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "This comment is gone",
+      "parentUuid": "9abb7d3a_966f372a",
+      "range": {
+        "startLine": 431,
+        "startChar": 29,
+        "endLine": 431,
+        "endChar": 37
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_9656175a",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 8
@@ -168,6 +330,30 @@
       "writtenOn": "2016-06-01T07:12:45Z",
       "side": 1,
       "message": "same comment L#366. It seems the caller does not catch this exception.",
+      "range": {
+        "startLine": 446,
+        "startChar": 20,
+        "endLine": 446,
+        "endChar": 63
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_c85a252a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "This is correctly caught in the call_on_drivers()",
+      "parentUuid": "9abb7d3a_9656175a",
       "range": {
         "startLine": 446,
         "startChar": 20,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_a89b59c8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "I do not believe we need an exit here",
+      "parentUuid": "9abb7d3a_794a8427",
+      "range": {
+        "startLine": 566,
+        "startChar": 8,
+        "endLine": 566,
+        "endChar": 38
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_39863cdb",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 8
@@ -214,6 +424,30 @@
       "writtenOn": "2016-06-01T07:12:45Z",
       "side": 1,
       "message": "It seems the format is \u0027name PORT-NAME \u0027, the \u0027name\u0027 keyword is missing here.",
+      "range": {
+        "startLine": 809,
+        "startChar": 63,
+        "endLine": 809,
+        "endChar": 66
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_686df197",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "the keyword name is already set in the port_name - so, this is not an issue",
+      "parentUuid": "9abb7d3a_39863cdb",
       "range": {
         "startLine": 809,
         "startChar": 63,
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_a80519c3",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "9abb7d3a_d9e3b0a2",
+      "range": {
+        "startLine": 839,
+        "startChar": 42,
+        "endLine": 839,
+        "endChar": 45
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_0cd2185c",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 8
@@ -260,6 +518,30 @@
       "writtenOn": "2016-06-01T07:12:45Z",
       "side": 1,
       "message": "Is this a proper exception to catch?",
+      "range": {
+        "startLine": 1185,
+        "startChar": 8,
+        "endLine": 1185,
+        "endChar": 41
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_08e38d06",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_0cd2185c",
       "range": {
         "startLine": 1185,
         "startChar": 8,
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_8892dd49",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_ec7a3487",
+      "range": {
+        "startLine": 1345,
+        "startChar": 20,
+        "endLine": 1345,
+        "endChar": 26
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_d2c199e5",
         "filename": "networking_arista/ml2/arista_sec_gp.py",
         "patchSetId": 8
@@ -306,6 +612,30 @@
       "writtenOn": "2016-06-01T20:50:05Z",
       "side": 1,
       "message": "The \"# Copyright (c) ... \" line is not needed? \n\nThe other new file that is added to this patch has that line.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 76
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_b7045c7e",
+        "filename": "networking_arista/ml2/arista_sec_gp.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Good catch - thanks",
+      "parentUuid": "9abb7d3a_d2c199e5",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -335,6 +665,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_d701286c",
+        "filename": "networking_arista/ml2/arista_sec_gp.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "I guess when we come up with the next version of this, perhaps we can switch to requests.",
+      "parentUuid": "9abb7d3a_b3d09220",
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_9c29ede8",
         "filename": "networking_arista/ml2/arista_sec_gp.py",
         "patchSetId": 8
@@ -346,6 +694,30 @@
       "writtenOn": "2016-06-01T20:50:05Z",
       "side": 1,
       "message": "LOG.exception",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 21
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_f78384ca",
+        "filename": "networking_arista/ml2/arista_sec_gp.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_9c29ede8",
       "range": {
         "startLine": 112,
         "startChar": 16,
@@ -381,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_777834f3",
+        "filename": "networking_arista/ml2/arista_sec_gp.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_adfbdd77",
+      "range": {
+        "startLine": 474,
+        "startChar": 26,
+        "endLine": 474,
+        "endChar": 33
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_ed75e531",
         "filename": "networking_arista/ml2/arista_sec_gp.py",
         "patchSetId": 8
@@ -392,6 +788,30 @@
       "writtenOn": "2016-06-01T20:50:05Z",
       "side": 1,
       "message": "Is there any limitation of acl name length on the switch side?",
+      "range": {
+        "startLine": 555,
+        "startChar": 8,
+        "endLine": 555,
+        "endChar": 47
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_118151fb",
+        "filename": "networking_arista/ml2/arista_sec_gp.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "not really sure - it seems to take the UUID, along with a prefix.",
+      "parentUuid": "9abb7d3a_ed75e531",
       "range": {
         "startLine": 555,
         "startChar": 8,
@@ -427,6 +847,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_c8a2254b",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_282ebbfa",
+      "range": {
+        "startLine": 334,
+        "startChar": 12,
+        "endLine": 335,
+        "endChar": 55
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_b2da1515",
         "filename": "networking_arista/ml2/sec_group_callback.py",
         "patchSetId": 8
@@ -438,6 +882,30 @@
       "writtenOn": "2016-06-01T20:50:05Z",
       "side": 1,
       "message": "nit:\n2016",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_88665d27",
+        "filename": "networking_arista/ml2/sec_group_callback.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_b2da1515",
       "range": {
         "startLine": 1,
         "startChar": 16,
@@ -473,6 +941,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_e83ba1e9",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_351f2f5c",
+      "range": {
+        "startLine": 761,
+        "startChar": 12,
+        "endLine": 761,
+        "endChar": 57
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_b5615fd5",
         "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
         "patchSetId": 8
@@ -484,6 +976,30 @@
       "writtenOn": "2016-06-01T20:50:05Z",
       "side": 1,
       "message": "same as L#761",
+      "range": {
+        "startLine": 776,
+        "startChar": 12,
+        "endLine": 776,
+        "endChar": 58
+      },
+      "revId": "2dafb80bd7aa3ebc3036c198cae629820c5a5514",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_a8187985",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-06-06T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abb7d3a_b5615fd5",
       "range": {
         "startLine": 776,
         "startChar": 12,
