@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_898f3c29",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-06-23T23:37:41Z",
+      "side": 1,
+      "message": "Delete this line?",
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_e997e037",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-06-23T23:37:41Z",
+      "side": 1,
+      "message": "Should we just change this to use the JSON variant?",
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
