@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_057bfd28",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-24T20:18:27Z",
+      "side": 1,
+      "message": "Done. I think that was left in because of the merge issues.",
+      "parentUuid": "3aaa91ec_898f3c29",
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_e997e037",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-23T23:37:41Z",
       "side": 1,
       "message": "Should we just change this to use the JSON variant?",
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_c584550c",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-24T20:18:27Z",
+      "side": 1,
+      "message": "I\u0027ll add a config option and set the default to JSON.",
+      "parentUuid": "3aaa91ec_e997e037",
       "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
