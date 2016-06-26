@@ -2,6 +2,213 @@
   "comments": [
     {
       "key": {
+        "uuid": "3aaa91ec_837ebb67",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "May be better to get ride of all if..else... and replace it with:\n\nfunc_lookup \u003d {‘GET’: request.get, ‘POST’: request.post, ‘PUT’: request.put, ‘PATCH’: request.patch, ‘DELETE’: request.delete}\nfunc \u003d func_lookup.get(method)",
+      "range": {
+        "startLine": 596,
+        "startChar": 12,
+        "endLine": 606,
+        "endChar": 17
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_a3c937ae",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "Isn\u0027t LOG.warn deprecated?",
+      "range": {
+        "startLine": 638,
+        "startChar": 16,
+        "endLine": 638,
+        "endChar": 20
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_be2e6589",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "Most of places in the code, when calling _send_request or _send_api_request, are catching AristaRpcError.  With this raise statement, the caller cannot catch this exception.",
+      "range": {
+        "startLine": 639,
+        "startChar": 12,
+        "endLine": 639,
+        "endChar": 17
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_43c05350",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "_send_request can return None. Before using the data, it should be checked against None.\n\nIt should be checked all of the place in the code that uses return value from self._send_api_request and self._send_request.",
+      "range": {
+        "startLine": 643,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 51
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_63b90fcc",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "Should it be info? It seems rpc error exception is raised.",
+      "range": {
+        "startLine": 657,
+        "startChar": 12,
+        "endLine": 657,
+        "endChar": 25
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_a6082529",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "Does it have to be list? which is different with similar case in L673..L678",
+      "range": {
+        "startLine": 717,
+        "startChar": 43,
+        "endLine": 717,
+        "endChar": 50
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_9b573b57",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "For the bulk operation the resource name shouldn\u0027t be plural?",
+      "range": {
+        "startLine": 770,
+        "startChar": 42,
+        "endLine": 770,
+        "endChar": 50
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_83d35bd4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "can it be properly named? It seems it creates dictionary.",
+      "range": {
+        "startLine": 782,
+        "startChar": 8,
+        "endLine": 782,
+        "endChar": 24
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_e357bf55",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "similar to L782.",
+      "range": {
+        "startLine": 788,
+        "startChar": 8,
+        "endLine": 788,
+        "endChar": 20
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_898f3c29",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 2
@@ -66,6 +273,23 @@
       "side": 1,
       "message": "I\u0027ll add a config option and set the default to JSON.",
       "parentUuid": "3aaa91ec_e997e037",
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_9eb2894a",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-26T02:37:17Z",
+      "side": 1,
+      "message": "should be moved to the top",
       "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
