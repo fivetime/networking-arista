@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_b622ccff",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-06-27T22:01:24Z",
+      "side": 1,
+      "message": "Please set the default to be JSON.",
+      "revId": "f1677921340abc8e2533c6bc046422a443b2525a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
