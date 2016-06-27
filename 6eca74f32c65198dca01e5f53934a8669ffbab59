@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_33ed4e26",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aaa91ec_837ebb67",
+      "range": {
+        "startLine": 596,
+        "startChar": 12,
+        "endLine": 606,
+        "endChar": 17
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_a3c937ae",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-06-26T02:37:17Z",
       "side": 1,
       "message": "Isn\u0027t LOG.warn deprecated?",
+      "range": {
+        "startLine": 638,
+        "startChar": 16,
+        "endLine": 638,
+        "endChar": 20
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_7016ac56",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "Yes, but we use it in other places so I just left it there for now.",
+      "parentUuid": "3aaa91ec_a3c937ae",
       "range": {
         "startLine": 638,
         "startChar": 16,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_f31c66c3",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "Looking through the analogous CAPI code it works in a similar fashion. I\u0027m not saying that this isn\u0027t an issue, but I didn\u0027t want to change the way this works for my specific implementation. It seems that the code that uses these methods does not do a lot of error checking. We should fix this as a separate commit.",
+      "parentUuid": "3aaa91ec_be2e6589",
+      "range": {
+        "startLine": 639,
+        "startChar": 12,
+        "endLine": 639,
+        "endChar": 17
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_43c05350",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2016-06-26T02:37:17Z",
       "side": 1,
       "message": "_send_request can return None. Before using the data, it should be checked against None.\n\nIt should be checked all of the place in the code that uses return value from self._send_api_request and self._send_request.",
+      "range": {
+        "startLine": 643,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 51
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_538e1a28",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aaa91ec_43c05350",
       "range": {
         "startLine": 643,
         "startChar": 8,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_f35106da",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "It is info in the analogous method in the EAPI driver so I left it as is.",
+      "parentUuid": "3aaa91ec_63b90fcc",
+      "range": {
+        "startLine": 657,
+        "startChar": 12,
+        "endLine": 657,
+        "endChar": 25
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_a6082529",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2016-06-26T02:37:17Z",
       "side": 1,
       "message": "Does it have to be list? which is different with similar case in L673..L678",
+      "range": {
+        "startLine": 717,
+        "startChar": 43,
+        "endLine": 717,
+        "endChar": 50
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_303544f7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "For simplicity the API currently must have a list even for a singular item.",
+      "parentUuid": "3aaa91ec_a6082529",
       "range": {
         "startLine": 717,
         "startChar": 43,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_931fe25a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "I\u0027ve left it singular on the CVX API side for now.",
+      "parentUuid": "3aaa91ec_9b573b57",
+      "range": {
+        "startLine": 770,
+        "startChar": 42,
+        "endLine": 770,
+        "endChar": 50
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_83d35bd4",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_f3474649",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "I will rename it to _create_instance_data.",
+      "parentUuid": "3aaa91ec_83d35bd4",
+      "range": {
+        "startLine": 782,
+        "startChar": 8,
+        "endLine": 782,
+        "endChar": 24
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_e357bf55",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -197,6 +389,30 @@
       "writtenOn": "2016-06-26T02:37:17Z",
       "side": 1,
       "message": "similar to L782.",
+      "range": {
+        "startLine": 788,
+        "startChar": 8,
+        "endLine": 788,
+        "endChar": 20
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_5373bab4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "I will rename it to _create_port_data.",
+      "parentUuid": "3aaa91ec_e357bf55",
       "range": {
         "startLine": 788,
         "startChar": 8,
@@ -290,6 +506,24 @@
       "writtenOn": "2016-06-26T02:37:17Z",
       "side": 1,
       "message": "should be moved to the top",
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_33642e48",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-27T21:59:35Z",
+      "side": 1,
+      "message": "I tried that and it fails the pep8 test. Imports must be in alphabetical order.",
+      "parentUuid": "3aaa91ec_9eb2894a",
       "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
