@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_241d0667",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-06-27T22:41:16Z",
+      "side": 1,
+      "message": "Then, in _set_region_update_interval(), since the same API (same path and same method) is used, the data should be a list, right?",
+      "parentUuid": "3aaa91ec_303544f7",
+      "range": {
+        "startLine": 717,
+        "startChar": 43,
+        "endLine": 717,
+        "endChar": 50
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_9b573b57",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
