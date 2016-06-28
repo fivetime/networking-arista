@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_b133bd12",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-06-28T19:26:55Z",
+      "side": 1,
+      "message": "Good catch, I\u0027ve fixed it in a few places.",
+      "parentUuid": "3aaa91ec_241d0667",
+      "range": {
+        "startLine": 717,
+        "startChar": 43,
+        "endLine": 717,
+        "endChar": 50
+      },
+      "revId": "6eca74f32c65198dca01e5f53934a8669ffbab59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_9b573b57",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
