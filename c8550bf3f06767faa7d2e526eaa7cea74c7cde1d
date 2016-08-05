@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bacf61ea_8f9a6460",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-08-05T23:40:12Z",
+      "side": 1,
+      "message": "Nit: spelling of segment",
+      "revId": "c8550bf3f06767faa7d2e526eaa7cea74c7cde1d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
