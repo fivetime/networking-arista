@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad45d7e_d7f9f681",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-08-10T06:45:37Z",
+      "side": 0,
+      "message": "I did not understand the reason to remove this code.",
+      "revId": "0945bdd2b03a0d423d87ba71e945dcbd4549ac71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_f7eebab2",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-08-10T06:45:37Z",
+      "side": 0,
+      "message": "ditto",
+      "revId": "0945bdd2b03a0d423d87ba71e945dcbd4549ac71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
