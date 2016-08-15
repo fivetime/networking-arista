@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3ac371cc_1f3aed36",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-08-15T07:01:33Z",
+      "side": 0,
+      "message": "Unless I am missing something here, this assumption seems to be wrong.\nWhat if the configuration option to filter is not set (think backward compatibility case), and port create is requested without any update. Are you assuming that we will not process the create port request?",
+      "parentUuid": "3ac371cc_5cf633d8",
+      "revId": "0945bdd2b03a0d423d87ba71e945dcbd4549ac71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad45d7e_f7eebab2",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 1
