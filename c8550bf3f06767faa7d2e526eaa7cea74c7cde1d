@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ac371cc_f6cf3eb1",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-08-15T06:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bacf61ea_8f9a6460",
+      "revId": "c8550bf3f06767faa7d2e526eaa7cea74c7cde1d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad45d7e_322a207f",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-10T06:45:37Z",
       "side": 1,
       "message": "should we check here as if the port is managed by Arista? \nI guess you can rely on the port being in DB.",
+      "revId": "c8550bf3f06767faa7d2e526eaa7cea74c7cde1d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_bce5a7a9",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-08-15T06:31:46Z",
+      "side": 1,
+      "message": "That\u0027s correct. Since the port is added to the DB, after passing the check, in precommit, no need to have the same check here.",
+      "parentUuid": "9ad45d7e_322a207f",
       "revId": "c8550bf3f06767faa7d2e526eaa7cea74c7cde1d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ac371cc_5cf633d8",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-08-15T06:31:46Z",
+      "side": 0,
+      "message": "The requirement is to filter processing of a port event based on a configuration option (list of allowed physical network).\nThe binding information of a port (such as physical_network) is available in update_port_pre/postcommit. That information is being used to filter processing of a port event. For that reason the create functionality is also done in the update methods and no need to have create methods.",
+      "parentUuid": "9ad45d7e_d7f9f681",
+      "revId": "0945bdd2b03a0d423d87ba71e945dcbd4549ac71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad45d7e_f7eebab2",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-10T06:45:37Z",
       "side": 0,
       "message": "ditto",
+      "revId": "0945bdd2b03a0d423d87ba71e945dcbd4549ac71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_9c1d4bc0",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-08-15T06:31:46Z",
+      "side": 0,
+      "message": "same as previous reply.",
+      "parentUuid": "9ad45d7e_f7eebab2",
       "revId": "0945bdd2b03a0d423d87ba71e945dcbd4549ac71",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
