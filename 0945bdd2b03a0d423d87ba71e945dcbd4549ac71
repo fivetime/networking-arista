@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1ac06dbe_137da61c",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-08-20T08:00:23Z",
+      "side": 0,
+      "message": "To be accurate, update port (i.e. update_port_precommit/postcommit) will be called if host_id is set and also vif_type is set to unbound or binding failed. Otherwise it won’t be called.\nThis behavior is similar to existing behavior, because \ncreate_port_precommit/postcommit methods are not processing the port event if host is not set.",
+      "parentUuid": "3ac371cc_1f3aed36",
+      "revId": "0945bdd2b03a0d423d87ba71e945dcbd4549ac71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad45d7e_f7eebab2",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 1
