@@ -1,0 +1,866 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a89bdaa_332272ba",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "need to add param doc for segment_id here",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_9317be53",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "need to add param doc for segment_id here",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_73031a10",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "segmentation_id",
+      "range": {
+        "startLine": 235,
+        "startChar": 11,
+        "endLine": 235,
+        "endChar": 17
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_d608542b",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "need to add param doc for segment_id here",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_761a2870",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Consider declaring with explict {} sytanx (it\u0027s faster).\n\nAlso in line 158 this was called filters and here filter_opts.  Consider using consistent variable name here.",
+      "range": {
+        "startLine": 239,
+        "startChar": 22,
+        "endLine": 239,
+        "endChar": 26
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_d6c934ae",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Should update the param docs here versus increasing the TODO debt.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_564e04c2",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Most of the function calls share the same 7 arguments.  Consider refactoring this to remove duplication. \n\n\nargs \u003d (host_id, port_id, net_id, ...)\n\nif device_owner \u003d\u003d n_const.DEVICE_OWNER_DHCP:\n     self.plug_dhcp_port_into_network(*args)\nelif device_owner.startswith(\u0027compute\u0027):\n    self.plug_host_into_network(*args)\nelif device_owner.startswith(\u0027baremetal\u0027):\n   self.plug_baremetal_into_network(\n       *args[:-1],\n       sg\u003dsg,\n       orig_sg\u003dorig_sg\n       ...\n   )\n...",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_d6e774aa",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "need to add param doc for segments here",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_367420ce",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "cmds.extend(\n     \u0027segment level %d id %s\u0027 % (level, segment[\u0027id\u0027])\n     for level, segment in enumerate(segments)\n)",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_96308c09",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Need to ensure that param documentation matches method signature",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_0113585d",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Consider using .extend() construct from above.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_21377ce4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "need to add param doc for segments here",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_a151cc10",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "need to param documentation fro segments",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_21adbc31",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "for counter, network in enumerate(network_list, 1):",
+      "range": {
+        "startLine": 688,
+        "startChar": 7,
+        "endLine": 690,
+        "endChar": 24
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_c77b407a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "use extend it should be much faster in this context.  Consider this:\n\ncmds.extend(\n    \u0027segment %s type %s id %d %s\u0027 % (\n        seg[\u0027id\u0027],\n        seg[\u0027network_type\u0027],\n        seg[\u0027segmentation_id\u0027],\n        \u0027dynamic\u0027 if seg.get(\u0027is_dynamic\u0027, False) else \u0027static\u0027)\n    for seg in network[\u0027segments\u0027]\n)",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_e713e40b",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Consider same use of extend() as above.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_8794d8e8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "python natively iterates over keys, so...\n\n\nfor neighbor in neighbors:",
+      "range": {
+        "startLine": 1273,
+        "startChar": 12,
+        "endLine": 1274,
+        "endChar": 43
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_6746f4c0",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "No need to call update here.  Just assign the new value to key.\n\nm2hn[response[1][\u0027hosts\u0027][k][\u0027name\u0027]] \u003d k",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_677ef4af",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "use literal syntax. {\u0027physnet\u0027: physnet\u0027, ...}\n\nOtherwise you\u0027re essentially creating a dictionary to create a dictionary under the hood.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 19,
+        "endLine": 1288,
+        "endChar": 44
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_c7b5007f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "{}",
+      "range": {
+        "startLine": 1296,
+        "startChar": 19,
+        "endLine": 1296,
+        "endChar": 25
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_c256ce05",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Should be using # before each denote a comment.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_a29f0ab3",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Consider commenting out the below lines so it\u0027s clear that this code does not execute.  The return easily hides.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_22c13a81",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Why are you returning a value? The caller does not care about the return value.  Use a naked return here.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_625262df",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_568d1f7a",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 261,
+        "startChar": 19,
+        "endLine": 261,
+        "endChar": 24
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_36e7bb41",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 276,
+        "startChar": 19,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_56bb5f0e",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "If we don\u0027t care about the value then return is not necessary here.",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 290,
+        "endChar": 19
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_769a23c7",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Should be prefixed with # before each line versus multi-line string operator.",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 11
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_b67bcb7a",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "This return essentially hides.  If the code below is not necessary should be removed or commented out if we think it will be needed again later.  That way it is clear it will not execute.",
+      "range": {
+        "startLine": 353,
+        "startChar": 3,
+        "endLine": 353,
+        "endChar": 14
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_96788791",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "accept",
+      "range": {
+        "startLine": 417,
+        "startChar": 43,
+        "endLine": 417,
+        "endChar": 49
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_b6566b04",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "No need to include square brackets here.  any() accepts generator expressions.",
+      "range": {
+        "startLine": 420,
+        "startChar": 19,
+        "endLine": 420,
+        "endChar": 20
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_62034210",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Can replace lines 432-3 with:\n\nfor binding_level in (context.binding_levels or []):",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_6217c2ed",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of creating the session variable here? Better to only access if you need it in the if block.  See below.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_6200a2ab",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "no need to declare this variable here. Result will have a value and only has meaning within the if block below.",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_02f8b67b",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Slice operator is not necessary here.\n\nbound_drivers[-2] \u003d\u003d MECHANISM_DRV_NAME",
+      "range": {
+        "startLine": 903,
+        "startChar": 40,
+        "endLine": 903,
+        "endChar": 47
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_62eee2ed",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "result \u003d db_lib.get_port_binding_level_for_filters(\n    context._plugin_context.session,\n    filters\n)",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_76a063a6",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "In general no need to create UUID for the tests.  The value is opaque you can just make up a constant such as 11111111-1111-1111-1111-111111111111 or even use dummy strings like \u0027segmet_id1\u0027, \u0027segment_id2\u0027.",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_56735f4d",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Why is this needed? Could just assign self.ndb \u003d in line 237 if required.",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 22
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_762a23e9",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "This all be simplified by using .assert_has_calls().  See https://docs.python.org/3/library/unittest.mock.html#unittest.mock.Mock.assert_has_calls",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_9616c7a5",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Same comment as above on .assert_has_calls()",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_b682ebc6",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "No need to manage count variable.\n\nfor device, count in enumerate(devices.values(), 1):",
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_b6e74bab",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Similar comment as above. \n\nLine 1228 should be \n\nself.ndb \u003d db_list.NeutronNets()\n\nSecondary assignment does not make sense here.",
+      "range": {
+        "startLine": 1230,
+        "startChar": 8,
+        "endLine": 1230,
+        "endChar": 22
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_36933bfc",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Why is this being renamed? Prefixing with underscore means test runner will skip this method.",
+      "range": {
+        "startLine": 272,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 35
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_d6ba0f6e",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-09-09T16:51:57Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 23
+      },
+      "revId": "e257fad6d0d6c412dae7102dac40f6abbe045587",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
