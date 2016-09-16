@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ec9b2_5c4932b6",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "Is there a ChoiceOpt (or similar)? If there\u0027s a defined mechanism for validating this config is either EAPI or JSON, it\u0027d be good to use that.",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_7cca6e1c",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "Can you set the default here rather than having to trace through the code to find it?\n\nAlso, the default should be EAPI for now - we won\u0027t be shipping a JSON compatible CVX in time for Newton, and I think we\u0027re going to want anyone using the Newton release of networking-arista to be able to run with the default setting.",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_3caaa619",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "The JSON rpc doesn\u0027t need these, nor does it set them (beyond initialization.) They should probably be moved to the EAPI wrapper",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_bcd076ca",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "Chould we rename this? Maybe somethink like check_supported_functionlity - we\u0027re not really looking for CLI commands in the JSON case",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_3ce546a7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "Can you group all the NotImplemented functions together? I\u0027d prefer not to have to scroll around to find the \"interesting\" functions.",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 77
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_fc611e06",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also check that the the requestId that went through was our own? What if another controller also just requested a sync lock, only one of the controllers should be returning True.",
+      "range": {
+        "startLine": 731,
+        "startChar": 12,
+        "endLine": 736,
+        "endChar": 27
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_7cf18e6a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "There\u0027s a # TODO: add ironic and DVR support here too",
+      "range": {
+        "startLine": 799,
+        "startChar": 11,
+        "endLine": 799,
+        "endChar": 26
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_dceaa273",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "So, our vlan type driver is only going to work with eAPI? This is probably fine, but we should make note of it and document it if this is what we want to do. Also, in ml2/drivers/type_arista_vlan.py, you need to initialize the RPC to be the EAPI wrapper rather than the base class to avoid breaking that.",
+      "range": {
+        "startLine": 1240,
+        "startChar": 3,
+        "endLine": 1256,
+        "endChar": 19
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_3cfc663d",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-16T23:26:29Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of using JSON api by default here. It seems a little opaque given that we\u0027re exposing the config. It\u0027d be nice to enforce that the config is either EAPI or JSON (see comment about ChoiceOpt in that file), but if we can\u0027t do that using an existing mechanism, I\u0027d prefer we throw an error here, rather than simply selecting json.\n\nFor example if I set api_type\u003deapi (lowercase) I think I\u0027d end up with a JSON api wrapper, which is definitely not what I\u0027d expect.",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
