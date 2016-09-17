@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ec9b2_695aa3f3",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-17T17:52:39Z",
+      "side": 1,
+      "message": "We avoided the term \u0027CVX\u0027 for historical reasons that are no longer applicable. We should call these CVX_[UN]AVAILABLE for clarity.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_2905fb0f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-17T17:52:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be unavailable initially? We haven\u0027t made contact with EOS at the point where this is initialized.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_a9ad8bea",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-17T17:52:39Z",
+      "side": 1,
+      "message": "Set this to [\u0027show openstack config region %s timestamp\u0027 % self.region] by default",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 43
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_09859f58",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-17T17:52:39Z",
+      "side": 1,
+      "message": "Set these to \u0027region %s sync\u0027 % self.region and \u0027sync heartbeat\u0027 by default",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 50
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_e92eb38a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-17T17:52:39Z",
+      "side": 1,
+      "message": "Get rid of this function, or just check the instances command here and get rid of check_instances_command - we should be checking the same commands at both initialization and in the sync loop",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_09611fa9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-17T17:52:39Z",
+      "side": 1,
+      "message": "I understand that this will end up setting EOS to available since we\u0027re directly calling run_eos_commands, rather than the run_openstack_commands wrapper, but that\u0027s pretty opaque. I\u0027d prefer to either rename this function to \"check_cvx_availability_and_functionality\" and add a comment there indicating how it ends up updating cvx availability or call a (somewhat) redundant check_cvx_availability before check_instances_command just to make it clear that we\u0027re updating CVX\u0027s availability during every sync.",
+      "range": {
+        "startLine": 1282,
+        "startChar": 12,
+        "endLine": 1282,
+        "endChar": 47
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_89444f4a",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-17T17:52:39Z",
+      "side": 1,
+      "message": "This is going to result in some problems if CVX isn\u0027t available at init (we\u0027ll essentially end up assuming that the CVX we\u0027re communicating with is quite old, when that is potentially untrue.) With the way this is structured now, the only time we\u0027re setting the timestamp and sync commands is at init. As discussed, we want to assume that sync and timestamp commands are available (see comments in arista_ml2) and simply check_instances both here and in the sync thread.instances_commands at both init and in the sync thread.",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
