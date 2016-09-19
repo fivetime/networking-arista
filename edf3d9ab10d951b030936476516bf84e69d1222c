@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_6fd98e83",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-09-19T15:42:56Z",
+      "side": 1,
+      "message": "Isn\u0027t it just simpler to keep a boolean? So, self._eos_state would be self._eos_available and the valid values would be True, False?\n\nWhy add string comparisons that are probably not needed?",
+      "parentUuid": "7a8ec9b2_9448d5cd",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_a9ad8bea",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -324,6 +348,29 @@
         "startChar": 12,
         "endLine": 80,
         "endChar": 41
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_6a47bc1d",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 15210
+      },
+      "writtenOn": "2016-09-19T15:42:56Z",
+      "side": 1,
+      "message": "Should we return an exception here? Or, can we skip that if CVX is unavailable?",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 56
       },
       "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
