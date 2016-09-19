@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_5502a070",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-19T16:52:04Z",
+      "side": 1,
+      "message": "boolean also works. I was thinking we may need different reason to capture cvx unavailability.\nWill change it to boolean.",
+      "parentUuid": "7a8ec9b2_6fd98e83",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_a9ad8bea",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -366,6 +390,30 @@
       "writtenOn": "2016-09-19T15:42:56Z",
       "side": 1,
       "message": "Should we return an exception here? Or, can we skip that if CVX is unavailable?",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 56
+      },
+      "revId": "edf3d9ab10d951b030936476516bf84e69d1222c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_95c0a87e",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-19T16:52:04Z",
+      "side": 1,
+      "message": "There is a check in _run_openstack_cmds, when  cvx is not available it only returns and does not raise exception.\n\nThere could be an issue (in _check_sync_lock)  having the cvx availability check in the _run_openstack_cmds. So, I may need to move the check here and only return.",
+      "parentUuid": "7a8ec9b2_6a47bc1d",
       "range": {
         "startLine": 130,
         "startChar": 18,
