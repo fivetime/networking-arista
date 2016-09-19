@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_578bcb67",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "No choiceOpt or similar unfortunately.",
+      "parentUuid": "7a8ec9b2_5c4932b6",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_7cca6e1c",
         "filename": "networking_arista/common/config.py",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-16T23:26:29Z",
       "side": 1,
       "message": "Can you set the default here rather than having to trace through the code to find it?\n\nAlso, the default should be EAPI for now - we won\u0027t be shipping a JSON compatible CVX in time for Newton, and I think we\u0027re going to want anyone using the Newton release of networking-arista to be able to run with the default setting.",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_97ef131d",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_7cca6e1c",
       "range": {
         "startLine": 93,
         "startChar": 15,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_d7435b11",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "They are used by the SyncService so they need to be in both.",
+      "parentUuid": "7a8ec9b2_3caaa619",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_bcd076ca",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_b757afc8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "Agreed, but I\u0027m not sure what exactly we should call it. Maybe check_minimum_eos_version()?",
+      "parentUuid": "7a8ec9b2_bcd076ca",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_3ce546a7",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2016-09-16T23:26:29Z",
       "side": 1,
       "message": "Can you group all the NotImplemented functions together? I\u0027d prefer not to have to scroll around to find the \"interesting\" functions.",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 77
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_17f863c2",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_3ce546a7",
       "range": {
         "startLine": 386,
         "startChar": 4,
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_37039fb9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_7cf18e6a",
+      "range": {
+        "startLine": 799,
+        "startChar": 11,
+        "endLine": 799,
+        "endChar": 26
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_dceaa273",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 7
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_0590d894",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "This wasn\u0027t in there when I started writing the new API. Can we make this a new issue and resolve it later?",
+      "parentUuid": "7a8ec9b2_dceaa273",
+      "range": {
+        "startLine": 1240,
+        "startChar": 3,
+        "endLine": 1256,
+        "endChar": 19
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_3cfc663d",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 7
@@ -197,6 +365,30 @@
       "writtenOn": "2016-09-16T23:26:29Z",
       "side": 1,
       "message": "I\u0027m not a fan of using JSON api by default here. It seems a little opaque given that we\u0027re exposing the config. It\u0027d be nice to enforce that the config is either EAPI or JSON (see comment about ChoiceOpt in that file), but if we can\u0027t do that using an existing mechanism, I\u0027d prefer we throw an error here, rather than simply selecting json.\n\nFor example if I set api_type\u003deapi (lowercase) I think I\u0027d end up with a JSON api wrapper, which is definitely not what I\u0027d expect.",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "0f8e4eb60b073b2bfefa7e038cfdb588a358869e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_37c8ff73",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-19T22:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_3cfc663d",
       "range": {
         "startLine": 85,
         "startChar": 12,
