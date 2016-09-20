@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a8ec9b2_3dbf6ffc",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-20T20:52:42Z",
+      "side": 1,
+      "message": "What\u0027s the point of this variable? Setting _cvx_available \u003d True is self explanatory and does not need to be aliased.",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_7f81f28e",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 3
@@ -13,6 +30,23 @@
       "writtenOn": "2016-09-20T20:46:47Z",
       "side": 1,
       "message": "This is not used anymore. Can you remove this?",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_9d0883db",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-20T20:52:42Z",
+      "side": 1,
+      "message": "Do we really need these functions when they are just setting a single variable? They aren\u0027t encapsulating any real functionality or abstracting any complexity.",
       "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
