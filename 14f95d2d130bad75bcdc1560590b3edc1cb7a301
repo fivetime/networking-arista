@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ec9b2_b049e790",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "Can you print out the message from the exception as well. It\u0027ll help with determining whether the instance command failed because of an old version of CVX or because CVX isn\u0027t available. Also, since this is the main place we\u0027re checking for CVX availability, it\u0027d be nice to print that out here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 201,
+        "endChar": 71
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_75dbd11b",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "1. Does this need to be a separate function? Can you just put the code here?",
+      "range": {
+        "startLine": 214,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 33
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_501b431c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary (see next comment on L1221)",
+      "range": {
+        "startLine": 1005,
+        "startChar": 55,
+        "endLine": 1005,
+        "endChar": 61
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_10b9bb79",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "Change this to \"Failed to identify or reach CVX master for clarity\"",
+      "range": {
+        "startLine": 1059,
+        "startChar": 22,
+        "endLine": 1059,
+        "endChar": 52
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_958e9dce",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the best way to deal with sync. You\u0027re trying to avoid getting an error form sync_start/end just so that we can check_cvx\u0027s availability inside synchronize. Why not just check for cvx availability immediately and put this after security group sync:\n\nself.check_cvx_availability_and_functionality()\nif not self.cvx_available():\n   LOG.warning(\"Not syncing as CVX is unreachable\")\n   self.force_sync()\n   return\n\nI\u0027d put this before the sync_required check since self._sync_required is always going to be True if CVX is unreachable, so we\u0027d never return there and we\u0027d simply get noise from the timestamp command failing.",
+      "range": {
+        "startLine": 1212,
+        "startChar": 8,
+        "endLine": 1221,
+        "endChar": 69
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_30ca3750",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "A couple things here:\n1. This doesn\u0027t need to be a try-except - just move register with eos after check_cvx_availability and only call it if cvx is available\n2. I don\u0027t think you need to explicitly set cvx\u0027s availability - I know I suggested it on the last patch set, but I think renaming the function AND calling it explicitly is overkill, the rename is sufficient",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_9abde9d9",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure about raising an error when cvx is available. This could lead to a situation where resolving a problem could appear to make things worse as users might be a little confused and frustrated if their net creates work when CVX is unreachable, but suddenly they start failing when CVX becomes reachable. \n\nIn the extreme case, the user may even decide to disconnect CVX in order to get net_creates to go through.\n\nWe\u0027re also going to make debugging harder on ourselves since there are now going to be two types of networks: those that we validated by running them by CVX and those that we didn\u0027t. If we\u0027re going to allow the latter type to exist, let\u0027s completely do away with the former rather than taking a half-measure.",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 63
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_ba49c890",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "Can you rename the function to simply cvx_available? \u0027if is_cvx_available sounds like you\u0027re asking two questions at once, which is a little awkward",
+      "range": {
+        "startLine": 176,
+        "startChar": 27,
+        "endLine": 176,
+        "endChar": 55
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_dab3f1e7",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "The error throwing only when CVX is available could be even worse in the delete case, consider this sequence of events, for example:\n1. CVX becomes unreachable\n2. Net-create\n3. CVX becomes reachable\n4. Net-delete before sync happens\nThis will cause the net-delete to fail until sync succeeds, which may never happen if there\u0027s actually an issue that\u0027s causing CVX to reject the network. Then rather than being in a situation where the network resources are simply not provisioned, you need to disconnect CVX in order to delete the network.",
+      "range": {
+        "startLine": 218,
+        "startChar": 16,
+        "endLine": 220,
+        "endChar": 59
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_751d9165",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "Should this be delete_port_postcommit for consistency? _delete_port is only called in delete_port_postcommit.",
+      "range": {
+        "startLine": 598,
+        "startChar": 55,
+        "endLine": 598,
+        "endChar": 67
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_d5b825ca",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-20T20:35:17Z",
+      "side": 1,
+      "message": "Is this caught in ML2? Deleting a tenant is probably something that should work in the absence of CVX, especially since we\u0027re deleting the tenant from our DB anyway.",
+      "range": {
+        "startLine": 614,
+        "startChar": 16,
+        "endLine": 614,
+        "endChar": 74
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
