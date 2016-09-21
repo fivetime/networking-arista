@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_20661451",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_ede42aa9",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_6d1d7abd",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_80552851",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_6d1d7abd",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_ad7942fe",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "While we\u0027re here this should be move to the first group of imports.",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_a0522465",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_ad7942fe",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_80dc48e5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "This isn\u0027t my change, this is from one of Sukhdev\u0027s change and is just shown here because of a merge.",
+      "parentUuid": "7a8ec9b2_681ac870",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_4838acd3",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -98,6 +170,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Abstract methods do not need method bodies.  pass and even method comments are all that is needed.",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_c34bbaaf",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_4838acd3",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_03c84221",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_c852fc12",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_6848085d",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -132,6 +240,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_23cd3e31",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_6848085d",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_63d3c6d5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_88455444",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_a874d09b",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -166,6 +310,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_83dc52e5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_a874d09b",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_a3d94ef5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_c8791c95",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_2869a0be",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -200,6 +380,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_c3e2da9f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_2869a0be",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -223,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_e3dfd6d3",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_685f280f",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_885c741a",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -234,6 +450,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_23f45e59",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_885c741a",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -257,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_63eae675",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_e8a178f8",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_68b6483f",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -268,6 +520,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_83037241",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_68b6483f",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -291,6 +561,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_a3006e35",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_a8821050",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_087ea469",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -302,6 +590,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_039682ef",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_087ea469",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -325,6 +631,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_239b7e19",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_2897e090",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_688d687b",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -336,6 +660,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_439c0a0e",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_688d687b",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -359,6 +701,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_63a10646",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_888ab462",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_a8e9301c",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -370,6 +730,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_838a92bd",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_a8e9301c",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -393,6 +771,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_03bda267",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_c8ee7c21",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_08f5c4eb",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -404,6 +800,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_23c29ee9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_08f5c4eb",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -427,6 +841,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_43b32a9a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_28de006d",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_48db4c7c",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -438,6 +870,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_63b82676",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_48db4c7c",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -461,6 +911,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_83b1b291",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_68e4883b",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_c83cbc95",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -472,6 +940,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Why not build the dictionary directly? No need to init and then add keys.\n\nrequest_headers \u003d {\n   \u0027Content-Type\u0027: \u0027application/json\u0027,\n   \u0027Accept\u0027: \u0027application/json\u0027,\n   \u0027Sync-ID\u0027: self.curent_sync_name\n}",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_e08d0cd4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_c83cbc95",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -495,6 +981,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_2069b4f9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "It\u0027s used when we catch ValueError",
+      "parentUuid": "7a8ec9b2_28736081",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_88fd54b3",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -506,6 +1010,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "If unspecified, return implicitly has None as the return value. So:\n\nreturn",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_8078c8c5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "I prefer return None as it\u0027s more explicit.",
+      "parentUuid": "7a8ec9b2_88fd54b3",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -529,6 +1051,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_004bd887",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_a82cd04a",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_c8311ca4",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -540,6 +1080,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_2050d431",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_c8311ca4",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -563,6 +1121,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_40416062",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_08286432",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_68ee48ee",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -574,6 +1150,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_60465c7c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_68ee48ee",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -597,6 +1191,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_805fe83f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_a8ba10df",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_48a18c93",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -614,6 +1226,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_06a210ae",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_48a18c93",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_08b224e5",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 9
@@ -625,6 +1255,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "return None is not needed here at end of method.",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_e0298c9c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "I find it easier to read the code when it\u0027s defined explicitly.",
+      "parentUuid": "7a8ec9b2_08b224e5",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -689,6 +1337,24 @@
       "writtenOn": "2016-09-21T21:43:05Z",
       "side": 1,
       "message": "No need to manage the index yourself:\n\nfor index, v_port in enumerate(vm[\u0027port\u0027s]):",
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_83145244",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-21T23:47:10Z",
+      "side": 1,
+      "message": "Done. Just an FYI this was copy and pasted from the eAPI library (along with other things).",
+      "parentUuid": "7a8ec9b2_e8e418a9",
       "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
