@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ec9b2_6fee95b5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-21T00:51:43Z",
+      "side": 1,
+      "message": "To avoid a situation where two neutron controllers think they have a sync lock, I think this GET needs to return the requestId and we need to validate that it matches random_name. Or does the POST above fail if someone else has the region lock (in which case, why do we need to check the sync status?)",
+      "range": {
+        "startLine": 731,
+        "startChar": 12,
+        "endLine": 732,
+        "endChar": 56
+      },
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_cf824900",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-21T00:51:43Z",
+      "side": 1,
+      "message": "Can you make this comparison case insensitive:\n\nif api_type.upper() \u003d\u003d \u0027EAPI\u0027:",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 36
+      },
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_2f91ed52",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-21T00:51:43Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this error is necessarily correct, they could just have put an invalid option in the field. Maybe something more along the lines of \"RPC mechanism %s not recognized\" % api_type",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "d2f4fd396620c97bbbd841808d3ee20ab49725b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
