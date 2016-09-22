@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a8bc5a2_ef5d7bea",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-22T19:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8bc5a2_deda3878",
+      "revId": "aee9b7322ed87b7934a4835a323d1083b1bf96a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a8bc5a2_b9958641",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 10
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5a8bc5a2_5559a259",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-22T19:53:52Z",
+      "side": 1,
+      "message": "The issue is that if we do a bulk post to multiple regions one may have an issue and cause everything to error out. On the ML2 side we should only allow the the sync state to be reset from the correct requester.",
+      "parentUuid": "5a8bc5a2_b9958641",
+      "revId": "aee9b7322ed87b7934a4835a323d1083b1bf96a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a8bc5a2_7935be44",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 10
@@ -47,6 +83,24 @@
       "writtenOn": "2016-09-22T18:27:59Z",
       "side": 1,
       "message": "Isn\u0027t it an error if the segmentation id is not specified?",
+      "revId": "aee9b7322ed87b7934a4835a323d1083b1bf96a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8bc5a2_6fefabe8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-09-22T19:53:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure, I\u0027m copying what the EAPI plugin does.\n1405             if not network[\u0027segmentation_id\u0027]:\n1406                 network[\u0027segmentation_id\u0027] \u003d DEFAULT_VLAN",
+      "parentUuid": "5a8bc5a2_7935be44",
       "revId": "aee9b7322ed87b7934a4835a323d1083b1bf96a9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
