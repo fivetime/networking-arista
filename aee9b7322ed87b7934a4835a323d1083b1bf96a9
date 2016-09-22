@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a8bc5a2_deda3878",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-09-22T18:27:59Z",
+      "side": 1,
+      "message": "Can you use X-Sync-ID? Its a convention to start non standard headers with \u0027X-\u0027",
+      "revId": "aee9b7322ed87b7934a4835a323d1083b1bf96a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8bc5a2_b9958641",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-09-22T18:27:59Z",
+      "side": 1,
+      "message": "If some one else has a lock, this request should just return 409 and get rid of the subsequent GET request.",
+      "revId": "aee9b7322ed87b7934a4835a323d1083b1bf96a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8bc5a2_7935be44",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-09-22T18:27:59Z",
+      "side": 1,
+      "message": "Isn\u0027t it an error if the segmentation id is not specified?",
+      "revId": "aee9b7322ed87b7934a4835a323d1083b1bf96a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
