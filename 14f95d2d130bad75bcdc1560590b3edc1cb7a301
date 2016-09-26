@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_69ee95b5",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Will Remove it.",
+      "parentUuid": "7a8ec9b2_3dbf6ffc",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_7f81f28e",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-20T20:46:47Z",
       "side": 1,
       "message": "This is not used anymore. Can you remove this?",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_5d68bb87",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "It is still being used in start_sync() where it sets the request_id for \u0027sync lock\u0027 command.",
+      "parentUuid": "7a8ec9b2_7f81f28e",
       "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_69edb5ee",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "The reason was that _cvx_available defined as internal flag and didn\u0027t want to be accessed by other object directly.",
+      "parentUuid": "7a8ec9b2_9d0883db",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_7a34a0dd",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-09-20T20:46:47Z",
       "side": 1,
       "message": "Since these commands are not being checked, it can be removed.",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_ddb3ebe7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "But the self.cli_commands[\u0027timestamp\u0027] is being used in get_region_update_time()\n[do_synchronize()-\u003e_syc_required()-\u003e_region_in_sync()-\u003eget_region_update_time()]",
+      "parentUuid": "7a8ec9b2_7a34a0dd",
       "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_fd3fc722",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_b049e790",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 201,
+        "endChar": 71
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_9aca4919",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 3
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_9d15e39c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_9aca4919",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_75dbd11b",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 3
@@ -121,6 +235,30 @@
       "writtenOn": "2016-09-20T20:35:17Z",
       "side": 1,
       "message": "1. Does this need to be a separate function? Can you just put the code here?",
+      "range": {
+        "startLine": 214,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 33
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_bd5a9f81",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "There are other places calling this function like, in unit test and type_arista_vlan.py.",
+      "parentUuid": "7a8ec9b2_75dbd11b",
       "range": {
         "startLine": 214,
         "startChar": 8,
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_1d8553ac",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Sure, it is not needed.",
+      "parentUuid": "7a8ec9b2_501b431c",
+      "range": {
+        "startLine": 1005,
+        "startChar": 55,
+        "endLine": 1005,
+        "endChar": 61
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_10b9bb79",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 3
@@ -167,6 +329,30 @@
       "writtenOn": "2016-09-20T20:35:17Z",
       "side": 1,
       "message": "Change this to \"Failed to identify or reach CVX master for clarity\"",
+      "range": {
+        "startLine": 1059,
+        "startChar": 22,
+        "endLine": 1059,
+        "endChar": 52
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_5d8fdbcb",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_10b9bb79",
       "range": {
         "startLine": 1059,
         "startChar": 22,
@@ -202,6 +388,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_49bf19fb",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_958e9dce",
+      "range": {
+        "startLine": 1212,
+        "startChar": 8,
+        "endLine": 1221,
+        "endChar": 69
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_30ca3750",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 3
@@ -213,6 +423,30 @@
       "writtenOn": "2016-09-20T20:35:17Z",
       "side": 1,
       "message": "A couple things here:\n1. This doesn\u0027t need to be a try-except - just move register with eos after check_cvx_availability and only call it if cvx is available\n2. I don\u0027t think you need to explicitly set cvx\u0027s availability - I know I suggested it on the last patch set, but I think renaming the function AND calling it explicitly is overkill, the rename is sufficient",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_b48b941d",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "1. It is added here because, _run_eos_cmds not only raise AristaRpcError, but also re-raises  other exceptions that may occur in _get_eos_master(). \nMoreover, check_cli_command only catches, AristaRpcError.\nThe try-exception block can be removed from here, but it has to be added in check_cli_commands(). But I added here to log initialization failure.\n\n2. Agreed. no need to set availability flag here as it is being set when _run_eos_cmds is called. And it is safe to remove it from here.",
+      "parentUuid": "7a8ec9b2_30ca3750",
       "range": {
         "startLine": 78,
         "startChar": 8,
@@ -242,6 +476,24 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_919f7c02",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Will set _force_sync flag when cvx is set to unavailable, instead of here.",
+      "parentUuid": "7a8ec9b2_dab9317b",
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_9abde9d9",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 3
@@ -253,6 +505,30 @@
       "writtenOn": "2016-09-20T20:35:17Z",
       "side": 1,
       "message": "I\u0027m not sure about raising an error when cvx is available. This could lead to a situation where resolving a problem could appear to make things worse as users might be a little confused and frustrated if their net creates work when CVX is unreachable, but suddenly they start failing when CVX becomes reachable. \n\nIn the extreme case, the user may even decide to disconnect CVX in order to get net_creates to go through.\n\nWe\u0027re also going to make debugging harder on ourselves since there are now going to be two types of networks: those that we validated by running them by CVX and those that we didn\u0027t. If we\u0027re going to allow the latter type to exist, let\u0027s completely do away with the former rather than taking a half-measure.",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 63
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8bc5a2_c10db03f",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Agreed behavior of failure is different.\nI guess we wanted to differentiate between cases when CVX is not available (due to connection errors or not finding the eos master), and other errors may happen in RPC call (such as a command execution failure).\n\nMoreover, it is expected that any ml2 mechanism driver can fail create_network if create_network_postcommit fails (create_network catches the exception raised by postcommit and then delete the newrok).",
+      "parentUuid": "7a8ec9b2_9abde9d9",
       "range": {
         "startLine": 131,
         "startChar": 20,
@@ -288,6 +564,30 @@
     },
     {
       "key": {
+        "uuid": "7a8ec9b2_d1c4a493",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "7a8ec9b2_ba49c890",
+      "range": {
+        "startLine": 176,
+        "startChar": 27,
+        "endLine": 176,
+        "endChar": 55
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_dab3f1e7",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 3
@@ -299,6 +599,30 @@
       "writtenOn": "2016-09-20T20:35:17Z",
       "side": 1,
       "message": "The error throwing only when CVX is available could be even worse in the delete case, consider this sequence of events, for example:\n1. CVX becomes unreachable\n2. Net-create\n3. CVX becomes reachable\n4. Net-delete before sync happens\nThis will cause the net-delete to fail until sync succeeds, which may never happen if there\u0027s actually an issue that\u0027s causing CVX to reject the network. Then rather than being in a situation where the network resources are simply not provisioned, you need to disconnect CVX in order to delete the network.",
+      "range": {
+        "startLine": 218,
+        "startChar": 16,
+        "endLine": 220,
+        "endChar": 59
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8bc5a2_dc6e7795",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "net-delete won\u0027t fail because of failure in a mechanism driver\u0027s  delete_network_postcommit.\nnet-delete only logs the error for failure deleting a network in a mechanism driver but network will be deleted.\nAlso other mechanism driver\u0027s delete_network_postcommit will be called because the operation continues even a mechanism driver in the list fails (basically the continue_on_failure flag is set to Ture when calling the driver\u0027s postcommit method)",
+      "parentUuid": "7a8ec9b2_dab3f1e7",
       "range": {
         "startLine": 218,
         "startChar": 16,
@@ -334,6 +658,30 @@
     },
     {
       "key": {
+        "uuid": "5a8bc5a2_5c0987dc",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "sure, should not be an internal method.",
+      "parentUuid": "7a8ec9b2_751d9165",
+      "range": {
+        "startLine": 598,
+        "startChar": 55,
+        "endLine": 598,
+        "endChar": 67
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_d5b825ca",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 3
@@ -345,6 +693,30 @@
       "writtenOn": "2016-09-20T20:35:17Z",
       "side": 1,
       "message": "Is this caught in ML2? Deleting a tenant is probably something that should work in the absence of CVX, especially since we\u0027re deleting the tenant from our DB anyway.",
+      "range": {
+        "startLine": 614,
+        "startChar": 16,
+        "endLine": 614,
+        "endChar": 74
+      },
+      "revId": "14f95d2d130bad75bcdc1560590b3edc1cb7a301",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8bc5a2_0e1f856c",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-09-26T17:32:29Z",
+      "side": 1,
+      "message": "Deleting the tenant from DB happens in L#609. \nIn L#611 call the tenant is deleted from CVX not from DB.\n(delete_tenant can be called from delete/update_port_postcommit and delete_network_postcommit)",
+      "parentUuid": "7a8ec9b2_d5b825ca",
       "range": {
         "startLine": 614,
         "startChar": 16,
