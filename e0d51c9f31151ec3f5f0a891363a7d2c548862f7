@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a98d1f4_13d422bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 6558
+      },
+      "writtenOn": "2016-09-30T20:05:25Z",
+      "side": 1,
+      "message": "Try to keep this under 50 characters per line. It is easier to read",
+      "revId": "e0d51c9f31151ec3f5f0a891363a7d2c548862f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
