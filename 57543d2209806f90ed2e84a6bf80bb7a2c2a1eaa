@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a98d1f4_ca275bb4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-09-30T21:45:21Z",
+      "side": 1,
+      "message": "nit: Can you use password? It\u0027s short enough and I don\u0027t think pss is a very common abbreviation.",
+      "range": {
+        "startLine": 545,
+        "startChar": 41,
+        "endLine": 545,
+        "endChar": 47
+      },
+      "revId": "57543d2209806f90ed2e84a6bf80bb7a2c2a1eaa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
