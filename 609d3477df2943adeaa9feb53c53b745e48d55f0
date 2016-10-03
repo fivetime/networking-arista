@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3a98d1f4_52b2dd4c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-03T21:25:40Z",
+      "side": 1,
+      "message": "Can you change this to bm_and_dvr_supported. As it is it almost sounds like this is dvr support for baremetals (which we don\u0027t really have.)",
+      "range": {
+        "startLine": 316,
+        "startChar": 8,
+        "endLine": 316,
+        "endChar": 24
+      },
+      "revId": "609d3477df2943adeaa9feb53c53b745e48d55f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a98d1f4_cff00a6a",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -13,6 +36,75 @@
       "writtenOn": "2016-10-03T21:17:02Z",
       "side": 1,
       "message": "Why does this need to be a separate method?  Can we not initialize these values when we declare the {} in the init?",
+      "revId": "609d3477df2943adeaa9feb53c53b745e48d55f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a98d1f4_2fb88e74",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-03T21:25:40Z",
+      "side": 1,
+      "message": "I think this should be bm_dvr_supported - I don\u0027t even see a baremetal_supported defined.",
+      "range": {
+        "startLine": 1344,
+        "startChar": 19,
+        "endLine": 1344,
+        "endChar": 41
+      },
+      "revId": "609d3477df2943adeaa9feb53c53b745e48d55f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a98d1f4_af001e03",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-03T21:25:40Z",
+      "side": 1,
+      "message": "Again bm_dvr_supported()",
+      "range": {
+        "startLine": 1928,
+        "startChar": 33,
+        "endLine": 1928,
+        "endChar": 54
+      },
+      "revId": "609d3477df2943adeaa9feb53c53b745e48d55f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a98d1f4_72119951",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-03T21:25:40Z",
+      "side": 1,
+      "message": "bm_dvr_supported",
+      "range": {
+        "startLine": 1936,
+        "startChar": 33,
+        "endLine": 1936,
+        "endChar": 54
+      },
       "revId": "609d3477df2943adeaa9feb53c53b745e48d55f0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
