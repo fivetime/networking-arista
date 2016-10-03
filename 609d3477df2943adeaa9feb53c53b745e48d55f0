@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a98d1f4_cff00a6a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-10-03T21:17:02Z",
+      "side": 1,
+      "message": "Why does this need to be a separate method?  Can we not initialize these values when we declare the {} in the init?",
+      "revId": "609d3477df2943adeaa9feb53c53b745e48d55f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
