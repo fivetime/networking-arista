@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a98d1f4_05401106",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-10-03T21:49:14Z",
+      "side": 1,
+      "message": "These two lines can be removed.",
+      "range": {
+        "startLine": 2008,
+        "startChar": 0,
+        "endLine": 2009,
+        "endChar": 40
+      },
+      "revId": "1a5248d38eabaae86568a1b08c4f9da3ff194ddc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
