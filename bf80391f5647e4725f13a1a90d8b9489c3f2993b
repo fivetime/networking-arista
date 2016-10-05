@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a95cdbc_6a7250e7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "Can you add a comment here saying that sync_svc is set in the mechanism driver?\n\nCan you also rename is to sync_service?",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_a593aba2",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "Why is this an abstract method? Its doing the exact same thing in both the derived classes. Can you move the functionality here?\n\nIf this method return True/False indicating CVX availability, then you can just call this method instead of calling this method and then calling cvx_available() to check the availability status.",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_650e0336",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "nit: could be simplified to\ntry:\n    if self._get_eos_leader():\n        self.set_cvx_available()\n        return\nexcept:\n    # warn\n\nself.set_cvx_unavailable()",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_c51d1768",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "nit: could be simplified to\ntry:\n    if self._get_eos_leader():\n        self.set_cvx_available()\n        return\nexcept:\n    # warn\n\nself.set_cvx_unavailable()",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_05e9bf1a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "nit: new line",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_e5bbf30c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "_get_eos_master() can raise an exception. You should set cvx as unavailable in that case. Maybe move the set_cvx_unavailable() to before try.",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_05ba9fe1",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "Can you rename this to sync_service?",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_45b4a7f1",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "See my comment about this method in Arista driver",
+      "range": {
+        "startLine": 94,
+        "startChar": 17,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_65b523cc",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the exception be raised only if CVX is reachable?",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_05dd3f14",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-05T00:24:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the exception be raised only if CVX is reachable?",
+      "revId": "bf80391f5647e4725f13a1a90d8b9489c3f2993b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
