@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_efaa0185",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-10-10T22:48:44Z",
+      "side": 1,
+      "message": "Can you rename this parameter as it\u0027s really confusing to have segmentation_id and segment_id.",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a95cdbc_c1a079a2",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 7
@@ -47,6 +64,23 @@
       "writtenOn": "2016-10-10T21:47:52Z",
       "side": 1,
       "message": "Is the \"_for_filters\" necessary?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_6f76f13f",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-10-10T22:48:44Z",
+      "side": 1,
+      "message": "may as well do return () instead of result \u003d as it\u0027s never used.",
       "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
