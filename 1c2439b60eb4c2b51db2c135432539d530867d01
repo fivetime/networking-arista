@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a95cdbc_a191ad54",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Can you rename this to \"remember_network_segment\"?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_c1a079a2",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Can you rename this to \"forget_network_segment\"?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_2e6ddf32",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Is the \"_for_filters\" necessary?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_4eff7334",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Can you change this to a dict? List of args is very easy to mess up.",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_2a7e88e4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Can you rename this to mac_to_hostname?",
+      "range": {
+        "startLine": 1851,
+        "startChar": 8,
+        "endLine": 1851,
+        "endChar": 12
+      },
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_c978dd92",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Segments associated with the network needs to be cleaned up from the db.",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_c99ffdb2",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Remove dead code.",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_c9861d65",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "can you rename this to mac_to_hostname?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_895265dc",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Seems redundant.",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_49f68dd8",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Remove dead code.",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_a9ed6990",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Can you just call this _bound_segments()?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_4923ed05",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "Does the port go through the binding process in case of migration?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_b425c0af",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-10T21:47:52Z",
+      "side": 1,
+      "message": "For virtual ports, Arista MD is second from last. But for baremetal ports, Arista driver is the last driver, right?",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
