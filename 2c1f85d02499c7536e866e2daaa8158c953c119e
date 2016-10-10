@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a95cdbc_33c70a97",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-10T18:13:58Z",
+      "side": 1,
+      "message": "I\u0027m still uneasy about failing only when CVX is reachable. Let\u0027s discuss this in this week\u0027s meeting.",
+      "range": {
+        "startLine": 143,
+        "startChar": 20,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "2c1f85d02499c7536e866e2daaa8158c953c119e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
