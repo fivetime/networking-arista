@@ -399,6 +399,24 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_87406558",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-10-11T16:56:50Z",
+      "side": 1,
+      "message": "- Not completed answer in previous reply.\n\n Sure it is redundant and will be removed.",
+      "parentUuid": "fa6399be_57ad4330",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6399be_49f68dd8",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 7
@@ -516,6 +534,24 @@
       "side": 1,
       "message": "In that case, the segment needs to be cleaned up. How is that handled?",
       "parentUuid": "fa6399be_a47e6bac",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_87d6a5c3",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-10-11T16:56:50Z",
+      "side": 1,
+      "message": "It is done in the _handle_port_migration_postcommit, by calling  _try_to_release_dynamic_segment(), delete_network_segment() and forget_network()",
+      "parentUuid": "fa6399be_b1fce43f",
       "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
