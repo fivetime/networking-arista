@@ -504,6 +504,24 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_b1fce43f",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-10-11T07:51:09Z",
+      "side": 1,
+      "message": "In that case, the segment needs to be cleaned up. How is that handled?",
+      "parentUuid": "fa6399be_a47e6bac",
+      "revId": "1c2439b60eb4c2b51db2c135432539d530867d01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6399be_b425c0af",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 7
