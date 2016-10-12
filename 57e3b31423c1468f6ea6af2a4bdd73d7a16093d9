@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_db21204f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-12T20:36:03Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 565,
+        "startChar": 17,
+        "endLine": 565,
+        "endChar": 21
+      },
+      "revId": "57e3b31423c1468f6ea6af2a4bdd73d7a16093d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_bb39cc43",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-12T20:36:03Z",
+      "side": 1,
+      "message": "Can you rename this function to get_eos_master? Then you can implement check_cvx_availability in the base function which will call the appropriate EAPI or JSON get_eos_master.",
+      "range": {
+        "startLine": 688,
+        "startChar": 15,
+        "endLine": 688,
+        "endChar": 37
+      },
+      "revId": "57e3b31423c1468f6ea6af2a4bdd73d7a16093d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_3b1dbcbd",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-12T20:36:03Z",
+      "side": 1,
+      "message": "If you rename the JSON get_eos_leader to have the same name, you can implement this in the base class",
+      "range": {
+        "startLine": 1181,
+        "startChar": 15,
+        "endLine": 1181,
+        "endChar": 35
+      },
+      "revId": "57e3b31423c1468f6ea6af2a4bdd73d7a16093d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
