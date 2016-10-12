@@ -46,6 +46,30 @@
       "revId": "2c1f85d02499c7536e866e2daaa8158c953c119e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_38c78546",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-10-12T18:30:19Z",
+      "side": 1,
+      "message": "I think LOG.error might make more sense - if we want the user to be aware of the issue, but we don\u0027t want to fail the call, error is a little louder than info.",
+      "parentUuid": "fa6399be_d26e6800",
+      "range": {
+        "startLine": 143,
+        "startChar": 20,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "2c1f85d02499c7536e866e2daaa8158c953c119e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
