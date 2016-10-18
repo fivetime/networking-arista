@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_d20233b4",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-10-18T01:28:43Z",
+      "side": 1,
+      "message": "Not sure we actually need to count, seems like we can just check for not empty.\n\nif not self.managed_physnets:",
+      "range": {
+        "startLine": 396,
+        "startChar": 11,
+        "endLine": 396,
+        "endChar": 42
+      },
+      "revId": "2ec5f28afab24be7ae904eb9effc0eddedce53a3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_d2579324",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-10-18T01:28:43Z",
+      "side": 1,
+      "message": "Neutron lib is not an explicit dependency yet.  Needs to be added as a dependency in requirements.txt.  The tests work because we\u0027re getting it via secondary deps.",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "2ec5f28afab24be7ae904eb9effc0eddedce53a3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
