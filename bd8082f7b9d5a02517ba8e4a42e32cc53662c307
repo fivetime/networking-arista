@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_224abd26",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-10-20T16:48:33Z",
+      "side": 1,
+      "message": "Still using \u0027data\u0027 in the msg instead of \u0027log_data\u0027.",
+      "range": {
+        "startLine": 1122,
+        "startChar": 50,
+        "endLine": 1122,
+        "endChar": 66
+      },
+      "revId": "bd8082f7b9d5a02517ba8e4a42e32cc53662c307",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
