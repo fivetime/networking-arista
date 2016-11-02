@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5da102_b73fed85",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-02T18:21:57Z",
+      "side": 1,
+      "message": "All the segments should be stored in the DB and not just the first segment.",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "b84b119f1b22dabdf8453af059ec1f4b1e50120c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_17e7b911",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-02T18:21:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a \u0027continue\u0027 instead? What if there are a number of segments (Vxlan as well as Vlan) and the port needs to be bound to a vlan segment.",
+      "revId": "b84b119f1b22dabdf8453af059ec1f4b1e50120c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_17f8997a",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-02T18:21:57Z",
+      "side": 1,
+      "message": "Can you add a comment saying that the Arista driver should be the second last driver?",
+      "range": {
+        "startLine": 897,
+        "startChar": 27,
+        "endLine": 897,
+        "endChar": 71
+      },
+      "revId": "b84b119f1b22dabdf8453af059ec1f4b1e50120c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
