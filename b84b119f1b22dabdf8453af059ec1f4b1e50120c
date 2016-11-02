@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba5da102_62c3b189",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-02T20:55:59Z",
+      "side": 1,
+      "message": "All the segments will be stored in the DB. In create network, we have only information about static segment, which is stored in the DB in here. The dynamic segment will be stored in update_port_precommit (L#559-L#569)",
+      "parentUuid": "ba5da102_b73fed85",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "b84b119f1b22dabdf8453af059ec1f4b1e50120c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba5da102_17e7b911",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 12
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ba5da102_64773aa0",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-02T20:55:59Z",
+      "side": 1,
+      "message": "It is needed to make it compatible with current behavior where HPB is not supported by CVX and also only VLAN network type is supported by driver.\nWith the current behavior, if tenant network type is VXLAN, no network is getting created on CVX and as a result no port will be plugged to the network.",
+      "parentUuid": "ba5da102_17e7b911",
+      "revId": "b84b119f1b22dabdf8453af059ec1f4b1e50120c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba5da102_17f8997a",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 12
@@ -53,6 +95,30 @@
       "writtenOn": "2016-11-02T18:21:57Z",
       "side": 1,
       "message": "Can you add a comment saying that the Arista driver should be the second last driver?",
+      "range": {
+        "startLine": 897,
+        "startChar": 27,
+        "endLine": 897,
+        "endChar": 71
+      },
+      "revId": "b84b119f1b22dabdf8453af059ec1f4b1e50120c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_64857a58",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-02T20:55:59Z",
+      "side": 1,
+      "message": "Sure, will add the comment.",
+      "parentUuid": "ba5da102_17f8997a",
       "range": {
         "startLine": 897,
         "startChar": 27,
