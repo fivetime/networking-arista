@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a629dbe_08d66a4e",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-11T18:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a629dbe_17404b06",
+      "range": {
+        "startLine": 520,
+        "startChar": 8,
+        "endLine": 520,
+        "endChar": 14
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a629dbe_974d3bc6",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-11T18:34:44Z",
       "side": 1,
       "message": "Both networks and segments can be empty, send request if they are is not empty.",
+      "range": {
+        "startLine": 795,
+        "startChar": 7,
+        "endLine": 796,
+        "endChar": 54
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_c8e1d22b",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-11T18:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a629dbe_974d3bc6",
       "range": {
         "startLine": 795,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9a629dbe_68ea86dc",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-11T18:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a629dbe_edeea820",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 4
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a629dbe_4acdba64",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-11T18:34:44Z",
       "side": 1,
       "message": "The comment does not include all params, and should be the same as the abstract method",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 27
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_4884e209",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-11T18:56:18Z",
+      "side": 1,
+      "message": "Looks like the convention that we\u0027ve followed is not to add help text to methods in the derived classes. I\u0027ll remove the comments from these methods as well as other methods below.",
+      "parentUuid": "9a629dbe_4acdba64",
       "range": {
         "startLine": 1006,
         "startChar": 0,
