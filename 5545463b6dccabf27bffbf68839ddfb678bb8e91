@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a629dbe_00347e47",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-11-11T21:40:03Z",
+      "side": 1,
+      "message": "Do we need to pass the tenant_id here? Since we flattened the models I thought we can get rid of this?",
+      "range": {
+        "startLine": 978,
+        "startChar": 54,
+        "endLine": 978,
+        "endChar": 63
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_200ee28b",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2016-11-11T21:40:03Z",
+      "side": 1,
+      "message": "Assert that device_type is not \u0027\u0027?",
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
