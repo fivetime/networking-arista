@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a629dbe_17404b06",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-11T18:34:44Z",
+      "side": 1,
+      "message": "Is it needed?",
+      "range": {
+        "startLine": 520,
+        "startChar": 8,
+        "endLine": 520,
+        "endChar": 14
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_974d3bc6",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-11T18:34:44Z",
+      "side": 1,
+      "message": "Both networks and segments can be empty, send request if they are is not empty.",
+      "range": {
+        "startLine": 795,
+        "startChar": 7,
+        "endLine": 796,
+        "endChar": 54
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_edeea820",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-11T18:34:44Z",
+      "side": 1,
+      "message": "can it be simplified and have everything in json.loads(...)",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 4
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_4acdba64",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-11T18:34:44Z",
+      "side": 1,
+      "message": "The comment does not include all params, and should be the same as the abstract method",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 27
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_8a051215",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-11T18:34:44Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1056,
+        "endChar": 11
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_8a76f203",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-11T18:34:44Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1354,
+        "startChar": 7,
+        "endLine": 1363,
+        "endChar": 27
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_2a5c067c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2016-11-11T18:34:44Z",
+      "side": 1,
+      "message": "need to be updated with new parameters",
+      "range": {
+        "startLine": 1410,
+        "startChar": 1,
+        "endLine": 1410,
+        "endChar": 11
+      },
+      "revId": "ac35580351bb4962566aff982944dd2d1f157d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
