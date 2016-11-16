@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7a77a97e_6a090ddd",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-16T20:04:31Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7a77a97e_0495f0dc",
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a77a97e_c4b13891",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
