@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a77a97e_8484a0d4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-11-16T19:54:51Z",
+      "side": 1,
+      "message": "nit: InstanceType",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_a4d51cba",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-11-16T19:54:51Z",
+      "side": 1,
+      "message": "nit: VIRTUAL/BAREMETAL_INSTANCE_TYPES",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a629dbe_00347e47",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -36,6 +82,110 @@
       "writtenOn": "2016-11-11T21:40:03Z",
       "side": 1,
       "message": "Assert that device_type is not \u0027\u0027?",
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_0495f0dc",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-11-16T19:54:51Z",
+      "side": 1,
+      "message": "I don\u0027t think we should assert, but we shout return and do nothing. There are plenty of instance types we don\u0027t care about.",
+      "parentUuid": "9a629dbe_200ee28b",
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_c4b13891",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-11-16T19:54:51Z",
+      "side": 1,
+      "message": "Again, return if the type isn\u0027t one we care about",
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_bfb0c944",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-11-16T19:54:51Z",
+      "side": 1,
+      "message": "This seems wrong. Shouldn\u0027t this be \u0027if port:\u0027? Why the \u0027not\u0027?",
+      "range": {
+        "startLine": 1052,
+        "startChar": 8,
+        "endLine": 1052,
+        "endChar": 20
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_ffbfa1f8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-11-16T19:54:51Z",
+      "side": 1,
+      "message": "I\u0027m confused. Why are you seemingly deleting the port twice?",
+      "range": {
+        "startLine": 1053,
+        "startChar": 12,
+        "endLine": 1059,
+        "endChar": 56
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_3fb759d9",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2016-11-16T19:54:51Z",
+      "side": 1,
+      "message": "I\u0027d prefer we do this via json rather than using eapi. I\u0027m fine with doing this for now, because I\u0027m not sure if it\u0027s going to be complications in returning data from another agent in the OSApi, but we should at least open a task bug to explore moving away from EAPI for this.",
+      "range": {
+        "startLine": 887,
+        "startChar": 8,
+        "endLine": 887,
+        "endChar": 59
+      },
       "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
