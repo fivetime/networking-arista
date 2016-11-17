@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a77a97e_2079bfc8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a77a97e_8484a0d4",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a77a97e_a4d51cba",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7a77a97e_607f37ab",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a77a97e_a4d51cba",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a629dbe_00347e47",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2016-11-11T21:40:03Z",
       "side": 1,
       "message": "Do we need to pass the tenant_id here? Since we flattened the models I thought we can get rid of this?",
+      "range": {
+        "startLine": 978,
+        "startChar": 54,
+        "endLine": 978,
+        "endChar": 63
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_80537338",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a629dbe_00347e47",
       "range": {
         "startLine": 978,
         "startChar": 54,
@@ -124,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "7a77a97e_563205f3",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a77a97e_6a090ddd",
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a77a97e_c4b13891",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -135,6 +225,24 @@
       "writtenOn": "2016-11-16T19:54:51Z",
       "side": 1,
       "message": "Again, return if the type isn\u0027t one we care about",
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_e038a7f0",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a77a97e_c4b13891",
       "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -164,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "7a77a97e_d606151b",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T20:14:32Z",
+      "side": 1,
+      "message": "If the last port is deleted from an instance, we want to cleanup the instance from CVX (There isn\u0027t a separate notification when the instance is deleted)",
+      "parentUuid": "7a77a97e_bfb0c944",
+      "range": {
+        "startLine": 1052,
+        "startChar": 8,
+        "endLine": 1052,
+        "endChar": 20
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a77a97e_ffbfa1f8",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -175,6 +307,30 @@
       "writtenOn": "2016-11-16T19:54:51Z",
       "side": 1,
       "message": "I\u0027m confused. Why are you seemingly deleting the port twice?",
+      "range": {
+        "startLine": 1053,
+        "startChar": 12,
+        "endLine": 1059,
+        "endChar": 56
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_7650e1d4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T20:14:32Z",
+      "side": 1,
+      "message": "This is deleting the instance and not the port.",
+      "parentUuid": "7a77a97e_ffbfa1f8",
       "range": {
         "startLine": 1053,
         "startChar": 12,
