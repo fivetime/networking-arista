@@ -387,6 +387,30 @@
       "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_32cf4e2a",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-17T23:10:17Z",
+      "side": 1,
+      "message": "Yep, we definitely should. Once we have a JSON equivalent, we should replace these.",
+      "parentUuid": "7a77a97e_92710279",
+      "range": {
+        "startLine": 887,
+        "startChar": 8,
+        "endLine": 887,
+        "endChar": 59
+      },
+      "revId": "5545463b6dccabf27bffbf68839ddfb678bb8e91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
