@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a77a97e_ed2eb0a3",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-18T18:18:36Z",
+      "side": 1,
+      "message": "Thats much simpler. Thanks!",
+      "parentUuid": "7a77a97e_ab23cbbb",
+      "range": {
+        "startLine": 711,
+        "startChar": 21,
+        "endLine": 711,
+        "endChar": 60
+      },
+      "revId": "6ff502953fdaf1585a1e1942e5361ca6eeeed8d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a77a97e_561f3e5a",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 4
@@ -53,6 +77,24 @@
       "writtenOn": "2016-11-18T15:11:48Z",
       "side": 1,
       "message": "nit:\n\nLOG.debug(\"segments \u003d %s\", all_segments)",
+      "revId": "6ff502953fdaf1585a1e1942e5361ca6eeeed8d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_4d37a4fe",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-18T18:18:36Z",
+      "side": 1,
+      "message": "That was a debugging statement. I have removed it.",
+      "parentUuid": "7a77a97e_f6b84a13",
       "revId": "6ff502953fdaf1585a1e1942e5361ca6eeeed8d6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
