@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a77a97e_ab23cbbb",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-18T15:11:48Z",
+      "side": 1,
+      "message": "consider this equivalent:\n\n\nvmDict \u003d dict( (v[\u0027id\u0027], v) for v in vms )",
+      "range": {
+        "startLine": 711,
+        "startChar": 21,
+        "endLine": 711,
+        "endChar": 60
+      },
+      "revId": "6ff502953fdaf1585a1e1942e5361ca6eeeed8d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_561f3e5a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-18T15:11:48Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "6ff502953fdaf1585a1e1942e5361ca6eeeed8d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_f6b84a13",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-18T15:11:48Z",
+      "side": 1,
+      "message": "nit:\n\nLOG.debug(\"segments \u003d %s\", all_segments)",
+      "revId": "6ff502953fdaf1585a1e1942e5361ca6eeeed8d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
