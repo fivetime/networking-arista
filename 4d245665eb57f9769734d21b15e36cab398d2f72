@@ -22,6 +22,30 @@
       "revId": "4d245665eb57f9769734d21b15e36cab398d2f72",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_445bd854",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-23T01:19:49Z",
+      "side": 1,
+      "message": "Yes, if we are not able to apply security groups, then we need to raise an exception. The point of clean_acls is to roll back acls from switches if we fail to configure acls on any switch.",
+      "parentUuid": "5a74a57a_2495fc3f",
+      "range": {
+        "startLine": 461,
+        "startChar": 16,
+        "endLine": 461,
+        "endChar": 33
+      },
+      "revId": "4d245665eb57f9769734d21b15e36cab398d2f72",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
