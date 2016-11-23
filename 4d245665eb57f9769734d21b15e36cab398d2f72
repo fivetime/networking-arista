@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5a74a57a_8e096b2f",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-23T16:07:30Z",
+      "side": 1,
+      "message": "rather than interpolate the string in the previous line:\n\nLOG.warning(message, binding[\u0027switch_id\u0027])",
+      "range": {
+        "startLine": 460,
+        "startChar": 16,
+        "endLine": 460,
+        "endChar": 36
+      },
+      "revId": "4d245665eb57f9769734d21b15e36cab398d2f72",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_2495fc3f",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 5
@@ -42,6 +65,29 @@
         "startChar": 16,
         "endLine": 461,
         "endChar": 33
+      },
+      "revId": "4d245665eb57f9769734d21b15e36cab398d2f72",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_d30cf044",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-23T16:07:30Z",
+      "side": 1,
+      "message": "rather than interpolate the string in 480...\n\nLOG.warning(message, binding[\u0027switch_id\u0027])",
+      "range": {
+        "startLine": 482,
+        "startChar": 28,
+        "endLine": 482,
+        "endChar": 35
       },
       "revId": "4d245665eb57f9769734d21b15e36cab398d2f72",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
