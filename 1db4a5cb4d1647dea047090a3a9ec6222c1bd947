@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_d2f76a57",
+        "filename": "devstack/plugin.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-30T19:45:49Z",
+      "side": 1,
+      "message": "Default needs to be added to settings file.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 83
+      },
+      "revId": "1db4a5cb4d1647dea047090a3a9ec6222c1bd947",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_b2e58ea9",
+        "filename": "devstack/plugin.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-30T19:45:49Z",
+      "side": 1,
+      "message": "Make sure to add entry in settings file to set the default: False.  Otherwise iniset here will set it as blank if it\u0027s not defined.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "1db4a5cb4d1647dea047090a3a9ec6222c1bd947",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_12f1e26a",
+        "filename": "devstack/plugin.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-30T19:45:49Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "1db4a5cb4d1647dea047090a3a9ec6222c1bd947",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_92fdf23d",
+        "filename": "devstack/plugin.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-11-30T19:45:49Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 84
+      },
+      "revId": "1db4a5cb4d1647dea047090a3a9ec6222c1bd947",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
