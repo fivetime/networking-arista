@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_4b7c7c72",
+        "filename": "devstack/plugin.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-11-30T22:53:24Z",
+      "side": 1,
+      "message": "These are all optional attributes. Since a default value has been defined in the ML2 options, I have changed this to conditionally set the attributes.",
+      "parentUuid": "5a74a57a_d2f76a57",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 83
+      },
+      "revId": "1db4a5cb4d1647dea047090a3a9ec6222c1bd947",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_b2e58ea9",
         "filename": "devstack/plugin.sh",
         "patchSetId": 1
