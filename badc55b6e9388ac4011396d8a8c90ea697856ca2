@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_584c4842",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "These should be move up to Neutron import group.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_18de503f",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "Why not make this a list of string vs extending in each line?\n\ncmds \u003d [\n     \u0027show openstack agent uuid\u0027,\n     \u0027show openstack instances\u0027,\n     ...\n]",
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_f8a434ba",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "54\u002655 can be consolidated to:\n\ncalls \u003d list(\n     mock.call(cmds\u003d[cmd], commands_to_log\u003d[cmd]) for cmd in cmds\n)",
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_789f4450",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "Since this is using OpenStack test framework:\n\nself.assertIn(vlan.vlan_id, assigned)",
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_98dc2014",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "self.assertFalse(vlan.allocated)",
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_98f3409e",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "self.assertTrue(vlan.allocated)",
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_b8a63c51",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "No need to create the generator inline, but do have to work around change in range for python3.\n\nassigned \u003d list(range(1, 11))\nassigned +\u003d range(21, 31)",
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_d8185887",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2016-12-02T15:31:06Z",
+      "side": 1,
+      "message": "assigned \u003d list(range(51, 61)\nassigned +\u003d range(71, 81)",
+      "revId": "badc55b6e9388ac4011396d8a8c90ea697856ca2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
