@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_b04f5a91",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-12-02T00:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_1073ae81",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "a87cef88cc737c72288e3d87dcca5f12315b33c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_d07cd674",
         "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-01T23:49:41Z",
       "side": 1,
       "message": "can you use assert_has_calls instead",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "a87cef88cc737c72288e3d87dcca5f12315b33c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_b3a044f6",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_type_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2016-12-02T00:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_d07cd674",
       "range": {
         "startLine": 57,
         "startChar": 12,
