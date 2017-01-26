@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a461143_d05aea82",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-01-26T23:10:38Z",
+      "side": 1,
+      "message": "Since similar checks are already in place in update port, is this check needed in here?",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 815,
+        "endChar": 18
+      },
+      "revId": "29193eb639ab4a3f08d36a629a7254449497f099",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
