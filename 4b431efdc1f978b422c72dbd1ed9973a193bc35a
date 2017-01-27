@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a461143_f075f8f9",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-01-27T23:49:33Z",
+      "side": 1,
+      "message": "then no need for translation for debug",
+      "range": {
+        "startLine": 1213,
+        "startChar": 18,
+        "endLine": 1213,
+        "endChar": 20
+      },
+      "revId": "4b431efdc1f978b422c72dbd1ed9973a193bc35a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_5067ac4c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-01-27T23:49:33Z",
+      "side": 1,
+      "message": "same comment.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 22,
+        "endLine": 1218,
+        "endChar": 24
+      },
+      "revId": "4b431efdc1f978b422c72dbd1ed9973a193bc35a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
