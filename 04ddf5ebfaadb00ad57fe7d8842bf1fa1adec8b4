@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa31d9ce_c1f70f57",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_59015d69",
+      "range": {
+        "startLine": 1042,
+        "startChar": 9,
+        "endLine": 1042,
+        "endChar": 31
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa31d9ce_79faa176",
         "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-14T20:29:44Z",
       "side": 1,
       "message": "Same as above",
+      "range": {
+        "startLine": 1066,
+        "startChar": 8,
+        "endLine": 1066,
+        "endChar": 42
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa31d9ce_e196d3ee",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_79faa176",
       "range": {
         "startLine": 1066,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fa31d9ce_019cc70d",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_b9f09992",
+      "range": {
+        "startLine": 1087,
+        "startChar": 8,
+        "endLine": 1087,
+        "endChar": 42
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa31d9ce_1932855f",
         "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-14T20:29:44Z",
       "side": 1,
       "message": "Same as above",
+      "range": {
+        "startLine": 1107,
+        "startChar": 9,
+        "endLine": 1107,
+        "endChar": 42
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa31d9ce_41a23f4c",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_1932855f",
       "range": {
         "startLine": 1107,
         "startChar": 9,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fa31d9ce_618bc3c3",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_7941c1a8",
+      "range": {
+        "startLine": 1127,
+        "startChar": 8,
+        "endLine": 1127,
+        "endChar": 42
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa31d9ce_d9446db8",
         "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-14T20:29:44Z",
       "side": 1,
       "message": "mechanism_arista.db_lib.reset_mock()",
+      "range": {
+        "startLine": 1203,
+        "startChar": 8,
+        "endLine": 1203,
+        "endChar": 31
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa31d9ce_e1bdf368",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_d9446db8",
       "range": {
         "startLine": 1203,
         "startChar": 8,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fa31d9ce_01c3e7ed",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_f913f1b5",
+      "range": {
+        "startLine": 1237,
+        "startChar": 8,
+        "endLine": 1237,
+        "endChar": 47
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa31d9ce_1919a5d7",
         "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2017-02-14T20:29:44Z",
       "side": 1,
       "message": "mechanism_arista.db_lib.reset_mock()",
+      "range": {
+        "startLine": 1278,
+        "startChar": 8,
+        "endLine": 1278,
+        "endChar": 47
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa31d9ce_61b2e395",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_1919a5d7",
       "range": {
         "startLine": 1278,
         "startChar": 8,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "fa31d9ce_81afd728",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_390ae979",
+      "range": {
+        "startLine": 1308,
+        "startChar": 8,
+        "endLine": 1308,
+        "endChar": 47
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa31d9ce_7928e1e2",
         "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
         "patchSetId": 4
@@ -220,6 +436,30 @@
       "writtenOn": "2017-02-14T20:29:44Z",
       "side": 1,
       "message": "mechanism_arista.db_lib.reset_mock()",
+      "range": {
+        "startLine": 1338,
+        "startChar": 8,
+        "endLine": 1338,
+        "endChar": 47
+      },
+      "revId": "04ddf5ebfaadb00ad57fe7d8842bf1fa1adec8b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa31d9ce_c1a54f47",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-02-14T22:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa31d9ce_7928e1e2",
       "range": {
         "startLine": 1338,
         "startChar": 8,
