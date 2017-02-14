@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa31d9ce_fc122356",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-02-14T19:07:30Z",
+      "side": 1,
+      "message": "nit: additional line",
+      "revId": "ccff34b65d8f2fb6cea2ba9097900a80e47ded82",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
