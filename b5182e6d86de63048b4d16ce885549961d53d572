@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa31d9ce_d0612dd5",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-02-17T01:32:07Z",
+      "side": 1,
+      "message": "Should be reset_mock() here (and other places).  Calling reset() here invokes the fake method of the mock and does not reset call list.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 32,
+        "endLine": 1087,
+        "endChar": 37
+      },
+      "revId": "b5182e6d86de63048b4d16ce885549961d53d572",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
