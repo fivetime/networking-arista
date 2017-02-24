@@ -22,6 +22,30 @@
       "revId": "42f08dd9f5684bd84bdaa7cf86fb66f434c01750",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da36d5c6_8437ca4b",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-02-24T19:53:27Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "da36d5c6_a44e8e38",
+      "range": {
+        "startLine": 689,
+        "startChar": 12,
+        "endLine": 690,
+        "endChar": 44
+      },
+      "revId": "42f08dd9f5684bd84bdaa7cf86fb66f434c01750",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
