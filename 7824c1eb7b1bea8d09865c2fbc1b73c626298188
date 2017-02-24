@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da36d5c6_8e43646b",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2017-02-24T21:45:36Z",
+      "side": 1,
+      "message": "Indentation needs to be moved left by 1 tab.",
+      "revId": "7824c1eb7b1bea8d09865c2fbc1b73c626298188",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
