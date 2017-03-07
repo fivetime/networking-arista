@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a30ddce_638d0731",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-03-07T23:26:04Z",
+      "side": 1,
+      "message": "Couldn\u0027t context being used here? \ndef get_port_binding_level(context, filters):\n      session \u003d context.session\n...",
+      "range": {
+        "startLine": 442,
+        "startChar": 4,
+        "endLine": 442,
+        "endChar": 30
+      },
+      "revId": "93d9057dcb5ce3061b0ea7adf654945612ea68f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
