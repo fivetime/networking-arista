@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a30ddce_43b643dd",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2017-03-07T23:24:42Z",
+      "side": 1,
+      "message": "Nit: Comment what 0 is referring to here or define it as a constant",
+      "revId": "9858cc4913813f5a8fc14467e86f34d97bd8d479",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
