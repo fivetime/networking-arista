@@ -16,6 +16,24 @@
       "revId": "9858cc4913813f5a8fc14467e86f34d97bd8d479",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a30ddce_c325d3c2",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-08T00:15:04Z",
+      "side": 1,
+      "message": "Good catch. If we\u0027re going to check on segment, we really should check that all segments are in the db.",
+      "parentUuid": "9a30ddce_43b643dd",
+      "revId": "9858cc4913813f5a8fc14467e86f34d97bd8d479",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
