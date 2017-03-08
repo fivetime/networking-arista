@@ -22,6 +22,30 @@
       "revId": "36bd59b337d5193866be6bb7ad90ba9e181f1f53",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a30ddce_b502d009",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-08T01:26:45Z",
+      "side": 1,
+      "message": "It\u0027s conditionally setting it to false of the next line, this is the only place it can be set to True. The logic is to check if initially check that we know of the network, then check that we know of every relevant segment.",
+      "parentUuid": "9a30ddce_72222e03",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 38
+      },
+      "revId": "36bd59b337d5193866be6bb7ad90ba9e181f1f53",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
