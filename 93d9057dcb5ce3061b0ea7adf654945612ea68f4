@@ -22,6 +22,30 @@
       "revId": "93d9057dcb5ce3061b0ea7adf654945612ea68f4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a30ddce_a02a6c7c",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-03-08T19:51:00Z",
+      "side": 1,
+      "message": "We\u0027re going to have to revisit this in Pike because of engine façade work [1].\n\n[1] http://git.openstack.org/cgit/openstack/neutron/tree/neutron/db/api.py#n208",
+      "parentUuid": "9a30ddce_638d0731",
+      "range": {
+        "startLine": 442,
+        "startChar": 4,
+        "endLine": 442,
+        "endChar": 30
+      },
+      "revId": "93d9057dcb5ce3061b0ea7adf654945612ea68f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
