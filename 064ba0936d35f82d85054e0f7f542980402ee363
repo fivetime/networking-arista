@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a30ddce_34a494b8",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-11T00:42:36Z",
+      "side": 1,
+      "message": "Can you explain the need for this? When is delete network segments getting called with segments set to None (or an empty list)?",
+      "range": {
+        "startLine": 1610,
+        "startChar": 7,
+        "endLine": 1611,
+        "endChar": 18
+      },
+      "revId": "064ba0936d35f82d85054e0f7f542980402ee363",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a30ddce_74aa8c86",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-11T00:42:36Z",
+      "side": 1,
+      "message": "Again, when is this case hitting?",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 18
+      },
+      "revId": "064ba0936d35f82d85054e0f7f542980402ee363",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a30ddce_b4988479",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-11T00:42:36Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 223,
+        "endChar": 18
+      },
+      "revId": "064ba0936d35f82d85054e0f7f542980402ee363",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
