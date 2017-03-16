@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a1ced50_899a5dc4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-03-16T16:43:53Z",
+      "side": 1,
+      "message": "When HPB is not supported the segments list is empty and no need to call _run_opoenstack_cmds to send any command to cvx.",
+      "parentUuid": "9a30ddce_34a494b8",
+      "range": {
+        "startLine": 1610,
+        "startChar": 7,
+        "endLine": 1611,
+        "endChar": 18
+      },
+      "revId": "064ba0936d35f82d85054e0f7f542980402ee363",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a30ddce_74aa8c86",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1a1ced50_e913d10b",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-03-16T16:43:53Z",
+      "side": 1,
+      "message": "similar to comment in below( in delete_network). \nMoreover, the network_segments can return [].\nIn the latest patch added the check in L#121",
+      "parentUuid": "9a30ddce_74aa8c86",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 18
+      },
+      "revId": "064ba0936d35f82d85054e0f7f542980402ee363",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a30ddce_b4988479",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-11T00:42:36Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 223,
+        "endChar": 18
+      },
+      "revId": "064ba0936d35f82d85054e0f7f542980402ee363",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1ced50_e9459117",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-03-16T16:43:53Z",
+      "side": 1,
+      "message": "I one of the tempest test run there was exception from L#227 because of segments was empty. \nIn the latest patch moved the checking for segments to L#227",
+      "parentUuid": "9a30ddce_b4988479",
       "range": {
         "startLine": 222,
         "startChar": 8,
