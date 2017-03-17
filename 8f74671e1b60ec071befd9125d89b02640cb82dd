@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_68eec98c",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2017-03-17T21:30:18Z",
+      "side": 1,
+      "message": "Do we know what causes TransportError? Why does retrying fix it? And why try 10 times?",
+      "revId": "8f74671e1b60ec071befd9125d89b02640cb82dd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
