@@ -16,6 +16,24 @@
       "revId": "8f74671e1b60ec071befd9125d89b02640cb82dd",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1ced50_254a37c6",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-03-18T00:49:10Z",
+      "side": 1,
+      "message": "- The error (i.e. TrasportError exception) happens because of connection failure and in this case it was due to the packet drops on the connection to the server. Don\u0027t know the root cause of packet drop in the test bed yet (there are lots of collisions on the interface which indicates network congestion)\n- With retry, it recovers as the condition seems to be transient. \n- No solid reason for the 10, but int the test the retry happens within 300msec (in case of connection error) and with 10 retry still it is under 1 sec. (however, if connection timeout happens it may add more delay)",
+      "parentUuid": "1a1ced50_68eec98c",
+      "revId": "8f74671e1b60ec071befd9125d89b02640cb82dd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
