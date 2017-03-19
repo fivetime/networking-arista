@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_221ead63",
+        "filename": "etc/ml2_conf_arista.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-03-19T17:04:23Z",
+      "side": 1,
+      "message": "physnets",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "2adadedeaf6ca88e8b6c49391b5e1b26250e0796",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
