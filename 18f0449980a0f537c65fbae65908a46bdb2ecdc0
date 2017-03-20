@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_78d10957",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-03-20T15:34:09Z",
+      "side": 1,
+      "message": "Consider matching the pattern in line 434 and consolidate the returns into one statement :\n\nreturn [\n    binding_level.get(driver_api.BOUND_SEGMENT)\n    for binding_level in (context.binding_levels or [])\n]",
+      "range": {
+        "startLine": 428,
+        "startChar": 12,
+        "endLine": 431,
+        "endChar": 21
+      },
+      "revId": "18f0449980a0f537c65fbae65908a46bdb2ecdc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
