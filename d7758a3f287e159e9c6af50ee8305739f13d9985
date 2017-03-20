@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_8ee83ab6",
+        "filename": "requirements.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-20T18:04:28Z",
+      "side": 0,
+      "message": "arista_sec_gp still needs this. Not sure if you\u0027d rather leave it in for now and make a similar change there in a separate review, or make the change to arista_sec_gp as part of this review.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "d7758a3f287e159e9c6af50ee8305739f13d9985",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

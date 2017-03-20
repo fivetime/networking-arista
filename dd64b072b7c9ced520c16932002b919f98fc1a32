@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_4ebd6267",
+        "filename": "networking_arista/common/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-20T18:04:28Z",
+      "side": 1,
+      "message": "Is this all copied from arista_ml2.py?",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "dd64b072b7c9ced520c16932002b919f98fc1a32",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
