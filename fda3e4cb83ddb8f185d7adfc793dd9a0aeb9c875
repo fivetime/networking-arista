@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_5de16499",
+        "filename": "networking_arista/common/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-21T17:06:22Z",
+      "side": 1,
+      "message": "If your intention is to eventually make use of this with the ML2 driver, you may want to preserve the return None behavior in the case of connectivity errors as the ML2 driver makes use that to know that it must rediscover the cvx master and force a sync. Or is your intention to call execute from a try-except AristaRpcError-except Exception and force cvx master rediscovery from the except AristaRpcError?",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 56
+      },
+      "revId": "fda3e4cb83ddb8f185d7adfc793dd9a0aeb9c875",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1ced50_fde930e7",
+        "filename": "networking_arista/common/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-21T17:06:22Z",
+      "side": 1,
+      "message": "This should never be the case for the L3 plugin or the security group plugin. Is here because you intend to use this in the ML2 driver in the future?",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 70
+      },
+      "revId": "fda3e4cb83ddb8f185d7adfc793dd9a0aeb9c875",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1ced50_fd2770c7",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-21T17:06:22Z",
+      "side": 1,
+      "message": "Can you add this to the sample config ini?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 46
+      },
+      "revId": "fda3e4cb83ddb8f185d7adfc793dd9a0aeb9c875",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
