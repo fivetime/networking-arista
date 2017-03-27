@@ -22,6 +22,29 @@
       "revId": "8624c8ceb60a1ac9bd764c36a002cdd7c0f9d663",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffe62b97_dfa4c2bb",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-03-27T18:14:07Z",
+      "side": 1,
+      "message": "Can you put the retry in the new common/api\u0027s execute() so that the security driver (and eventually ML2) retry as well?",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 32
+      },
+      "revId": "8624c8ceb60a1ac9bd764c36a002cdd7c0f9d663",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
