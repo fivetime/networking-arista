@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffe62b97_3f6e0e95",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-03-27T18:11:12Z",
+      "side": 1,
+      "message": "We should use range() to be compliant with py2/3.",
+      "range": {
+        "startLine": 377,
+        "startChar": 21,
+        "endLine": 377,
+        "endChar": 27
+      },
+      "revId": "8624c8ceb60a1ac9bd764c36a002cdd7c0f9d663",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
