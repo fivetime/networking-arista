@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff0334d_fba43dbb",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-04-07T22:00:05Z",
+      "side": 1,
+      "message": "I think L#1690 can be removed and self.drv.ndb can be used here.",
+      "range": {
+        "startLine": 1697,
+        "startChar": 8,
+        "endLine": 1697,
+        "endChar": 12
+      },
+      "revId": "354c1112ec309add384d77a37f1eaddca8fe4c28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_bbaeb595",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-04-07T22:00:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1699,
+        "startChar": 8,
+        "endLine": 1699,
+        "endChar": 11
+      },
+      "revId": "354c1112ec309add384d77a37f1eaddca8fe4c28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_3b9aa56d",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-04-07T22:00:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1701,
+        "startChar": 8,
+        "endLine": 1701,
+        "endChar": 11
+      },
+      "revId": "354c1112ec309add384d77a37f1eaddca8fe4c28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
