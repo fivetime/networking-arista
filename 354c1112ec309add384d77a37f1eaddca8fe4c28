@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bff0334d_30507fd4",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-04-07T23:21:22Z",
+      "side": 1,
+      "message": "We could do this, but it will be inconsistent with other test cases.  Could we merge this for now to unblock the gate (we are unable to merge anything master at the moment) and I\u0027ll make a follow up patch to refactor the cases?",
+      "parentUuid": "bff0334d_fba43dbb",
+      "range": {
+        "startLine": 1697,
+        "startChar": 8,
+        "endLine": 1697,
+        "endChar": 12
+      },
+      "revId": "354c1112ec309add384d77a37f1eaddca8fe4c28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bff0334d_bbaeb595",
         "filename": "networking_arista/tests/unit/ml2/test_arista_mechanism_driver.py",
         "patchSetId": 1
