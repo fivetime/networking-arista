@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bff0334d_25de863d",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-04-12T16:48:38Z",
+      "side": 1,
+      "message": "Good suggestion. Will add the porposed change to the topology.",
+      "parentUuid": "bff0334d_200fe637",
+      "revId": "374fd6ae288b6b6be5d3d82dd1b775cd337981b2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bff0334d_dbe38b33",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-04-10T22:58:57Z",
       "side": 1,
       "message": "Rather than iterate through the whole list, why not just try to get the host by both name (see above) and hostname:\nhost_info \u003d response[1][\u0027hosts\u0027].get(hostname, None)\nif not host_info:\n    host_info.get( response[1][\u0027hosts\u0027].get(name, None)\nswitch_id \u003d host_info[\u0027name\u0027]",
+      "range": {
+        "startLine": 2015,
+        "startChar": 28,
+        "endLine": 2016,
+        "endChar": 61
+      },
+      "revId": "374fd6ae288b6b6be5d3d82dd1b775cd337981b2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_0597024a",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-04-12T16:48:38Z",
+      "side": 1,
+      "message": "With the above comment in topology change this will be possible.",
+      "parentUuid": "bff0334d_dbe38b33",
       "range": {
         "startLine": 2015,
         "startChar": 28,
