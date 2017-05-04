@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f044301_6948b9cb",
+        "filename": "etc/ml2_conf_arista.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "I think this should be deprecated too, whether the switches are MLAG\u0027d is no longer relevant, and this could add confusion",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_46fa8a42",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "1. Can you specify the format of the IP/credentials here? I assume it\u0027s the same as in switch_info for security groups?\n2. In light of discussion for yesterday, I think we won\u0027t default to primary*, so remove that",
+      "range": {
+        "startLine": 128,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_494cddc6",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "Can you use switch? swi makes me think software image, and switch isn\u0027t much longer",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_a98801c6",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "Can you use more descriptive names here? It\u0027s hard to understand what part1-4 are",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 29
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_898545b0",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "See above",
+      "range": {
+        "startLine": 132,
+        "startChar": 16,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_e940490a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "Update this message",
+      "range": {
+        "startLine": 168,
+        "startChar": 37,
+        "endLine": 168,
+        "endChar": 61
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_e9b5e9ef",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "Do we need to be concerned about this? Can we deprecate mlag_configured as well?",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 32
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_d4ebe0ad",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "IIRC, in the meeting, someone mentioned using the gateway ip unconditionally. Why aren\u0027t we doing that here?",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 33
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_74776c3c",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-04T17:39:02Z",
+      "side": 1,
+      "message": "Does this cause an error for v6? Or is that mask just silently dropped in the format?",
+      "range": {
+        "startLine": 255,
+        "startChar": 33,
+        "endLine": 255,
+        "endChar": 43
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
