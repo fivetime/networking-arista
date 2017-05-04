@@ -496,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "3f044301_fd891c26",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T20:44:36Z",
+      "side": 1,
+      "message": "For got to mention that, the intention to add the check _virtual_mac_addr inside the loop was that the _additionaRouterCmdsDict[\u0027create\u0027]  currently includes only [\u0027ip virtual-router mac-address {0}\u0027 ] command. So it must be added to the list if _virtual_mac_addr is set.\nThe  _additionaRouterCmdsDict[\u0027create\u0027]  may include additional commands (not related to _virtul_mac_addr)  and those commands should be added to the list unconditionaly.",
+      "parentUuid": "3f044301_8988ac1f",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 61
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_e98e1026",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -525,6 +549,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "3f044301_e98e1026",
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_fdb7dcd7",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T20:44:36Z",
+      "side": 1,
+      "message": "Same as added new reply.",
+      "parentUuid": "3f044301_7577663c",
       "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
