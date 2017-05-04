@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f044301_47acc18b",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f044301_46fa8a42",
+      "range": {
+        "startLine": 128,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_494cddc6",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
