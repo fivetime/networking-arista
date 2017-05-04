@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "3f044301_6eb1e68f",
+        "filename": "networking_arista/common/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-05-04T18:16:36Z",
+      "side": 1,
+      "message": "Why do we need to move the session code here from __init__?",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_46fa8a42",
         "filename": "networking_arista/common/config.py",
         "patchSetId": 1
@@ -87,6 +110,29 @@
         "startChar": 12,
         "endLine": 129,
         "endChar": 29
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_2902b8b5",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-05-04T18:16:36Z",
+      "side": 1,
+      "message": "We should avoid using : as a separator since it we\u0027re likely to encounter v6 corner cases down the road.  What if we used MultiOpt+URIOpt and required everything to be a URI.  Oslo config would validate the structure for us and python urllib makes it easy to parse out the components we need.",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 53
       },
       "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -157,6 +203,46 @@
         "endLine": 179,
         "endChar": 32
       },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_8988ac1f",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-05-04T18:16:36Z",
+      "side": 1,
+      "message": "virtual_mac_addr does not change, so can remove it from the loop and switch to generator expression:\n\nif self._virtual_mac_addr:\n    cmds.extend(\n      c for c in self._additionalRouterCmdsDict[\u0027create\u0027]\n      if VIRTUAL_MAC_ADDR_CMD in c\n    ) and self._virtual_mac_addr",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 61
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_e98e1026",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-05-04T18:16:36Z",
+      "side": 1,
+      "message": "Can use similar construct as above.",
       "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
