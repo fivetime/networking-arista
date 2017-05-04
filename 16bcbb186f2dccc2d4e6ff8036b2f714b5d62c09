@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f044301_fa56c506",
+        "filename": "etc/ml2_conf_arista.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "It is still relevant for the IPv6 setup. For the IPv6 we still to use existing commands to configure IP address on the switches.",
+      "parentUuid": "3f044301_6948b9cb",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_6eb1e68f",
         "filename": "networking_arista/common/api.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-04T18:16:36Z",
       "side": 1,
       "message": "Why do we need to move the session code here from __init__?",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_3562fe3f",
+        "filename": "networking_arista/common/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "During test I noticed, intermittent failure such as \u0027Error while trying to connect ...\u0027. After moving it to here, those errors gone away.",
+      "parentUuid": "3f044301_6eb1e68f",
       "range": {
         "startLine": 77,
         "startChar": 7,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3f044301_153382ad",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f044301_494cddc6",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_a98801c6",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -140,6 +212,54 @@
     },
     {
       "key": {
+        "uuid": "3f044301_55e34a34",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "Based on the current proposed format the switch can be user:pass@switchname also switchname. So in that case the part1 can be username and in some cases can be switchname.\nWill try to come up with different name.",
+      "parentUuid": "3f044301_a98801c6",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 29
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_150a62d1",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "Do you mean to have something like this (MultiOpt with types URI)?\nhttp://switch1,https://switch2,...",
+      "parentUuid": "3f044301_2902b8b5",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_898545b0",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -151,6 +271,30 @@
       "writtenOn": "2017-05-04T17:39:02Z",
       "side": 1,
       "message": "See above",
+      "range": {
+        "startLine": 132,
+        "startChar": 16,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_95f552ce",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "same replay as before",
+      "parentUuid": "3f044301_898545b0",
       "range": {
         "startLine": 132,
         "startChar": 16,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "3f044301_75c9a676",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "This is for username and it is not the deprected primary_l3_host. Do you mean change the option \u0027primary_l3_host_username\u0027 name?",
+      "parentUuid": "3f044301_e940490a",
+      "range": {
+        "startLine": 168,
+        "startChar": 37,
+        "endLine": 168,
+        "endChar": 61
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_e9b5e9ef",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -197,6 +365,30 @@
       "writtenOn": "2017-05-04T17:39:02Z",
       "side": 1,
       "message": "Do we need to be concerned about this? Can we deprecate mlag_configured as well?",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 32
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_559b4a71",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "Same comment as the one in ml2_conf_arista.ini",
+      "parentUuid": "3f044301_e9b5e9ef",
       "range": {
         "startLine": 179,
         "startChar": 11,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "3f044301_d5887a20",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f044301_8988ac1f",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 61
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_e98e1026",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -243,6 +459,24 @@
       "writtenOn": "2017-05-04T18:16:36Z",
       "side": 1,
       "message": "Can use similar construct as above.",
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_7577663c",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f044301_e98e1026",
       "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -272,6 +506,30 @@
     },
     {
       "key": {
+        "uuid": "3f044301_b5f96e81",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "For the IPv6 case we still need to keep current behavior. For the IPv4 we can use gateway ip when setting \u0027ip address virtual\u0027",
+      "parentUuid": "3f044301_d4ebe0ad",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 33
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f044301_74776c3c",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -283,6 +541,30 @@
       "writtenOn": "2017-05-04T17:39:02Z",
       "side": 1,
       "message": "Does this cause an error for v6? Or is that mask just silently dropped in the format?",
+      "range": {
+        "startLine": 255,
+        "startChar": 33,
+        "endLine": 255,
+        "endChar": 43
+      },
+      "revId": "16bcbb186f2dccc2d4e6ff8036b2f714b5d62c09",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_754886cb",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-04T19:13:15Z",
+      "side": 1,
+      "message": "No. The format silently drops it.",
+      "parentUuid": "3f044301_74776c3c",
       "range": {
         "startLine": 255,
         "startChar": 33,
