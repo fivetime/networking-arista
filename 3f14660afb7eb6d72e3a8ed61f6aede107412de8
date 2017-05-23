@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff0f0b1f_718125fb",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-05-23T19:00:12Z",
+      "side": 1,
+      "message": "Don\u0027t we need to continue to filter on host_id for DVR ports?",
+      "revId": "3f14660afb7eb6d72e3a8ed61f6aede107412de8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
