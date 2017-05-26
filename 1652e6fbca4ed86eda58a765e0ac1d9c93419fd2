@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff0f0b1f_42aa5b19",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-26T21:28:04Z",
+      "side": 1,
+      "message": "Now the get_reader_session() should be instead of get_session() in this case.\nHowever, if you backport this patch to older release, I think you need to use get_session().",
+      "revId": "1652e6fbca4ed86eda58a765e0ac1d9c93419fd2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
