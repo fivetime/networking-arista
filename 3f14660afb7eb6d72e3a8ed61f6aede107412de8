@@ -16,6 +16,24 @@
       "revId": "3f14660afb7eb6d72e3a8ed61f6aede107412de8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0f0b1f_1d72a1e4",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-05-26T16:00:29Z",
+      "side": 1,
+      "message": "No need to use host_id, as all the entry related to the port eventually needs to be deleted from the table.\nFrom delete_port method (in ml2 plugin) the delete_port_precommit is called:\n\u003edef delete_port(self, context, id, l3_port_check\u003dTrue):\n\u003e         ...\n\u003e          with session.begin(subtransactions\u003dTrue):\n\u003e              ....\n\u003e              if device_owner \u003d\u003d const.DEVICE_OWNER_DVR_INTERFACE:\n\u003e                  bindings \u003d db.get_distributed_port_bindings(context.session, id)\n\u003e                  for bind in bindings:\n\u003e                      levels \u003d db.get_binding_levels(context.session, id, bind.host)\n\u003e                      mech_context \u003d driver_context.PortContext(self, context, port, network, bind, levels)\n\u003e                      self.mechanism_manager.delete_port_precommit(mech_context)\n\u003e              else:\n\u003e                  levels \u003d db.get_binding_levels(context.session, id,binding.host)\n\u003e                  mech_context \u003d driver_context.PortContext(self, context, port, network, binding, levels)\n\u003e                  self.mechanism_manager.delete_port_precommit(mech_context)\n\u003e              ....\n\u003e              super(Ml2Plugin, self).delete_port(context, id)\n\u003e\nFor the DVR interface, for each binding levels from distirbuted_port_bindings table delete_port_precommit is called, and when forget_port(port_id) is invoked, in the first call all entries with related to the port_id will be deleted regardless of the host in the provisioned table. As test showed this does not cause any issue.\nAt the end of the delete_port_precommit, the delete_port() is getting called which eventually removed the port from neutron ports table. At this point there should not be any port in arista_provisioned_vms.\n----\nThe other option, as discussed in the meeting instead of this change, is to delete all the ports from arista_provisioned_vms in delete_network_precommit, if delete network fails due to existence of a port in the provisioned table.",
+      "parentUuid": "ff0f0b1f_718125fb",
+      "revId": "3f14660afb7eb6d72e3a8ed61f6aede107412de8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
