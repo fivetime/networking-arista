@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7f231b9d_f769cff8",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-06-14T20:58:52Z",
+      "side": 1,
+      "message": "Why not inherit from worker.PeriodicWorker, and just override the __init__ and start methods:\n\ndef __init__(self, rpc, ndb):\n   self.ndb \u003d ndb\n   self.rpc \u003d rpc\n   self.sync_service \u003d arista_ml2.SyncService(rpc, ndb)\n   rpc.sync_service \u003d self.sync_service\n   super(AristaSyncWorker, self).__init__(self.sync_service.do_synchronize, \n                            cfg.CONF.ml2_arista.sync_interval, None)\n\ndef start(self):\n   self.cleanup_db()\n   self.rpc.clear_region_updated_time()\n   super(AristaSyncWorker, self).start()",
+      "parentUuid": "7f231b9d_00788a8d",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "a083129b4fa8e6dfc6e2ffa94cc3a55dbc93ac6b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f231b9d_023c2be0",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 2
