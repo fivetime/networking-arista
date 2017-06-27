@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f201791_37960695",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-06-27T02:14:00Z",
+      "side": 1,
+      "message": "I know this isn\u0027t really part of this review, but why does this need to be a loop? Can\u0027t we just do \u0027neighbors.get(host_id,None)\u0027",
+      "range": {
+        "startLine": 2000,
+        "startChar": 12,
+        "endLine": 2000,
+        "endChar": 37
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_574ce240",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-06-27T02:14:00Z",
+      "side": 1,
+      "message": "This is the switch hostname, can you make that clear with the variable name?",
+      "range": {
+        "startLine": 2002,
+        "startChar": 20,
+        "endLine": 2002,
+        "endChar": 28
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_3772867c",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-06-27T02:14:00Z",
+      "side": 1,
+      "message": "Why not grab the switch host id while you\u0027re here (if it exists.) Saves doing it below",
+      "range": {
+        "startLine": 2002,
+        "startChar": 31,
+        "endLine": 2002,
+        "endChar": 75
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_77cebeb4",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-06-27T02:14:00Z",
+      "side": 1,
+      "message": "The naming convention here is really confusing. This block is all referring to switch info and switch id. Can you refrain from using the word \u0027host\u0027 as I take host to mean hypervisor/server",
+      "range": {
+        "startLine": 2011,
+        "startChar": 12,
+        "endLine": 2014,
+        "endChar": 66
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_1719ca20",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-06-27T02:14:00Z",
+      "side": 1,
+      "message": "This seems convoluted in the case of \u003e4.19.0 releases. hostid is the same as host_info[\u0027name\u0027]. Rather than looking it up twice, It seems to me this should be something more like:\n\nif not host_info:\n    switch_id \u003d neighbors[neighbor][\u0027toPort\u0027][0][\u0027hostid\u0027]\nelse:\n     switch_id \u003d host_info[\u0027name\u0027]\n\nBut if you just grab it unconditionally above as I suggest, then this just becomes:\n\nif not switch_id:\n    switch_id \u003d response[1][\u0027hosts\u0027][switchHostname][\u0027name\u0027]",
+      "range": {
+        "startLine": 2015,
+        "startChar": 38,
+        "endLine": 2015,
+        "endChar": 55
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
