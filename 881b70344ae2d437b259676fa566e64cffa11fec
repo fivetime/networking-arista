@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f201791_6a7c76eb",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-06-27T18:01:57Z",
+      "side": 1,
+      "message": "The keys format in the  \u0027show network physical-topology neighbors\u0027 are \u003chostname\u003e-\u003cportname\u003e. So the host_id cannot be directly be used to retrieve the entry.",
+      "parentUuid": "5f201791_37960695",
+      "range": {
+        "startLine": 2000,
+        "startChar": 12,
+        "endLine": 2000,
+        "endChar": 37
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f201791_574ce240",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "5f201791_8a28f296",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-06-27T18:01:57Z",
+      "side": 1,
+      "message": "Sure, will modify.",
+      "parentUuid": "5f201791_3772867c",
+      "range": {
+        "startLine": 2002,
+        "startChar": 31,
+        "endLine": 2002,
+        "endChar": 75
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_eab40682",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-06-27T18:01:57Z",
+      "side": 1,
+      "message": "Will change name to represent the switch name.",
+      "parentUuid": "5f201791_574ce240",
+      "range": {
+        "startLine": 2002,
+        "startChar": 20,
+        "endLine": 2002,
+        "endChar": 28
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f201791_77cebeb4",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5f201791_45a1adf7",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-06-27T18:01:57Z",
+      "side": 1,
+      "message": "Will simplify this block based on above comments., perhaps it will be removed.",
+      "parentUuid": "5f201791_77cebeb4",
+      "range": {
+        "startLine": 2011,
+        "startChar": 12,
+        "endLine": 2014,
+        "endChar": 66
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f201791_1719ca20",
         "filename": "networking_arista/ml2/arista_ml2.py",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2017-06-27T02:14:00Z",
       "side": 1,
       "message": "This seems convoluted in the case of \u003e4.19.0 releases. hostid is the same as host_info[\u0027name\u0027]. Rather than looking it up twice, It seems to me this should be something more like:\n\nif not host_info:\n    switch_id \u003d neighbors[neighbor][\u0027toPort\u0027][0][\u0027hostid\u0027]\nelse:\n     switch_id \u003d host_info[\u0027name\u0027]\n\nBut if you just grab it unconditionally above as I suggest, then this just becomes:\n\nif not switch_id:\n    switch_id \u003d response[1][\u0027hosts\u0027][switchHostname][\u0027name\u0027]",
+      "range": {
+        "startLine": 2015,
+        "startChar": 38,
+        "endLine": 2015,
+        "endChar": 55
+      },
+      "revId": "881b70344ae2d437b259676fa566e64cffa11fec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_a5c40141",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-06-27T18:01:57Z",
+      "side": 1,
+      "message": "Sure, that approach would work as well. Will modify it.",
+      "parentUuid": "5f201791_1719ca20",
       "range": {
         "startLine": 2015,
         "startChar": 38,
