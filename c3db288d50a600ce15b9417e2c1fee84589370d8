@@ -16,6 +16,24 @@
       "revId": "c3db288d50a600ce15b9417e2c1fee84589370d8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1d235d_6fa32a02",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-07-07T18:13:56Z",
+      "side": 1,
+      "message": "I think we do want to verify that link info is present before binding. Checking for switch_id was already arbitrary as we need port_id as well. Simply checking that link info is non-empty tells us that the ironic port was configured with switch/port id and the ironic API will enforce that both of those fields are valid, so it\u0027s not strictly necessary to validate that again here.",
+      "parentUuid": "3f1d235d_9461f914",
+      "revId": "c3db288d50a600ce15b9417e2c1fee84589370d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
