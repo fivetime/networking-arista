@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1d235d_9461f914",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-07-07T18:06:50Z",
+      "side": 1,
+      "message": "Since dependency to switch_id is removed, do we really need the #337-342?",
+      "revId": "c3db288d50a600ce15b9417e2c1fee84589370d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
