@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1d235d_d40091ae",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-07-07T17:48:20Z",
+      "side": 1,
+      "message": "Line 342 is equivalent to this conditional.",
+      "revId": "55f4dbe886b13ffc65a53ad16d2a1f29ff4ffa63",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
