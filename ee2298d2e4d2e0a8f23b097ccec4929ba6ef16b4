@@ -22,6 +22,30 @@
       "revId": "ee2298d2e4d2e0a8f23b097ccec4929ba6ef16b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff346bd7_e341310d",
+        "filename": "networking_arista/ml2/arista_ml2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-07-25T23:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff346bd7_c3818d4c",
+      "range": {
+        "startLine": 1762,
+        "startChar": 8,
+        "endLine": 1763,
+        "endChar": 21
+      },
+      "revId": "ee2298d2e4d2e0a8f23b097ccec4929ba6ef16b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
