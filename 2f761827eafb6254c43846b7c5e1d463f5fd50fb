@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f436f4f_89f1246e",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "The upstream style is based on PEP8, so this should be:\n\ndef get_trunk_port(subport_id):",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_cda737bd",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "Consider having the database execute the join, by replacing lines: 461-464 with:\nreturn sessions.query(\n    trunk_models.Trunk.query.join(trunk_models.Trunk.subports).filter(\n        trunk_models.Subport.port_id\u003dsubport_id).first().port\n)",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_ade4f3e0",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "Trunk port is a SQLAlchemy object, so we know the attribute exists:\n\ndevice_id \u003d trunk_port.device_id",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_0da77fa9",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "We know that device_owner is boolean True so:\n\nis_vm_boot \u003d device_id",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_2dd8031c",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "device_id \u003d trunk_port.device_id",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_edf1db6c",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "Consider replacing 431-432 with:\n\ncmds.extend(\n    \u0027no port id %s\u0027 s[\u0027port_id\u0027] for s in trunk_details[\u0027sub_ports\u0027]\n)",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_4d02273f",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "Consider replacing 448-449 with:\n\ncmds.extend(\n    \u0027no port id %s\u0027 s[\u0027port_id\u0027] for s in trunk_details[\u0027sub_ports\u0027]\n)",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_8da12f49",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "OpenStack requires imports to be grouped according to PEP8.  This import should occur between lines 27 and 28.",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_6d8a8bbf",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "device_id \u003d db_lib.get_trunk_port(port_id)[\u0027device_id\u0027]",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f436f4f_2da92323",
+        "filename": "networking_arista/ml2/rpc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-14T21:00:29Z",
+      "side": 1,
+      "message": "Don\u0027t forget to add trunk_details param comment here too.",
+      "revId": "2f761827eafb6254c43846b7c5e1d463f5fd50fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
