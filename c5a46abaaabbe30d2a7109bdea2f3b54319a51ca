@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f287b81_88692ffa",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-08-28T18:40:43Z",
+      "side": 1,
+      "message": "get_parent_trunk_port would be more descriptive",
+      "range": {
+        "startLine": 458,
+        "startChar": 4,
+        "endLine": 458,
+        "endChar": 18
+      },
+      "revId": "c5a46abaaabbe30d2a7109bdea2f3b54319a51ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_88524f3a",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-08-28T18:40:43Z",
+      "side": 1,
+      "message": "If the trunk port doesn\u0027t exist, you\u0027re going to get a \u0027has no port attribute\u0027 exception here.",
+      "range": {
+        "startLine": 475,
+        "startChar": 46,
+        "endLine": 475,
+        "endChar": 51
+      },
+      "revId": "c5a46abaaabbe30d2a7109bdea2f3b54319a51ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_2826bbcf",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-08-28T18:40:43Z",
+      "side": 1,
+      "message": "Can you add a comment explaining why this is necessary?",
+      "range": {
+        "startLine": 634,
+        "startChar": 8,
+        "endLine": 636,
+        "endChar": 52
+      },
+      "revId": "c5a46abaaabbe30d2a7109bdea2f3b54319a51ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_a81bcb7e",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-08-28T18:40:43Z",
+      "side": 1,
+      "message": "Update this comment",
+      "range": {
+        "startLine": 708,
+        "startChar": 20,
+        "endLine": 708,
+        "endChar": 66
+      },
+      "revId": "c5a46abaaabbe30d2a7109bdea2f3b54319a51ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_0b93f95c",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-08-28T18:40:43Z",
+      "side": 1,
+      "message": "I think this is going to cause problems for HPB. I can\u0027t think of any reason that trunk ports should be incompatible with HPB, so only getting static segments seems like the wrong this to do here.\n\nThe correct solution is probably to handle subports within their own update_ports and use the segments in the context, rather than querying the db.",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 41
+      },
+      "revId": "c5a46abaaabbe30d2a7109bdea2f3b54319a51ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_4b022171",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-08-28T18:40:43Z",
+      "side": 1,
+      "message": "Again, this won\u0027t work with HPB",
+      "range": {
+        "startLine": 379,
+        "startChar": 28,
+        "endLine": 380,
+        "endChar": 67
+      },
+      "revId": "c5a46abaaabbe30d2a7109bdea2f3b54319a51ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
