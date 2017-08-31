@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f287b81_b4bd0b03",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "The initialization in line 240 and the \"or\" are not necessary. \n\nreturn set(nit[0] for in session.query(...))",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_34b0fbdc",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "Neutron (OpenStack) style prefers using unittest\u0027s assert methods.\n\nself.assertEqual(db_lib.get_all_anet_nets(), {net_1_id, net_2_id})",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_b4c3cb37",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertFalse(db_lib.tenant_provisioned(tenant_1_id))",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_54e267d6",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_d4cd375d",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertTrue",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_94d32f01",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertFalse",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_7408c390",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertTrue",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_34febb6a",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertFalse",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_f4fb9375",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertTrue",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_d43bf734",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertTrue",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_b4f18b97",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertFalse",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_94ec4fbb",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-08-31T15:34:31Z",
+      "side": 1,
+      "message": "self.assertFalse",
+      "revId": "81e3f25f97543d725d4e9c2d26ff766ca050fb31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
