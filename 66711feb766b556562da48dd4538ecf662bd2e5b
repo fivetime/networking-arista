@@ -25,6 +25,75 @@
     },
     {
       "key": {
+        "uuid": "7f287b81_789e5555",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-09-01T21:27:09Z",
+      "side": 1,
+      "message": "you can use:\n        trunk_port \u003d (session.query(trunk_models.SubPort).\n                      filter_by(port_id\u003dsubport_id).first())\nto avoid using \\.\n\nSimilar comment for line 462.",
+      "range": {
+        "startLine": 474,
+        "startChar": 55,
+        "endLine": 474,
+        "endChar": 56
+      },
+      "revId": "66711feb766b556562da48dd4538ecf662bd2e5b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_18a071a5",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-09-01T21:27:09Z",
+      "side": 1,
+      "message": "It can be simplified using:\nif trunk_port:\n   return trunk_port.port\n\nsame comment for line 464-468",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 34
+      },
+      "revId": "66711feb766b556562da48dd4538ecf662bd2e5b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_d8b0a9e0",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-09-01T21:27:09Z",
+      "side": 1,
+      "message": "this line may need to move after line27",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "66711feb766b556562da48dd4538ecf662bd2e5b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f287b81_b29e1fb6",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 6
@@ -64,6 +133,75 @@
         "startChar": 30,
         "endLine": 430,
         "endChar": 64
+      },
+      "revId": "66711feb766b556562da48dd4538ecf662bd2e5b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_38c1ed2f",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-09-01T21:27:09Z",
+      "side": 1,
+      "message": "trunk_port can be None. \nCan you check it validity before using it.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 8,
+        "endLine": 1014,
+        "endChar": 64
+      },
+      "revId": "66711feb766b556562da48dd4538ecf662bd2e5b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_d8e549de",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-09-01T21:27:09Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1037,
+        "startChar": 8,
+        "endLine": 1037,
+        "endChar": 64
+      },
+      "revId": "66711feb766b556562da48dd4538ecf662bd2e5b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_9826a116",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-09-01T21:27:09Z",
+      "side": 1,
+      "message": "Are the \u0027name\u0027 and \u0027segurity_groups\u0027 all the time present in support_current? otherwise you can use .get(..)",
+      "range": {
+        "startLine": 1054,
+        "startChar": 0,
+        "endLine": 1055,
+        "endChar": 51
       },
       "revId": "66711feb766b556562da48dd4538ecf662bd2e5b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
