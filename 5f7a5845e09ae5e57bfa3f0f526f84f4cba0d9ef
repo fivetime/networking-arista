@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f287b81_6455a3fa",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 23630
+      },
+      "writtenOn": "2017-09-01T02:34:17Z",
+      "side": 1,
+      "message": "I recommend to write like this (much easier to read):\n\n        all_ports \u003d (session\n            .query(port_model, binding_level_model, segment_model)\n            .join( binding_level_model)\n            .join(segment_model)\n            .filter(port_model.tenant_id \u003d\u003d tenant_id,\n                    binding_level_model.host !\u003d none,\n                    port_model.device_id !\u003d none,\n                    port_model.network_id !\u003d none)\n        )",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "5f7a5845e09ae5e57bfa3f0f526f84f4cba0d9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
