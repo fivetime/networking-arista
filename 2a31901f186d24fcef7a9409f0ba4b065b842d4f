@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f287b81_e9004eae",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f287b81_c5fb7cbe",
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f287b81_30372002",
         "filename": "networking_arista/tests/unit/common/test_db_lib.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-31T15:18:35Z",
       "side": 1,
       "message": "self.assertEqual(tenants, {tenant_1_id, tenant_2_id})",
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_2972d67d",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f287b81_30372002",
       "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7f287b81_096f1a93",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f287b81_f03cf8e1",
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f287b81_d027bcc9",
         "filename": "networking_arista/tests/unit/common/test_db_lib.py",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-08-31T15:18:35Z",
       "side": 1,
       "message": "self.assertEqual(tenants, {tenant_1_id, tenant_2_id})",
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_e96bae82",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f287b81_d027bcc9",
       "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7f287b81_c968f288",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f287b81_d010dc59",
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f287b81_eb23e9a5",
         "filename": "networking_arista/tests/unit/ml2/test_arista_sync.py",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2017-08-31T15:18:35Z",
       "side": 1,
       "message": "Why assign this variable to class?  It is not used anywhere but here.",
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_690d7ee7",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_sync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f287b81_eb23e9a5",
       "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -127,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "7f287b81_4912c20b",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_sync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "It\u0027s done to semi care about ordering. All the calls through get_tenant should be ordered, but the create_instance_bulk order will depend on the order the db return the instances. The calls after the create_instance_bulks should also be ordered.",
+      "parentUuid": "7f287b81_5967424e",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 455,
+        "endChar": 25
+      },
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f287b81_d95c524c",
         "filename": "networking_arista/tests/unit/utils.py",
         "patchSetId": 2
@@ -138,6 +270,30 @@
       "writtenOn": "2017-08-31T15:18:35Z",
       "side": 1,
       "message": "Consider making this stub inherit from driver_api.NetworkContext",
+      "range": {
+        "startLine": 101,
+        "startChar": 25,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "2a31901f186d24fcef7a9409f0ba4b065b842d4f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_a92c864a",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-01T01:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f287b81_d95c524c",
       "range": {
         "startLine": 101,
         "startChar": 25,
