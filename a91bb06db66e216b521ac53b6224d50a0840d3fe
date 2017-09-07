@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f287b81_58054e0f",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-07T22:10:29Z",
+      "side": 1,
+      "message": "Should use a generator here:\n\nreturn [segment[0] for segment in segments]",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_b82e7289",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-07T22:10:29Z",
+      "side": 1,
+      "message": "Calling eval is insecure and should not be used inside a driver.  json.loads() should work as secure way to load profile.",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_1841063a",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-07T22:10:29Z",
+      "side": 1,
+      "message": "Same security issue with eval as above.",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_989bb6c7",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-07T22:10:29Z",
+      "side": 1,
+      "message": "Replace 324-328:\n\ncmds.extend(\n    \u0027segment level %d id %s\u0027 % (s.level, s.segment_id)\n    for s in segments\n)",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_38a60211",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-07T22:10:29Z",
+      "side": 1,
+      "message": "Use similar generator expression as above.",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_d88dbe7c",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-07T22:10:29Z",
+      "side": 1,
+      "message": "Why not just call with keyword parameter?\n\nself.drv.set_subport(resource, event, trigger, payload\u003dpayload)",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_98e9761b",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-07T22:10:29Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
