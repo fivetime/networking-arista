@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f287b81_fd474c1c",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-07T21:26:29Z",
+      "side": 1,
+      "message": "The join should do this automatically because segment id is a foreign key in the PortBindingLevel table.",
+      "range": {
+        "startLine": 465,
+        "startChar": 20,
+        "endLine": 466,
+        "endChar": 66
+      },
+      "revId": "800ac00536e8164efd1c3533884be30917cb9292",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_82bea362",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-07T21:26:29Z",
+      "side": 1,
+      "message": "Logically equivalent to:\nif not port.get(\u0027trunk_details\u0027) or host",
+      "range": {
+        "startLine": 670,
+        "startChar": 11,
+        "endLine": 671,
+        "endChar": 51
+      },
+      "revId": "800ac00536e8164efd1c3533884be30917cb9292",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
