@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "7f287b81_ce9a946d",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-09-08T00:41:48Z",
+      "side": 1,
+      "message": "If the result in \u0027if trunk_port:\u0027 is not True, there will be error when using \u0027device_id\u0027, \u0027tenant_id\u0027, ... in the following code. \nYou may need to return if the condition is false.",
+      "revId": "a91bb06db66e216b521ac53b6224d50a0840d3fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f287b81_1841063a",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 9
