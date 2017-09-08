@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f2577a7_b6fe29ac",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-09-08T21:10:29Z",
+      "side": 1,
+      "message": "Can\u0027t use resp as the return vehicle because it could be the case that resp.json throws a ValueError, in which case resp is a Response object, but we want an empty dict. The latest patch set just directly returns an empty dict if an exception is hit.",
+      "parentUuid": "5f2577a7_812acae4",
+      "revId": "dcbba24a9c260f248ec1ea82d521032317185214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f2577a7_a146e64e",
         "filename": "networking_arista/tests/unit/ml2/rpc/test_arista_json_rpc_wrapper.py",
         "patchSetId": 2
