@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f2577a7_812acae4",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2017-09-08T17:42:50Z",
+      "side": 1,
+      "message": "Instead of putting all the or {} in the get requests why not have resp \u003d {} here. I don\u0027t believe it\u0027ll have any effect on the POST/PUT/DELETE methods as we aren\u0027t checking return codes there.",
+      "revId": "dcbba24a9c260f248ec1ea82d521032317185214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f2577a7_a146e64e",
         "filename": "networking_arista/tests/unit/ml2/rpc/test_arista_json_rpc_wrapper.py",
         "patchSetId": 2
