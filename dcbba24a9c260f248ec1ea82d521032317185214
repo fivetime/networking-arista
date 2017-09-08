@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2577a7_a146e64e",
+        "filename": "networking_arista/tests/unit/ml2/rpc/test_arista_json_rpc_wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-09-08T17:04:17Z",
+      "side": 1,
+      "message": "self.assertIsNotNone()",
+      "revId": "dcbba24a9c260f248ec1ea82d521032317185214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
