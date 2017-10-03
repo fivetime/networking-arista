@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f515b1d_50a9418e",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-10-03T20:05:12Z",
+      "side": 1,
+      "message": "Not sure we need the database to count all the objects here.  We probably need experiment and consider a followup patch using either exists()+scalar() query or just retrieving the first result.",
+      "revId": "39fb3df2edd62964707aa11202c14cac57dc18c9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
