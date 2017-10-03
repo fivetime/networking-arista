@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f515b1d_707c3deb",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_sync.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-10-03T20:18:21Z",
+      "side": 1,
+      "message": "Do we need this logic that breaks out the expected calls so granularly?  If so can be more concise with:\n\nself.rpc.assert_has_calls(expected_calls[:idx])\nself.rpc.assert_has_calls(expected_calls[idx:idx+2], any_order\u003dTrue)\nself.rpc.assert_has_calls(expected_calls[idx+2])\n\nOr just check that all of the calls are made without considering the order:\nself.rpc.assert_has_calls(expected_calls, any_order\u003dTrue)",
+      "revId": "d29721ce2cc743445663ba1c1ba3497e6c07c186",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
