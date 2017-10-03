@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f515b1d_f064ade7",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_sync.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-10-03T19:46:55Z",
+      "side": 1,
+      "message": "Consider just making this a static uuid such as\nbbbbbbbb-1111-1111-bbbbbbbbbbbb. Test logs are more easily comparable between runs since the value won\u0027t randomly change.",
+      "revId": "d24d4e2eb1a9e3006aaa40e888156cf5e0efb261",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f515b1d_9099f9d1",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_sync.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-10-03T19:46:55Z",
+      "side": 1,
+      "message": "Similar comment as above.",
+      "revId": "d24d4e2eb1a9e3006aaa40e888156cf5e0efb261",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
