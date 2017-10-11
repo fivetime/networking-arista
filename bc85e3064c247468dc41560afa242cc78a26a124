@@ -16,6 +16,24 @@
       "revId": "bc85e3064c247468dc41560afa242cc78a26a124",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f4e5783_703be6ea",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-10-11T16:17:45Z",
+      "side": 1,
+      "message": "We call register with EOS at ML2 initialization, but if the create region failed there, then sync_start would be called before register with EOS is called again as it\u0027s called within synchronize.",
+      "parentUuid": "5f4e5783_792198fb",
+      "revId": "bc85e3064c247468dc41560afa242cc78a26a124",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
