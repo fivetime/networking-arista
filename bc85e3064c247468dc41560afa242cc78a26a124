@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f4e5783_792198fb",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2017-10-11T13:10:53Z",
+      "side": 1,
+      "message": "When would we hit this code? Shouldn\u0027t the region be created in register_with_eos() before the sync starts?",
+      "revId": "bc85e3064c247468dc41560afa242cc78a26a124",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
