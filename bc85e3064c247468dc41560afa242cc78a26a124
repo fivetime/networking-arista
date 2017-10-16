@@ -34,6 +34,24 @@
       "revId": "bc85e3064c247468dc41560afa242cc78a26a124",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f4e5783_bf63f041",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2017-10-16T20:39:10Z",
+      "side": 1,
+      "message": "In that case why don\u0027t we call register_with_eos() again? If the region doesn\u0027t exist we also want to set the update interval so it\u0027s correct.",
+      "parentUuid": "5f4e5783_703be6ea",
+      "revId": "bc85e3064c247468dc41560afa242cc78a26a124",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
