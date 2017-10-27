@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4b6375_eecbb047",
+        "filename": "networking_arista/ml2/arista_sec_gp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-10-27T22:14:29Z",
+      "side": 1,
+      "message": "_run_eos_cmds can raise exception and should be caught in here.",
+      "revId": "7b3a973710b46283863be9e028685011b12da76f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
