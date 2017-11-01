@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4b6375_dce966b7",
+        "filename": "networking_arista/db/migration/alembic_migrations/env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-11-01T15:16:06Z",
+      "side": 1,
+      "message": "In the code above, there\u0027s a handler if the option does not exist.  Seems like one would be needed here too.",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 72
+      },
+      "revId": "a35a4bbc42d685d87a04338558e02231b23fa5cc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
