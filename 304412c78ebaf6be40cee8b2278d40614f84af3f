@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f4b6375_579c01bf",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-11-02T21:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4b6375_437fabdf",
+      "range": {
+        "startLine": 619,
+        "startChar": 16,
+        "endLine": 619,
+        "endChar": 40
+      },
+      "revId": "304412c78ebaf6be40cee8b2278d40614f84af3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f4b6375_23ceef2c",
         "filename": "networking_arista/ml2/rpc/arista_eapi.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-02T18:51:33Z",
       "side": 1,
       "message": "I\u0027m a little worried about adding segment levels in an arbitrary order here. I don\u0027t think we have any CLI or SM tests on the CVX agent side that make sure it\u0027s handled safely there. If we\u0027re going to do this here, we should add those tests, but I think ordering by segment level here is the simpler short term solution.",
+      "range": {
+        "startLine": 629,
+        "startChar": 32,
+        "endLine": 631,
+        "endChar": 48
+      },
+      "revId": "304412c78ebaf6be40cee8b2278d40614f84af3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_d7d111fd",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-11-02T21:11:21Z",
+      "side": 1,
+      "message": "The result from the query for segments should be ordered list based on level.\nI corrected the get_port_binding_level() to return the ordered list of segments based on level (similar get_network_segments_by_port_id() ) \n(somehow I thought it returns the ordered list similar to get_binding_levels)",
+      "parentUuid": "3f4b6375_23ceef2c",
       "range": {
         "startLine": 629,
         "startChar": 32,
