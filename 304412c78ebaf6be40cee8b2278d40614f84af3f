@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4b6375_437fabdf",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-02T18:51:33Z",
+      "side": 1,
+      "message": "This is just extra work for DVR ports since we\u0027re going to have to get the binding levels for each host there. It\u0027s be good to add a \n\nand device_owner !\u003d DEVICE_OWNER_DVR_INTERFACE:\n\nhere",
+      "range": {
+        "startLine": 619,
+        "startChar": 16,
+        "endLine": 619,
+        "endChar": 40
+      },
+      "revId": "304412c78ebaf6be40cee8b2278d40614f84af3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_23ceef2c",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-02T18:51:33Z",
+      "side": 1,
+      "message": "I\u0027m a little worried about adding segment levels in an arbitrary order here. I don\u0027t think we have any CLI or SM tests on the CVX agent side that make sure it\u0027s handled safely there. If we\u0027re going to do this here, we should add those tests, but I think ordering by segment level here is the simpler short term solution.",
+      "range": {
+        "startLine": 629,
+        "startChar": 32,
+        "endLine": 631,
+        "endChar": 48
+      },
+      "revId": "304412c78ebaf6be40cee8b2278d40614f84af3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_c3d83bf0",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-02T18:51:33Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 666,
+        "startChar": 32,
+        "endLine": 668,
+        "endChar": 60
+      },
+      "revId": "304412c78ebaf6be40cee8b2278d40614f84af3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_a3e1bf9d",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-02T18:51:33Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 676,
+        "startChar": 24,
+        "endLine": 678,
+        "endChar": 52
+      },
+      "revId": "304412c78ebaf6be40cee8b2278d40614f84af3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_83dec3d7",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-02T18:51:33Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 693,
+        "startChar": 24,
+        "endLine": 695,
+        "endChar": 51
+      },
+      "revId": "304412c78ebaf6be40cee8b2278d40614f84af3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
