@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4b6375_11d79df0",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-03T18:40:48Z",
+      "side": 1,
+      "message": "Please add a db_lib test for this function. I added db_lib tests here:\nhttps://review.openstack.org/#/c/498065/10/networking_arista/tests/unit/common/test_db_lib.py\n\nFeel free to use that template",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 36
+      },
+      "revId": "139442789e758d0d81744249b1eaec5eb20f4438",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_d106a586",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-03T18:40:48Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 45
+      },
+      "revId": "139442789e758d0d81744249b1eaec5eb20f4438",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_718491d3",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-03T18:40:48Z",
+      "side": 1,
+      "message": "Can you either modify the existing test case for this function to test segment port binding is as expected, or add another test case?",
+      "range": {
+        "startLine": 588,
+        "startChar": 8,
+        "endLine": 588,
+        "endChar": 28
+      },
+      "revId": "139442789e758d0d81744249b1eaec5eb20f4438",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_316a9919",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2017-11-03T18:40:48Z",
+      "side": 1,
+      "message": "Again, add some unit testing for segment binding",
+      "range": {
+        "startLine": 419,
+        "startChar": 8,
+        "endLine": 419,
+        "endChar": 28
+      },
+      "revId": "139442789e758d0d81744249b1eaec5eb20f4438",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
