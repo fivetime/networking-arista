@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f485f77_cd34614d",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-11-11T01:33:08Z",
+      "side": 1,
+      "message": "I added test case for the requested methods but the test needs to use newly added methods in utils.py  (such as create_port, create_network) from https://review.openstack.org/#/c/498065/.\nShould we add the test case after merging the #/c/498065/?",
+      "parentUuid": "3f4b6375_11d79df0",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 36
+      },
+      "revId": "139442789e758d0d81744249b1eaec5eb20f4438",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f4b6375_d106a586",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1f485f77_6d244d0e",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-11-11T01:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4b6375_718491d3",
+      "range": {
+        "startLine": 588,
+        "startChar": 8,
+        "endLine": 588,
+        "endChar": 28
+      },
+      "revId": "139442789e758d0d81744249b1eaec5eb20f4438",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f4b6375_316a9919",
         "filename": "networking_arista/ml2/rpc/arista_json.py",
         "patchSetId": 3
@@ -82,6 +130,30 @@
       "writtenOn": "2017-11-03T18:40:48Z",
       "side": 1,
       "message": "Again, add some unit testing for segment binding",
+      "range": {
+        "startLine": 419,
+        "startChar": 8,
+        "endLine": 419,
+        "endChar": 28
+      },
+      "revId": "139442789e758d0d81744249b1eaec5eb20f4438",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f485f77_4d4871cb",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2017-11-11T01:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4b6375_316a9919",
       "range": {
         "startLine": 419,
         "startChar": 8,
