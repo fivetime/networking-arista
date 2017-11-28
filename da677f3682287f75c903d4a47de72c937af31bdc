@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff82abbf_1648a184",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-11-28T19:40:04Z",
+      "side": 1,
+      "message": "nit: It doesn\u0027t impact the SQL emitted, but we should have the filter_by before the order_by.",
+      "revId": "da677f3682287f75c903d4a47de72c937af31bdc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff82abbf_d60b1927",
+        "filename": "networking_arista/tests/unit/ml2/rpc/test_arista_json_rpc_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-11-28T19:40:04Z",
+      "side": 1,
+      "message": "shouldn\u0027t call .update here, just set key directly -- it\u0027s more efficient.\n\nport_network_segments[port[\u0027portId\u0027]] \u003d port[\u0027segments\u0027]",
+      "revId": "da677f3682287f75c903d4a47de72c937af31bdc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff82abbf_f82deb94",
+        "filename": "networking_arista/tests/unit/ml2/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-11-28T19:40:04Z",
+      "side": 1,
+      "message": "\u0027segments\u0027: port.get(\u0027segments\u0027, [])",
+      "revId": "da677f3682287f75c903d4a47de72c937af31bdc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
