@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df87a7cf_04fa1d74",
+        "filename": "networking_arista/db/migration/alembic_migrations/env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2017-12-05T21:42:08Z",
+      "side": 1,
+      "message": "Do we know if this finally is needed when using the \u0027with\u0027 syntax?",
+      "revId": "4c9fabaa3db261a220abf959b466b740172c9154",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
