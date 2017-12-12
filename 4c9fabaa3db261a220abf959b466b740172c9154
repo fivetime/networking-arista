@@ -16,6 +16,24 @@
       "revId": "4c9fabaa3db261a220abf959b466b740172c9154",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df87a7cf_c6cd7966",
+        "filename": "networking_arista/db/migration/alembic_migrations/env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2017-12-12T18:38:08Z",
+      "side": 1,
+      "message": "Yeah the try/finally block can be dropped. The __exit__ method of the connection context manager will close it automatically. Since this is a script we really don\u0027t need to call dispose() either.",
+      "parentUuid": "df87a7cf_04fa1d74",
+      "revId": "4c9fabaa3db261a220abf959b466b740172c9154",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
