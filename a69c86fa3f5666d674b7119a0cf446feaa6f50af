@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f96bb07_d6596c5a",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-01-12T15:19:17Z",
+      "side": 1,
+      "message": "self.assertEqual(len(res_binding_level), 2)",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "a69c86fa3f5666d674b7119a0cf446feaa6f50af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f96bb07_f9e1fb2b",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-01-12T15:19:17Z",
+      "side": 1,
+      "message": "subset_keys \u003d {\u0027id\u0027, \u0027network_type\u0027, \u0027physical_network\u0027, \u0027segmentation_id\u0027, \u0027is_dynamic\u0027}\nfor i, rs in enumerate(res_segs):\n    self.assertEqual(\n        segments[i],\n        {k:v for k,v in rs if k in subset_keys}\n    )",
+      "revId": "a69c86fa3f5666d674b7119a0cf446feaa6f50af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f96bb07_59410f0b",
+        "filename": "networking_arista/tests/unit/ml2/rpc/test_arista_json_rpc_wrapper.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-01-12T15:19:17Z",
+      "side": 1,
+      "message": "lambda isn\u0027t necessary here\n\nmock_db_lib.get_network_segments_by_port_id.side_effect \u003d (\n     port_network_segments.get\n)",
+      "revId": "a69c86fa3f5666d674b7119a0cf446feaa6f50af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
