@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f96bb07_67807c47",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-01-17T01:11:57Z",
+      "side": 1,
+      "message": "Sure, will improve this test to have more than 2 dynamic segments in a network to cover real case scenario.",
+      "parentUuid": "7f96bb07_ccd737ee",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "bd8be55dccb69e4bb34417a605c83670c6b995b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f96bb07_cc18971f",
         "filename": "networking_arista/tests/unit/common/test_db_lib.py",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-17T00:02:07Z",
       "side": 1,
       "message": "Why not use utils.create_dynamic_segment()?",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 79
+      },
+      "revId": "bd8be55dccb69e4bb34417a605c83670c6b995b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f96bb07_87ea680c",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-01-17T01:11:57Z",
+      "side": 1,
+      "message": "Didn\u0027t notice the api exist in the utils. Will use it in here.",
+      "parentUuid": "7f96bb07_cc18971f",
       "range": {
         "startLine": 59,
         "startChar": 8,
