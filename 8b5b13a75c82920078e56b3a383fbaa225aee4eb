@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f96bb07_cd6603bc",
+        "filename": "networking_arista/ml2/arista_sync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 22253
+      },
+      "writtenOn": "2018-01-18T23:14:19Z",
+      "side": 1,
+      "message": "Aren\u0027t you clearing all the resources here? Won\u0027t this cause potential flaps whereas in the old code since we compute the diff we don\u0027t clear currently in used networks.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 48
+      },
+      "revId": "8b5b13a75c82920078e56b3a383fbaa225aee4eb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
