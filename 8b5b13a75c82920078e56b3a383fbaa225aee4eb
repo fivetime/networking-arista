@@ -22,6 +22,30 @@
       "revId": "8b5b13a75c82920078e56b3a383fbaa225aee4eb",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f96bb07_ed7f3f12",
+        "filename": "networking_arista/ml2/arista_sync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-01-18T23:19:21Z",
+      "side": 1,
+      "message": "This just clears local data to force a full rebuild of data from the db and cvx. This does not delete all resources from cvx. If you look inside delete_cvx_data, we are computing the diff there.",
+      "parentUuid": "7f96bb07_cd6603bc",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 48
+      },
+      "revId": "8b5b13a75c82920078e56b3a383fbaa225aee4eb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
