@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf659307_35639544",
+        "filename": "networking_arista/ml2/arista_sync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-11T18:39:50Z",
+      "side": 1,
+      "message": "Processing of UPDATE action is missing here.",
+      "revId": "5d7d021ede2633ee70a824e6c89c3f0675a33410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf659307_f03d2b8e",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-11T18:39:50Z",
+      "side": 1,
+      "message": "How does allocated dynamic segment is released?",
+      "revId": "5d7d021ede2633ee70a824e6c89c3f0675a33410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf659307_10b45fd0",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-11T18:39:50Z",
+      "side": 1,
+      "message": "how about adding segment info in the log as well?",
+      "revId": "5d7d021ede2633ee70a824e6c89c3f0675a33410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf659307_f031ab5a",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-11T18:39:50Z",
+      "side": 1,
+      "message": "not needed",
+      "revId": "5d7d021ede2633ee70a824e6c89c3f0675a33410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf659307_9042afaa",
+        "filename": "networking_arista/ml2/rpc/arista_eapi.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-11T18:39:50Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5d7d021ede2633ee70a824e6c89c3f0675a33410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf659307_5068971b",
+        "filename": "networking_arista/ml2/rpc/arista_json.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-11T18:39:50Z",
+      "side": 1,
+      "message": "can be just return",
+      "revId": "5d7d021ede2633ee70a824e6c89c3f0675a33410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
