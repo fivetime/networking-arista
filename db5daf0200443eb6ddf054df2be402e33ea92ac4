@@ -50,6 +50,40 @@
       "revId": "db5daf0200443eb6ddf054df2be402e33ea92ac4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_4f9d3564",
+        "filename": "setup.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-23T22:47:23Z",
+      "side": 1,
+      "message": "nit: whitespcae",
+      "revId": "db5daf0200443eb6ddf054df2be402e33ea92ac4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_6f983974",
+        "filename": "setup.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-23T22:47:23Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "db5daf0200443eb6ddf054df2be402e33ea92ac4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
