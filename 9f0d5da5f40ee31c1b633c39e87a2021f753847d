@@ -33,6 +33,40 @@
       "revId": "9f0d5da5f40ee31c1b633c39e87a2021f753847d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_83c80b22",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-23T22:17:34Z",
+      "side": 1,
+      "message": "- it seems resource[0] is passed to _add_neutron_resource. If len(resource) is 1, is it an invalid resource?\n - Instead of using assert can condition be added to the  if resource and len(resource)?",
+      "revId": "9f0d5da5f40ee31c1b633c39e87a2021f753847d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_e37a27b8",
+        "filename": "networking_arista/ml2/arista_sync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-23T22:17:34Z",
+      "side": 1,
+      "message": "UPDATE event is enqueued in provision_queue. Shouldn\u0027t be added in here for processing?",
+      "revId": "9f0d5da5f40ee31c1b633c39e87a2021f753847d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
