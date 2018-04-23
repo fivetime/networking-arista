@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_d247af4b",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T18:50:15Z",
+      "side": 1,
+      "message": "If we\u0027re interested in a specific tenant why filter on python side?  Seems like we should apply the filter via SQL also if distinct set is large should use generator to avoid creating a set we\u0027ll immediately throw away  Something like:\n\n\nwith session.begin():\n    for m in [models_v2.Network, models_v2.Port]:\n        q \u003d session.query(m.project_id)\n        if tenant_id:\n            q \u003d q.filter(m.project_id\u003d\u003dtenant_id)\n       project.ids.update(pid[0] for pid in q.distinct())",
+      "revId": "9f0d5da5f40ee31c1b633c39e87a2021f753847d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_52571fcb",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T18:50:15Z",
+      "side": 1,
+      "message": "Consider making minimum number of queries:\n\n    res \u003d any(\n        session.query(m).filter_by(tenant_id\u003dtenant.id).count()\n        for m in [models_v2.Network, models_v2.Port]\n    )",
+      "revId": "9f0d5da5f40ee31c1b633c39e87a2021f753847d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
