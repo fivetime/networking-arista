@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_6df5a6ec",
+        "filename": "networking_arista/ml2/security_groups/arista_security_groups.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:34:58Z",
+      "side": 1,
+      "message": "newline not required here",
+      "revId": "db5daf0200443eb6ddf054df2be402e33ea92ac4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_ede0d628",
+        "filename": "networking_arista/ml2/security_groups/security_group_sync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:34:58Z",
+      "side": 1,
+      "message": "newline not required here",
+      "revId": "db5daf0200443eb6ddf054df2be402e33ea92ac4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_6dce06b5",
+        "filename": "networking_arista/ml2/security_groups/switch_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:34:58Z",
+      "side": 1,
+      "message": "newline not required here",
+      "revId": "db5daf0200443eb6ddf054df2be402e33ea92ac4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
