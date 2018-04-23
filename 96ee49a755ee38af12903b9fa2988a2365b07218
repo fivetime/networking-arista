@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_f21bd3c6",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Why is this a staticmethod? It\u0027s not attached to a class?",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_b27f9bde",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_728583ce",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_126e872e",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_326b8b1e",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_f270b30a",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_92637742",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_b268fb1c",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_725ee376",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_d24c8fc9",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_92c85722",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_52ce3f2d",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_1296874d",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "flip these to avoid multiple update() calls.\n\ncvx_resource.update(\n    attr.transform(neutron_resource)\n    for attr in cls.formatter\n)",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_b290fb4b",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "resource_ids_to_create is a already a set, so:\n\nself.cvx_ids.update(resource_ids_to_create)",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_72e903b5",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "resource_ids_to_delete is a set:\n\nself.cvx_ids -\u003d resource_ids_to_delete",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_d2e1ef9c",
+        "filename": "networking_arista/tests/unit/common/test_db_lib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "get_tenants() is module level method and it seems the extraneous staticmethod decorator is forcing you to add the __func__(). Removing the deco should allow you to remove the __func__() from this file.",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_f28c33d8",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_resources.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-04-23T19:18:11Z",
+      "side": 1,
+      "message": "no need to wrap in [] brackets.",
+      "revId": "96ee49a755ee38af12903b9fa2988a2365b07218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
