@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_707484cf",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-24T18:18:05Z",
+      "side": 1,
+      "message": "I don\u0027t believe a correct segment is released.\nconsider this:\nbinding_levels: [{\u0027bound_driver\u0027: \u0027arista\u0027, \u0027bound_segment\u0027: {\u0027segmentation_id\u0027: 5069, \u0027physical_network\u0027: None, \u0027id\u0027: u\u0027c48f606b-0fbf-43d4-af8b-0c8b9ebb8dd6\u0027, \u0027network_type\u0027: u\u0027vxlan\u0027}}, {\u0027bound_driver\u0027: \u0027openvswitch\u0027, \u0027bound_segment\u0027: {\u0027segmentation_id\u0027: 581, \u0027physical_network\u0027: u\u0027fm314.sjc.aristanetworks.com\u0027, \u0027id\u0027: u\u002723c6cef0-6d98-4a0d-be15-dc6288ae07d1\u0027, \u0027network_type\u0027: u\u0027vlan\u0027}}] _bind_port_level /opt/stack/neutron/neutron/plugins/ml2/managers.py:795\n\n+--------------------------------------+--------------------------------------+-------+-------------+--------------------------------------+\n| port_id                              | host                                 | level | driver      | segment_id                           |\n+--------------------------------------+--------------------------------------+-------+-------------+--------------------------------------+\n| 0e545a2e-293a-431e-a99d-573fcea72827 | os-ctrl3.sjc.aristanetworks.com      |     0 | arista      | c48f606b-0fbf-43d4-af8b-0c8b9ebb8dd6 |\n| 0e545a2e-293a-431e-a99d-573fcea72827 | os-ctrl3.sjc.aristanetworks.com      |     1 | openvswitch | 23c6cef0-6d98-4a0d-be15-dc6288ae07d1 |\n\nWith new logic, dynamic segment allocated by \u0027arista\u0027 driver, which is `23c6cef0-6d98-4a0d-be15-dc6288ae07d1` is not getting released.",
+      "revId": "a7b20c9a95f1667ad471f1d21006cfd8f8e705eb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_9b5859fa",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-24T18:18:05Z",
+      "side": 1,
+      "message": "Does bound_segment has \u0027is_dynamic\u0027 attribute?",
+      "revId": "a7b20c9a95f1667ad471f1d21006cfd8f8e705eb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
