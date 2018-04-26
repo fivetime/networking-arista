@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_06c93157",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-04-26T00:35:23Z",
+      "side": 1,
+      "message": "As bound_segment potentially could be set to {}, it\u0027s better to use bound_segment.get(\u0027id\u0027) here.",
+      "revId": "300aaafc48c2fd479858357b69be1b77697447ec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
