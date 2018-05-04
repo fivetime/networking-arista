@@ -34,6 +34,24 @@
       "revId": "33ed136908ff4e7743b4fa6de660e9c88c87592c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_b3009436",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 9596
+      },
+      "writtenOn": "2018-05-04T19:49:54Z",
+      "side": 1,
+      "message": "The name safe_synchronize() implies that it is somehow ensuring that it is safely performing synchronization. But in reality, it just catches an exception. The synchronization might still fail. So I think that catching the exception makes the code clearer and removes the ambiguity around \u0027safe\u0027.",
+      "parentUuid": "5f7c97a3_73e3dc34",
+      "revId": "33ed136908ff4e7743b4fa6de660e9c88c87592c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
