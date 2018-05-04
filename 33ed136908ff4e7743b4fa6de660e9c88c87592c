@@ -16,6 +16,24 @@
       "revId": "33ed136908ff4e7743b4fa6de660e9c88c87592c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_73e3dc34",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-05-04T19:11:47Z",
+      "side": 1,
+      "message": "No reason. Is there a benefit to doing it here?",
+      "parentUuid": "5f7c97a3_93979891",
+      "revId": "33ed136908ff4e7743b4fa6de660e9c88c87592c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
