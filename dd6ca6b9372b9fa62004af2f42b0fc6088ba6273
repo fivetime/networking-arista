@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_b87ede68",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-05-09T20:05:28Z",
+      "side": 1,
+      "message": "consider using defaultdict from collections\n\nimport collections\n\nbinding_levels \u003d collections.defaultdict(list)\n\nCan then remove L338-339.",
+      "revId": "dd6ca6b9372b9fa62004af2f42b0fc6088ba6273",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
