@@ -16,6 +16,23 @@
       "revId": "6d918dd77a58067169c66233fbf0cfbecbd1b100",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_a587f30f",
+        "filename": "setup.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-05-17T19:21:29Z",
+      "side": 1,
+      "message": "I think before release we should prefix this:\n\narista_test_fabric \u003d",
+      "revId": "6d918dd77a58067169c66233fbf0cfbecbd1b100",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
