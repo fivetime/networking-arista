@@ -16,6 +16,24 @@
       "revId": "60447f7e74dc12f05b87a744f01d3889093d7880",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_70a504b5",
+        "filename": "networking_arista/ml2/arista_sync.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-05-18T19:08:15Z",
+      "side": 1,
+      "message": "No, we call set after adding multiple elements to the queue. Calling clear after processing a single resource would result in unnecessary blocking before processing the other elements on the queue. I also don\u0027t think calling it on thread stop or reset makes sense. If there are still resources to process, the thread should do so whenever it resumes. We call clear here after finding an empty queue to prevent unnecessary resource utilization by the sync thread, but as long as there are elements in the queue, we want them to be processed ASAP.",
+      "parentUuid": "5f7c97a3_302c6c46",
+      "revId": "60447f7e74dc12f05b87a744f01d3889093d7880",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
