@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_302c6c46",
+        "filename": "networking_arista/ml2/arista_sync.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-05-18T19:01:47Z",
+      "side": 1,
+      "message": "Only clear() needs to be called in here? shouldn\u0027t it be called when thread is stopped, reset, and after processing of an event is done?",
+      "revId": "60447f7e74dc12f05b87a744f01d3889093d7880",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
