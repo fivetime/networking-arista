@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_dbe40711",
+        "filename": "networking_arista/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-06-20T00:12:04Z",
+      "side": 1,
+      "message": "I think it would be good to have comments similar to commit message explaining the setting of this constants",
+      "revId": "c207bf04423a9e70909d216130915f68f791a5dd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
