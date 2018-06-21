@@ -22,6 +22,30 @@
       "revId": "cdd4720ffc448e78b288712ddc1385d4d8300444",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_e7e6d8e7",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-06-21T17:22:03Z",
+      "side": 1,
+      "message": "That\u0027s correct. I overlooked the EAPI case.\nThe \u0027host\u0027 in this method is \u0027context.host\u0027 and it is \"\".\nAlso the context.original_host is \"\" and it won\u0027t help EAPI case as well.\nPer our discussion, looks like deleting baremetal port needs to be handled differently (in ocata+ releases) and instead of handling delete in this method, it should be handled in update_port_pre/postcommit.",
+      "parentUuid": "5f7c97a3_5d01b438",
+      "range": {
+        "startLine": 842,
+        "startChar": 12,
+        "endLine": 842,
+        "endChar": 44
+      },
+      "revId": "cdd4720ffc448e78b288712ddc1385d4d8300444",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
