@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_60052410",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-06-29T17:28:31Z",
+      "side": 1,
+      "message": "nit: with the following",
+      "range": {
+        "startLine": 452,
+        "startChar": 39,
+        "endLine": 452,
+        "endChar": 53
+      },
+      "revId": "d0464fb0d673aff058b23e277bb22ba1eb8f38f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_3d57572a",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-06-29T17:28:31Z",
+      "side": 1,
+      "message": "nit: vif",
+      "range": {
+        "startLine": 465,
+        "startChar": 12,
+        "endLine": 465,
+        "endChar": 16
+      },
+      "revId": "d0464fb0d673aff058b23e277bb22ba1eb8f38f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_1d0a9b26",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-06-29T17:28:31Z",
+      "side": 1,
+      "message": "nit: of the change",
+      "range": {
+        "startLine": 470,
+        "startChar": 18,
+        "endLine": 470,
+        "endChar": 27
+      },
+      "revId": "d0464fb0d673aff058b23e277bb22ba1eb8f38f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_3d051716",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-06-29T17:28:31Z",
+      "side": 1,
+      "message": "nit: s/and/the",
+      "range": {
+        "startLine": 471,
+        "startChar": 10,
+        "endLine": 471,
+        "endChar": 13
+      },
+      "revId": "d0464fb0d673aff058b23e277bb22ba1eb8f38f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_1607f183",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-06-29T17:28:31Z",
+      "side": 1,
+      "message": "Can you port this part of the fix to stable/queens \u0026 master too?",
+      "range": {
+        "startLine": 941,
+        "startChar": 8,
+        "endLine": 942,
+        "endChar": 58
+      },
+      "revId": "d0464fb0d673aff058b23e277bb22ba1eb8f38f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
