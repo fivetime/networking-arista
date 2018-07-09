@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_e08bd01a",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-07-09T23:08:51Z",
+      "side": 1,
+      "message": "This seems to introduce a behavioral change in that we end up sending the delete commands to the switch whereas before, we just did a DB delete. Was this intentional? If so could you provide your reasoning?\n\n(The way I see it this change probably leads to more EAPI errors since if the create failed, the delete probably will too. On the other hand, it probably leaves the switch in a cleaner state, in the event that the commands partially succeeded.)\n\nMostly I just want to make sure that we\u0027re not making an inadvertent behavioral change without considering the tradeoffs.",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 61
+      },
+      "revId": "92d42082a5c8277989f78938ca20f1e6a409a289",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_e090b044",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-07-09T23:08:51Z",
+      "side": 1,
+      "message": "See above",
+      "range": {
+        "startLine": 197,
+        "startChar": 16,
+        "endLine": 200,
+        "endChar": 35
+      },
+      "revId": "92d42082a5c8277989f78938ca20f1e6a409a289",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
