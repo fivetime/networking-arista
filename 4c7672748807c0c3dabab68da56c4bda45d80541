@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_e02f503b",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-07-09T22:39:52Z",
+      "side": 1,
+      "message": "Is there a reason for using add_worker vs adding a get_workers function?\n\nIf not, I\u0027d prefer we define a get_workers function like we do in ML2 and the SG plugin, just for consistency",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 56
+      },
+      "revId": "4c7672748807c0c3dabab68da56c4bda45d80541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
