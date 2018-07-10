@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f7c97a3_b4d42ceb",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-07-10T14:25:19Z",
+      "side": 1,
+      "message": "Good catch. This should be called on super()",
+      "parentUuid": "5f7c97a3_e08bd01a",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 61
+      },
+      "revId": "92d42082a5c8277989f78938ca20f1e6a409a289",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_e090b044",
         "filename": "networking_arista/l3Plugin/l3_arista.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-09T23:08:51Z",
       "side": 1,
       "message": "See above",
+      "range": {
+        "startLine": 197,
+        "startChar": 16,
+        "endLine": 200,
+        "endChar": 35
+      },
+      "revId": "92d42082a5c8277989f78938ca20f1e6a409a289",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_14388038",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-07-10T14:25:19Z",
+      "side": 1,
+      "message": "yeah.. mention to add these back",
+      "parentUuid": "5f7c97a3_e090b044",
       "range": {
         "startLine": 197,
         "startChar": 16,
