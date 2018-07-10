@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_32f027fc",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-07-10T19:11:24Z",
+      "side": 1,
+      "message": "super takes two arguments, missing \", self\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "8e1971bb0000a5bc848cd1f14a41d6a58b147575",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
