@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_1a684bf2",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-07-13T20:48:58Z",
+      "side": 1,
+      "message": "This should probably be \n\nif migration:\n   binding_levels \u003d context.original_binding_levels\nelse:\n   binding_levels \u003d context.binding_levels",
+      "range": {
+        "startLine": 399,
+        "startChar": 8,
+        "endLine": 400,
+        "endChar": 58
+      },
+      "revId": "4c1dafd8b11b6b81fd4ea60d2eeff8030ccbc9de",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
