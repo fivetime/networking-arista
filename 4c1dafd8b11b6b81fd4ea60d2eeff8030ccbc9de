@@ -22,6 +22,30 @@
       "revId": "4c1dafd8b11b6b81fd4ea60d2eeff8030ccbc9de",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_00c21a36",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-07-13T22:18:20Z",
+      "side": 1,
+      "message": "Right. It is better to have that check.",
+      "parentUuid": "5f7c97a3_1a684bf2",
+      "range": {
+        "startLine": 399,
+        "startChar": 8,
+        "endLine": 400,
+        "endChar": 58
+      },
+      "revId": "4c1dafd8b11b6b81fd4ea60d2eeff8030ccbc9de",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
