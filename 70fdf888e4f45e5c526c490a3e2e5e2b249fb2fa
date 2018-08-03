@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_63dc8c18",
+        "filename": "networking_arista/ml2/security_groups/switch_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-08-03T23:16:17Z",
+      "side": 1,
+      "message": "Looks like this attribute is not used and can be removed.",
+      "revId": "70fdf888e4f45e5c526c490a3e2e5e2b249fb2fa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
