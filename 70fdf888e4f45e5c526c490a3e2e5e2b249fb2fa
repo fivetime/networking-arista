@@ -16,6 +16,24 @@
       "revId": "70fdf888e4f45e5c526c490a3e2e5e2b249fb2fa",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_c208beda",
+        "filename": "networking_arista/ml2/security_groups/switch_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-08-08T01:16:24Z",
+      "side": 1,
+      "message": "Yeah. It\u0027s an artifact of my attempt to add support for SGs with no protocol (allow all)",
+      "parentUuid": "3f79a3b5_63dc8c18",
+      "revId": "70fdf888e4f45e5c526c490a3e2e5e2b249fb2fa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
