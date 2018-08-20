@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_4324adc6",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-08-20T18:11:11Z",
+      "side": 1,
+      "message": "nit: no need to use append\n\nself.drv._servers \u003d [ mock.MagicMock(), mock.MagicMock() ]",
+      "revId": "bd3d794e0192e7c2da5034bc09f5ab380e5f8ee3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
