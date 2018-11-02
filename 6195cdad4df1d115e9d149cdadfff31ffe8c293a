@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_b1ddc0df",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-02T15:12:00Z",
+      "side": 1,
+      "message": "I\u0027d prefer that we use this link: https://wiki.openstack.org/wiki/Arista-neutron-ml2-driver .",
+      "revId": "6195cdad4df1d115e9d149cdadfff31ffe8c293a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
