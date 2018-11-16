@@ -180,6 +180,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_6a42ea3e",
+        "filename": "etc/ml2_conf_arista.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-11-16T01:12:04Z",
+      "side": 1,
+      "message": "I auto-generated this file based on networking_arista/common/config.py with \u0027oslo-config-generator --namespace networking_arista\u0027 so I fixed up config.py to leave us with better output",
+      "parentUuid": "3f79a3b5_8793bf59",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 21
+      },
+      "revId": "63903bcbc55e35244550a1834b3c41acbc828103",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_479287fd",
         "filename": "networking_arista/l3Plugin/l3_arista.py",
         "patchSetId": 2
@@ -191,6 +215,30 @@
       "writtenOn": "2018-11-16T00:50:27Z",
       "side": 1,
       "message": "should we have \u0027ret is None\u0027 also part of condition?",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 11
+      },
+      "revId": "63903bcbc55e35244550a1834b3c41acbc828103",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_8a3f46b1",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2018-11-16T01:12:04Z",
+      "side": 1,
+      "message": "Good catch, done",
+      "parentUuid": "3f79a3b5_479287fd",
       "range": {
         "startLine": 126,
         "startChar": 10,
