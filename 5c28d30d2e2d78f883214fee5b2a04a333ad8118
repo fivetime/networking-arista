@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_5053143c",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "Thinking we might want to reduce branching. One caveat is a range with same values would be treated the same as single vlan since the interval is really:  [44:44)\n\nvlan_parsed \u003d vlan_string.split(\u0027:\u0027, 2)\nparsed_len \u003d len(vlan_parsed)\n\nif parsed_len \u003e 2:\n   self._raise_invalid_protected_vlans(vlan_string)\n\ntry:\n    min_vlan \u003d int( vlan_parsed[0])\nexcept ValueError:\n    self._raise_invalid_protected_vlans(vlan_string)\n\nif parsed_len \u003d\u003d 2:\n    try:\n        max_vlan \u003d int( vlan_parsed[ 1 ] )\n    except ValueError:\n        self._raise_invalid_protected_vlans(vlan_string)\nelse:\n    max_vlan \u003d min_vlan\n\nif not ( const.MIN_VLAN_TAG \u003c min_vlan \u003c\u003d max_vlan \u003c const.MAX_VLAN_TAG ):\n   self._raise_invalid_protected_vlans(vlan_string)\nvlans.update(range(min_vlan, max_vlan+1))",
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_5018f485",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "Extra brackets -- We can pass the generator directly to .update().",
+      "range": {
+        "startLine": 116,
+        "startChar": 33,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_b012a863",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "extra bracket",
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_30069824",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "extra brackets",
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_700c1044",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "extra brackets",
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_900f6c37",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "extra brackets",
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_8b042115",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "set( itertools.chain( [1], range(100, 106) range(110, 116) ) )",
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_ab455d4c",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2018-11-16T16:51:20Z",
+      "side": 1,
+      "message": "why not isinstance(...) here?",
+      "revId": "5c28d30d2e2d78f883214fee5b2a04a333ad8118",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
