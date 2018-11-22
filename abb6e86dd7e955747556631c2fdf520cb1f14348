@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_f5c0c7fb",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-11-22T00:16:21Z",
+      "side": 1,
+      "message": "nit: deleted",
+      "range": {
+        "startLine": 119,
+        "startChar": 52,
+        "endLine": 119,
+        "endChar": 58
+      },
+      "revId": "abb6e86dd7e955747556631c2fdf520cb1f14348",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
