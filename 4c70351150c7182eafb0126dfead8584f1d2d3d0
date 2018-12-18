@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_95bab309",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2018-12-18T23:20:20Z",
+      "side": 1,
+      "message": "nit: no need .keys() in here",
+      "range": {
+        "startLine": 141,
+        "startChar": 44,
+        "endLine": 141,
+        "endChar": 52
+      },
+      "revId": "4c70351150c7182eafb0126dfead8584f1d2d3d0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
