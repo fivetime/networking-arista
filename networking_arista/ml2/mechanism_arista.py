@@ -121,6 +121,8 @@ class AristaDriver(driver_api.MechanismDriver):
         owner_to_type = {
             n_const.DEVICE_OWNER_DHCP: a_const.DHCP_RESOURCE,
             n_const.DEVICE_OWNER_DVR_INTERFACE: a_const.ROUTER_RESOURCE,
+            n_const.DEVICE_OWNER_ROUTER_INTF: a_const.ROUTER_RESOURCE,
+            n_const.DEVICE_OWNER_ROUTER_HA_INTF: a_const.ROUTER_RESOURCE,
             trunk_consts.TRUNK_SUBPORT_OWNER: a_const.VM_RESOURCE}
         if port['device_owner'] in owner_to_type.keys():
             return owner_to_type[port['device_owner']]
@@ -397,7 +399,7 @@ class AristaDriver(driver_api.MechanismDriver):
             binding_levels = context.original_binding_levels
         else:
             binding_levels = context.binding_levels
-        LOG.debug("_try_release_dynamic_segment: "
+        LOG.debug("_try_to_release_dynamic_segment: "
                   "binding_levels=%(bl)s", {'bl': binding_levels})
         if not binding_levels:
             return
@@ -413,6 +415,7 @@ class AristaDriver(driver_api.MechanismDriver):
                 continue
             if not db_lib.segment_bound(segment_id):
                 context.release_dynamic_segment(segment_id)
+                self.delete_segments([bound_segment])
                 LOG.debug("Released dynamic segment %(seg)s allocated "
                           "by %(drv)s", {'seg': segment_id,
                                          'drv': allocating_driver})
