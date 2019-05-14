@@ -56,7 +56,9 @@ class DbLibTest(testlib_api.SqlTestCase):
                                {'id': 'n2',
                                 'project_id': tenant_2_id}])
         networks = db_lib.get_networks()
-        self.assertNotIn(tenant_2_id, [net.project_id for net in networks])
+        project_list = [net.project_id for net in networks]
+        self.assertIn(tenant_1_id, project_list)
+        self.assertIn(tenant_2_id, project_list)
 
     def test_get_tenants_with_shared_network_ports(self):
         tenant_1_id = 't1'
@@ -193,7 +195,9 @@ class DbLibTest(testlib_api.SqlTestCase):
                                 'segmentation_id': 200,
                                 'is_dynamic': True}])
         segments = db_lib.get_segments()
-        self.assertNotIn(net_id2, [seg.network_id for seg in segments])
+        netid_list = [seg.network_id for seg in segments]
+        self.assertIn(net_id1, netid_list)
+        self.assertIn(net_id2, netid_list)
 
     def test_segment_is_dynamic(self):
         static_segment_id = 's1'
