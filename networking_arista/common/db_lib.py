@@ -56,18 +56,6 @@ def outerjoin_if_necessary(query, *args, **kwargs):
     return query.outerjoin(*args, **kwargs)
 
 
-def filter_unnecessary_segments(query):
-    """Filter segments are not needed on CVX"""
-    segment_model = segment_models.NetworkSegment
-    network_model = models_v2.Network
-    query = (query
-             .join_if_necessary(network_model)
-             .join_if_necessary(segment_model)
-             .filter(network_model.project_id != '')
-             .filter_network_type())
-    return query
-
-
 def filter_network_type(query):
     """Filter unsupported segment types"""
     segment_model = segment_models.NetworkSegment
@@ -198,19 +186,16 @@ Query.filter_by_vnic_type = filter_by_vnic_type
 Query.filter_unmanaged_physnets = filter_unmanaged_physnets
 Query.filter_inactive_ports = filter_inactive_ports
 Query.filter_unnecessary_ports = filter_unnecessary_ports
-Query.filter_unnecessary_segments = filter_unnecessary_segments
 
 
 def get_tenants(tenant_id=None):
     """Returns list of all project/tenant ids that may be relevant on CVX"""
-    if tenant_id == '':
-        return []
     session = db.get_reader_session()
     project_ids = set()
     with session.begin():
         for m in [models_v2.Network, models_v2.Port]:
-            q = session.query(m.project_id).filter(m.project_id != '')
-            if tenant_id:
+            q = session.query(m.project_id)
+            if tenant_id is not None:
                 q = q.filter(m.project_id == tenant_id)
             project_ids.update(pid[0] for pid in q.distinct())
     return [{'project_id': project_id} for project_id in project_ids]
@@ -221,7 +206,7 @@ def get_networks(network_id=None):
     session = db.get_reader_session()
     with session.begin():
         model = models_v2.Network
-        networks = session.query(model).filter(model.project_id != '')
+        networks = session.query(model)
         if network_id:
             networks = networks.filter(model.id == network_id)
     return networks.all()
@@ -232,7 +217,7 @@ def get_segments(segment_id=None):
     session = db.get_reader_session()
     with session.begin():
         model = segment_models.NetworkSegment
-        segments = session.query(model).filter_unnecessary_segments()
+        segments = session.query(model).filter_network_type()
         if segment_id:
             segments = segments.filter(model.id == segment_id)
     return segments.all()
@@ -266,7 +251,9 @@ def get_dhcp_instances(instance_id=None):
 
 def get_router_instances(instance_id=None):
     """Returns filtered list of routers that may be relevant on CVX"""
-    return get_instances(device_owners=[n_const.DEVICE_OWNER_DVR_INTERFACE],
+    return get_instances(device_owners=[n_const.DEVICE_OWNER_DVR_INTERFACE,
+                                        n_const.DEVICE_OWNER_ROUTER_HA_INTF,
+                                        n_const.DEVICE_OWNER_ROUTER_INTF],
                          instance_id=instance_id)
 
 
@@ -304,7 +291,9 @@ def get_dhcp_ports(port_id=None):
 
 def get_router_ports(port_id=None):
     """Returns filtered list of routers that may be relevant on CVX"""
-    return get_ports(device_owners=[n_const.DEVICE_OWNER_DVR_INTERFACE],
+    return get_ports(device_owners=[n_const.DEVICE_OWNER_DVR_INTERFACE,
+                                    n_const.DEVICE_OWNER_ROUTER_HA_INTF,
+                                    n_const.DEVICE_OWNER_ROUTER_INTF],
                      port_id=port_id)
 
 
