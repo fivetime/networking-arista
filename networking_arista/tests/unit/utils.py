@@ -420,6 +420,12 @@ def setup_scenario():
                    'admin_state_up': True,
                    'rbac_entries': []}
 
+    ha_network = {'id': 'HA network',
+                  'project_id': '',
+                  'name': 'l3 ha',
+                  'admin_state_up': True,
+                  'rbac_entries': []}
+
     # Create segments
     flat_segment = {'id': 'sError',
                     'network_id': 'n1',
@@ -449,6 +455,31 @@ def setup_scenario():
                         'segmentation_id': 31,
                         'network_type': 'vlan',
                         'physical_network': 'switch2'}
+    ha_segment = {'id': 's5',
+                  'network_id': 'HA network',
+                  'is_dynamic': False,
+                  'segmentation_id': 33,
+                  'network_type': 'vlan',
+                  'physical_network': 'default'}
+    ha_fabric_segment = {'id': 's6',
+                         'network_id': 'HA network',
+                         'is_dynamic': False,
+                         'segmentation_id': 20010,
+                         'network_type': 'vxlan',
+                         'physical_network': None}
+    ha_dynamic_segment = {'1': {'id': 's7',
+                                'network_id': 'HA network',
+                                'is_dynamic': True,
+                                'segmentation_id': 700,
+                                'network_type': 'vlan',
+                                'physical_network': 'switch1'},
+                          '2': {'id': 's8',
+                                'network_id': 'HA network',
+                                'is_dynamic': True,
+                                'segmentation_id': 800,
+                                'network_type': 'vlan',
+                                'physical_network': 'switch2'}}
+
     # Create ports
     port_ctr = 0
     ports = list()
@@ -459,7 +490,9 @@ def setup_scenario():
                       (n_const.DEVICE_OWNER_DVR_INTERFACE, 'normal'),
                       (n_const.DEVICE_OWNER_COMPUTE_PREFIX, 'normal'),
                       (n_const.DEVICE_OWNER_COMPUTE_PREFIX, 'baremetal'),
-                      (n_const.DEVICE_OWNER_BAREMETAL_PREFIX, 'baremetal')]
+                      (n_const.DEVICE_OWNER_BAREMETAL_PREFIX, 'baremetal'),
+                      (n_const.DEVICE_OWNER_ROUTER_HA_INTF, 'normal'),
+                      (n_const.DEVICE_OWNER_ROUTER_INTF, 'normal')]
     for device_owner, vnic_type in instance_types:
         vif_type = 'ovs'
         regular_host = 'host1'
@@ -551,7 +584,8 @@ def setup_scenario():
                     'mac_address': '00:00:00:00:00:%02x' % port_ctr,
                     'name': 'hpb_port',
                     'binding_levels': hpb_binding_levels}
-        ports.extend([regular_port, hpb_port])
+        if device_owner != n_const.DEVICE_OWNER_ROUTER_HA_INTF:
+            ports.extend([regular_port, hpb_port])
         if device_owner == n_const.DEVICE_OWNER_COMPUTE_PREFIX:
             port_ctr += 1
             trunk_subport = {'admin_state_up': True,
@@ -578,10 +612,60 @@ def setup_scenario():
             trunk_ctr += 1
             trunks.append(trunk)
             subports.append(subport)
+        if device_owner == n_const.DEVICE_OWNER_ROUTER_HA_INTF:
+            vif_type = 'ovs'
+            ha_router_ports = [{'admin_state_up': True,
+                                'status': 'ACTIVE',
+                                'device_id': '%s%s' % (device_owner,
+                                                       vnic_type),
+                                'device_owner': device_owner,
+                                'binding': {'host': 'host%d' % p,
+                                            'vif_type': vif_type,
+                                            'vnic_type': vnic_type,
+                                            'profile': binding_profile},
+                                'tenant_id': '',
+                                'id': 'uuid-ha-%d' % p,
+                                'network_id': ha_network['id'],
+                                'mac_address': '00:00:00:00:00:%02x' % p,
+                                'name': 'regular_port',
+                                'binding_levels': [
+                                    {'host': 'host%d' % p,
+                                     'segment_id': ha_segment['id'],
+                                     'level': 0,
+                                     'driver': 'openvswitch'}]}
+                               for p in range(1, 3)]
+            ports.extend(ha_router_ports)
+            ha_router_hpb_ports = [
+                {'admin_state_up': True,
+                 'status': 'ACTIVE',
+                 'device_id': '%s%s' % (device_owner,
+                                        vnic_type),
+                 'device_owner': device_owner,
+                 'binding': {'host': 'host%d' % p,
+                             'vif_type': vif_type,
+                             'vnic_type': vnic_type,
+                             'profile': binding_profile},
+                 'tenant_id': '',
+                 'id': 'uuid-hpb-ha-%d' % p,
+                 'network_id': ha_network['id'],
+                 'mac_address': '00:00:00:00:01:%02x' % p,
+                 'name': 'ha_router_hpb_port',
+                 'binding_levels': [
+                     {'host': 'host%d' % p,
+                      'segment_id': ha_fabric_segment['id'],
+                      'level': 0,
+                      'driver': 'arista'},
+                     {'host': 'host%d' % p,
+                      'segment_id': ha_dynamic_segment['%d' % p]['id'],
+                      'level': 1,
+                      'driver': 'openvswitch'}]} for p in range(1, 3)]
+            ports.extend(ha_router_hpb_ports)
 
-    create_networks([regular_network, hpb_network])
+    create_networks([regular_network, hpb_network, ha_network])
     create_segments([regular_segment, fabric_segment, flat_segment,
-                     dynamic_segment1, dynamic_segment2])
+                     dynamic_segment1, dynamic_segment2, ha_segment,
+                     ha_fabric_segment, ha_dynamic_segment['1'],
+                     ha_dynamic_segment['2']])
     create_ports(ports)
     create_trunks(trunks)
     create_subports(subports)
