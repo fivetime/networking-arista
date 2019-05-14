@@ -20,6 +20,7 @@ from neutron_lib import constants as n_const
 from neutron_lib.services.trunk import constants as t_const
 from oslo_log import log as logging
 
+from networking_arista.common import constants as a_const
 from networking_arista.common import db_lib
 from networking_arista.common import exceptions as arista_exc
 from networking_arista.common import utils
@@ -43,13 +44,16 @@ class AttributeFormatter(object):
     def __init__(self, neutron_key, cvx_key, format=None, submodel=None):
         self.neutron_key = neutron_key
         self.cvx_key = cvx_key
-        self.format = format or (lambda arg: arg)
+        self.format = format or (
+            lambda neutron_val, base_resource: neutron_val)
         self.submodel = submodel
 
     def transform(self, resource):
+        base_resource = resource
         if self.submodel:
             resource = getattr(resource, self.submodel)
-        return (self.cvx_key, self.format(resource[self.neutron_key]))
+        return (self.cvx_key, self.format(resource[self.neutron_key],
+                                          base_resource))
 
 
 class AristaResourcesBase(object):
@@ -261,17 +265,25 @@ class AristaResourcesBase(object):
                       'pid': os.getpid()})
         return resources_to_delete
 
+    @staticmethod
+    def modify_blank_project_id(project_id, resource):
+        if len(project_id) == 0:
+            return a_const.INTERNAL_TENANT_ID
+        return project_id
+
 
 class Tenants(AristaResourcesBase):
 
     endpoint = 'region/%(region)s/tenant'
-    formatter = [AttributeFormatter('project_id', 'id')]
+    formatter = [AttributeFormatter('project_id', 'id',
+                                    AristaResourcesBase.modify_blank_project_id
+                                    )]
     get_db_resources = staticmethod(db_lib.get_tenants)
 
 
 class Networks(AristaResourcesBase):
 
-    def _is_shared(rbac_entries):
+    def _is_shared(rbac_entries, resource):
         for entry in rbac_entries:
             if (entry.action == 'access_as_shared' and
                     entry.target_tenant == '*'):
@@ -279,7 +291,9 @@ class Networks(AristaResourcesBase):
         return False
 
     formatter = [AttributeFormatter('id', 'id'),
-                 AttributeFormatter('project_id', 'tenantId'),
+                 AttributeFormatter('project_id', 'tenantId',
+                                    AristaResourcesBase.modify_blank_project_id
+                                    ),
                  AttributeFormatter('name', 'name'),
                  AttributeFormatter('rbac_entries', 'shared', _is_shared)]
     endpoint = 'region/%(region)s/network'
@@ -293,7 +307,7 @@ class Segments(AristaResourcesBase):
                  AttributeFormatter('segmentation_id', 'segmentationId'),
                  AttributeFormatter('network_id', 'networkId'),
                  AttributeFormatter('is_dynamic', 'segmentType',
-                                    lambda x: 'dynamic' if x else 'static')]
+                                    lambda n, r: 'dynamic' if n else 'static')]
     endpoint = 'region/%(region)s/segment'
     get_db_resources = staticmethod(db_lib.get_segments)
 
@@ -303,7 +317,7 @@ class Dhcps(AristaResourcesBase):
     formatter = [AttributeFormatter('device_id', 'id',
                                     submodel='Port'),
                  AttributeFormatter('host', 'hostId',
-                                    utils.hostname,
+                                    lambda n, r: utils.hostname(n),
                                     submodel='PortBinding'),
                  AttributeFormatter('project_id', 'tenantId',
                                     submodel='Port')]
@@ -313,12 +327,25 @@ class Dhcps(AristaResourcesBase):
 
 class Routers(AristaResourcesBase):
 
+    def set_router_host_id(device_owner, resource):
+        if device_owner == n_const.DEVICE_OWNER_ROUTER_HA_INTF:
+            return 'HA Router'
+
+        if device_owner == n_const.DEVICE_OWNER_DVR_INTERFACE:
+            return 'distributed'
+
+        if device_owner == n_const.DEVICE_OWNER_ROUTER_INTF:
+            portbinding = getattr(resource, 'PortBinding')
+            return portbinding.host if portbinding else ''
+
     formatter = [AttributeFormatter('device_id', 'id',
                                     submodel='Port'),
                  AttributeFormatter('device_owner', 'hostId',
-                                    lambda *args: 'distributed',
+                                    set_router_host_id,
                                     submodel='Port'),
                  AttributeFormatter('project_id', 'tenantId',
+                                    AristaResourcesBase
+                                    .modify_blank_project_id,
                                     submodel='Port')]
     endpoint = 'region/%(region)s/router'
     get_db_resources = staticmethod(db_lib.get_router_instances)
@@ -329,7 +356,7 @@ class Vms(AristaResourcesBase):
     formatter = [AttributeFormatter('device_id', 'id',
                                     submodel='Port'),
                  AttributeFormatter('host', 'hostId',
-                                    utils.hostname,
+                                    lambda n, r: utils.hostname(n),
                                     submodel='PortBinding'),
                  AttributeFormatter('project_id', 'tenantId',
                                     submodel='Port')]
@@ -375,7 +402,9 @@ class RouterPorts(AristaResourcesBase):
                  AttributeFormatter('device_id', 'instanceId'),
                  AttributeFormatter('device_owner', 'instanceType',
                                     lambda *args: 'router'),
-                 AttributeFormatter('project_id', 'tenantId')]
+                 AttributeFormatter('project_id', 'tenantId',
+                                    AristaResourcesBase.modify_blank_project_id
+                                    )]
     get_db_resources = staticmethod(db_lib.get_router_ports)
 
 
@@ -405,7 +434,7 @@ class VmPorts(AristaResourcesBase):
 
 class BaremetalPorts(AristaResourcesBase):
 
-    def _get_vlan_type(device_owner):
+    def _get_vlan_type(device_owner, resource):
         if (device_owner.startswith(n_const.DEVICE_OWNER_BAREMETAL_PREFIX) or
                 device_owner.startswith(n_const.DEVICE_OWNER_COMPUTE_PREFIX)):
             return 'native'
