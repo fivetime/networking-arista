@@ -20,6 +20,7 @@ from neutron_lib import constants as n_const
 from neutron_lib.services.trunk import constants as t_const
 from oslo_log import log as logging
 
+from networking_arista.common import constants as a_const
 from networking_arista.common import db_lib
 from networking_arista.common import exceptions as arista_exc
 from networking_arista.common import utils
@@ -268,6 +269,12 @@ class Tenants(AristaResourcesBase):
     formatter = [AttributeFormatter('project_id', 'id')]
     get_db_resources = staticmethod(db_lib.get_tenants)
 
+    @classmethod
+    def format_for_create(cls, project):
+        if len(project['project_id']) == 0:
+            project['project_id'] = a_const.INTERNAL_TENANT_ID
+        return super(Tenants, cls).format_for_create(project)
+
 
 class Networks(AristaResourcesBase):
 
@@ -284,6 +291,12 @@ class Networks(AristaResourcesBase):
                  AttributeFormatter('rbac_entries', 'shared', _is_shared)]
     endpoint = 'region/%(region)s/network'
     get_db_resources = staticmethod(db_lib.get_networks)
+
+    @classmethod
+    def format_for_create(cls, network):
+        if len(network['project_id']) == 0:
+            network['project_id'] = a_const.INTERNAL_TENANT_ID
+        return super(Networks, cls).format_for_create(network)
 
 
 class Segments(AristaResourcesBase):
@@ -322,6 +335,14 @@ class Routers(AristaResourcesBase):
                                     submodel='Port')]
     endpoint = 'region/%(region)s/router'
     get_db_resources = staticmethod(db_lib.get_router_instances)
+
+    @classmethod
+    def format_for_create(cls, resource):
+        for res in resource:
+            if hasattr(res, 'project_id'):
+                if len(getattr(res, 'project_id')) == 0:
+                    setattr(res, 'project_id', a_const.INTERNAL_TENANT_ID)
+        return super(Routers, cls).format_for_create(resource)
 
 
 class Vms(AristaResourcesBase):
@@ -377,6 +398,14 @@ class RouterPorts(AristaResourcesBase):
                                     lambda *args: 'router'),
                  AttributeFormatter('project_id', 'tenantId')]
     get_db_resources = staticmethod(db_lib.get_router_ports)
+
+    @classmethod
+    def format_for_create(cls, resource):
+        for res in resource:
+            if hasattr(res, 'project_id'):
+                if len(getattr(res, 'project_id')) == 0:
+                    setattr(res, 'project_id', a_const.INTERNAL_TENANT_ID)
+        return super(RouterPorts, cls).format_for_create(resource)
 
 
 class VmPorts(AristaResourcesBase):
