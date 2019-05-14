@@ -31,6 +31,8 @@ SUPPORTED_DEVICE_OWNERS = [
     n_const.DEVICE_OWNER_BAREMETAL_PREFIX,
     n_const.DEVICE_OWNER_DHCP,
     n_const.DEVICE_OWNER_DVR_INTERFACE,
+    n_const.DEVICE_OWNER_ROUTER_HA_INTF,
+    n_const.DEVICE_OWNER_ROUTER_INTF,
     t_const.TRUNK_SUBPORT_OWNER]
 
 
@@ -62,6 +64,6 @@ def supported_device_owner(device_owner):
     return False
 
 
-def hostname(hostname):
+def hostname(hostname, extra=None):
     fqdns_used = cfg.CONF.ml2_arista['use_fqdn']
     return hostname if fqdns_used else hostname.split('.')[0]
