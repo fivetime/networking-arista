@@ -26,6 +26,7 @@ from neutron_lib.plugins import directory
 from oslo_config import cfg
 from oslo_utils import importutils
 
+from networking_arista.common import constants as a_const
 import networking_arista.ml2.arista_resources as resources
 from networking_arista.tests.unit import utils
 
@@ -330,23 +331,41 @@ class AristaTenantTest(AristaResourcesTestBase):
         self.ar = resources.Tenants(self.rpc)
 
     def delete_helper(self, tenant_id):
+        if tenant_id == a_const.INTERNAL_TENANT_ID:
+            tenant_id = ''
         utils.delete_ports_for_tenant(tenant_id)
         utils.delete_segments_for_tenant(tenant_id)
         utils.delete_networks_for_tenant(tenant_id)
 
     def test_scenario_tenants(self):
         expect_created = {'t1': {'id': 't1'},
-                          't2': {'id': 't2'}}
+                          't2': {'id': 't2'},
+                          a_const.INTERNAL_TENANT_ID: {
+                              'id': a_const.INTERNAL_TENANT_ID}}
         self.run_scenario(expect_created)
 
     def test_format_tenants(self):
         # format_for_create test setup
         neutron_data = [{'project_id': '1'},
-                        {'project_id': '2'}]
+                        {'project_id': '2'},
+                        {'project_id': ''}]
         expected_cvx_data = [{'1': {'id': '1'}},
-                             {'2': {'id': '2'}}]
+                             {'2': {'id': '2'}},
+                             {a_const.INTERNAL_TENANT_ID: {
+                                 'id': a_const.INTERNAL_TENANT_ID}}]
         test_cases = [(neutron_data[i], expected_cvx_data[i])
                       for i in range(len(neutron_data))]
+        self.verify_format_for_create(test_cases)
+
+    def test_format_networks_for_create_no_tenant(self):
+        net1_neutron = {'id': 'HA network',
+                        'project_id': '',
+                        'name': 'l3 ha',
+                        'admin_state_up': True,
+                        'rbac_entries': []}
+        tenant_expected = {a_const.INTERNAL_TENANT_ID:
+                           {'id': a_const.INTERNAL_TENANT_ID}}
+        test_cases = [(net1_neutron, tenant_expected)]
         self.verify_format_for_create(test_cases)
 
     def test_format_tenants_for_delete(self):
@@ -377,7 +396,12 @@ class AristaNetworkTest(AristaResourcesTestBase):
                           'n2': {'id': 'n2',
                                  'tenantId': 't2',
                                  'name': 'hpb',
-                                 'shared': False}}
+                                 'shared': False},
+                          'HA network': {'id': 'HA network',
+                                         'tenantId':
+                                         a_const.INTERNAL_TENANT_ID,
+                                         'name': 'l3 ha',
+                                         'shared': False}}
         self.run_scenario(expect_created)
 
     def test_format_networks_for_create(self):
@@ -467,6 +491,11 @@ class AristaSegmentTest(AristaResourcesTestBase):
                                  'networkId': 'n2',
                                  'segmentType': 'dynamic',
                                  'segmentationId': 31,
+                                 'type': 'vlan'},
+                          's5': {'id': 's5',
+                                 'networkId': 'HA network',
+                                 'segmentType': 'static',
+                                 'segmentationId': 33,
                                  'type': 'vlan'}}
         self.run_scenario(expect_created)
 
@@ -548,6 +577,8 @@ class AristaRouterTest(AristaInstancesTestBase):
 
     def test_routers_scenario(self):
         id_base = n_const.DEVICE_OWNER_DVR_INTERFACE + 'normal'
+        ha_id_base = n_const.DEVICE_OWNER_ROUTER_HA_INTF + 'normal'
+        legacy_id_base = n_const.DEVICE_OWNER_ROUTER_INTF + 'normal'
         expect_created = {'%s1' % id_base:
                           {'tenantId': 't1',
                            'hostId': 'distributed',
@@ -555,16 +586,33 @@ class AristaRouterTest(AristaInstancesTestBase):
                           '%s2' % id_base:
                           {'tenantId': 't2',
                            'hostId': 'distributed',
-                           'id': '%s2' % id_base}}
+                           'id': '%s2' % id_base},
+                          '%s' % ha_id_base:
+                          {'tenantId': a_const.INTERNAL_TENANT_ID,
+                           'hostId': 'host1',
+                           'id': '%s' % ha_id_base},
+                          '%s1' % legacy_id_base:
+                          {'tenantId': 't1',
+                           'hostId': 'host1',
+                           'id': '%s1' % legacy_id_base},
+                          '%s2' % legacy_id_base:
+                          {'tenantId': 't2',
+                           'hostId': 'host2',
+                           'id': '%s2' % legacy_id_base}}
         self.run_scenario(expect_created)
 
     def test_routers_managed_physnets_scenario(self):
         cfg.CONF.set_override('managed_physnets', 'switch1', 'ml2_arista')
         id_base = n_const.DEVICE_OWNER_DVR_INTERFACE + 'normal'
+        legacy_id_base = n_const.DEVICE_OWNER_ROUTER_INTF + 'normal'
         expect_created = {'%s2' % id_base:
                           {'tenantId': 't2',
                            'hostId': 'distributed',
-                           'id': '%s2' % id_base}}
+                           'id': '%s2' % id_base},
+                          '%s2' % legacy_id_base:
+                          {'id': '%s2' % legacy_id_base,
+                           'tenantId': 't2',
+                           'hostId': 'host2'}}
         self.run_scenario(expect_created)
 
 
@@ -693,6 +741,7 @@ class AristaRouterPortTest(AristaPortTestBase):
 
     def test_router_ports_scenario(self):
         id_base = n_const.DEVICE_OWNER_DVR_INTERFACE + 'normal'
+        legacy_id_base = n_const.DEVICE_OWNER_ROUTER_INTF + 'normal'
         expect_created = {'p3': {'id': 'p3',
                                  'portName': 'regular_port',
                                  'tenantId': 't1',
@@ -706,19 +755,50 @@ class AristaRouterPortTest(AristaPortTestBase):
                                  'instanceType': 'router',
                                  'instanceId': '%s2' % id_base,
                                  'networkId': 'n2',
-                                 'vlanType': 'allowed'}}
+                                 'vlanType': 'allowed'},
+                          'p15': {'id': 'p15',
+                                  'portName': 'regular_port',
+                                  'tenantId': a_const.INTERNAL_TENANT_ID,
+                                  'instanceType': 'router',
+                                  'instanceId': '%s' % (
+                                      n_const.DEVICE_OWNER_ROUTER_HA_INTF +
+                                      'normal'),
+                                  'networkId': 'HA network',
+                                  'vlanType': 'allowed'},
+                          'p16': {'id': 'p16',
+                                  'portName': u'regular_port',
+                                  'networkId': 'n1',
+                                  'instanceId': '%s1' % legacy_id_base,
+                                  'instanceType': 'router',
+                                  'tenantId': 't1',
+                                  'vlanType': 'allowed'},
+                          'p17': {'id': 'p17',
+                                  'portName': 'hpb_port',
+                                  'tenantId': 't2',
+                                  'instanceId': '%s2' % legacy_id_base,
+                                  'instanceType': 'router',
+                                  'networkId': 'n2',
+                                  'vlanType': 'allowed'}}
         self.run_scenario(expect_created)
 
     def test_router_ports_managed_physnets_scenario(self):
         cfg.CONF.set_override('managed_physnets', 'switch1', 'ml2_arista')
         id_base = n_const.DEVICE_OWNER_DVR_INTERFACE + 'normal'
+        legacy_id_base = n_const.DEVICE_OWNER_ROUTER_INTF + 'normal'
         expect_created = {'p4': {'id': 'p4',
                                  'portName': 'hpb_port',
                                  'tenantId': 't2',
                                  'instanceType': 'router',
                                  'instanceId': '%s2' % id_base,
                                  'networkId': 'n2',
-                                 'vlanType': 'allowed'}}
+                                 'vlanType': 'allowed'},
+                          'p17': {'id': 'p17',
+                                  'portName': 'hpb_port',
+                                  'tenantId': 't2',
+                                  'instanceType': 'router',
+                                  'instanceId': '%s2' % legacy_id_base,
+                                  'networkId': 'n2',
+                                  'vlanType': 'allowed'}}
         self.run_scenario(expect_created)
 
 
@@ -1044,7 +1124,23 @@ class AristaPortBindingTest(AristaResourcesTestBase):
              'switchBinding': [{'host': 'host2',
                                 'interface': 'Ethernet1/2',
                                 'segment': [{'id': 's2'}, {'id': 's3'}],
-                                'switch': '55:44:33:22:11:00'}]}}
+                                'switch': '55:44:33:22:11:00'}]},
+            # HA network port
+            ('p15', ('host1')):
+            {'portId': 'p15',
+             'switchBinding': [],
+             'hostBinding': [{'segment': [{'id': 's5'}], 'host': 'host1'}]},
+
+            # Legacy router port
+            ('p16', ('host1')):
+            {'portId': 'p16',
+             'switchBinding': [],
+             'hostBinding': [{'segment': [{'id': 's1'}], 'host': 'host1'}]},
+            ('p17', ('host2')):
+            {'portId': 'p17',
+             'switchBinding': [],
+             'hostBinding': [{'segment': [{'id': 's2'}, {'id': 's3'}],
+                              'host': 'host2'}]}}
         self.run_scenario(expect_created)
 
     def test_port_binding_managed_physnets_scenario(self):
@@ -1128,5 +1224,11 @@ class AristaPortBindingTest(AristaResourcesTestBase):
              'switchBinding': [{'host': 'host2',
                                 'interface': 'Ethernet1/2',
                                 'segment': [{'id': 's2'}, {'id': 's3'}],
-                                'switch': '55:44:33:22:11:00'}]}}
+                                'switch': '55:44:33:22:11:00'}]},
+
+            # Legacy router
+            ('p17', ('host2')):
+            {'portId': 'p17', 'switchBinding': [],
+             'hostBinding': [{'segment': [{'id': 's2'}, {'id': 's3'}],
+                              'host': 'host2'}]}}
         self.run_scenario(expect_created)

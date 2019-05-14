@@ -478,6 +478,12 @@ def setup_scenario():
                    'admin_state_up': True,
                    'rbac_entries': []}
 
+    ha_network = {'id': 'HA network',
+                  'project_id': '',
+                  'name': 'l3 ha',
+                  'admin_state_up': True,
+                  'rbac_entries': []}
+
     # Create segments
     flat_segment = {'id': 'sError',
                     'network_id': 'n1',
@@ -507,6 +513,13 @@ def setup_scenario():
                         'segmentation_id': 31,
                         'network_type': 'vlan',
                         'physical_network': 'switch2'}
+    ha_segment = {'id': 's5',
+                  'network_id': 'HA network',
+                  'is_dynamic': False,
+                  'segmentation_id': 33,
+                  'network_type': 'vlan',
+                  'physical_network': 'default'}
+
     # Create ports
     port_ctr = 0
     ports = list()
@@ -517,7 +530,9 @@ def setup_scenario():
                       (n_const.DEVICE_OWNER_DVR_INTERFACE, 'normal'),
                       (n_const.DEVICE_OWNER_COMPUTE_PREFIX, 'normal'),
                       (n_const.DEVICE_OWNER_COMPUTE_PREFIX, 'baremetal'),
-                      (n_const.DEVICE_OWNER_BAREMETAL_PREFIX, 'baremetal')]
+                      (n_const.DEVICE_OWNER_BAREMETAL_PREFIX, 'baremetal'),
+                      (n_const.DEVICE_OWNER_ROUTER_HA_INTF, 'normal'),
+                      (n_const.DEVICE_OWNER_ROUTER_INTF, 'normal')]
     for device_owner, vnic_type in instance_types:
         vif_type = 'ovs'
         regular_host = 'host1'
@@ -609,7 +624,32 @@ def setup_scenario():
                     'mac_address': '00:00:00:00:00:%02x' % port_ctr,
                     'name': 'hpb_port',
                     'binding_levels': hpb_binding_levels}
-        ports.extend([regular_port, hpb_port])
+        if device_owner == n_const.DEVICE_OWNER_ROUTER_HA_INTF:
+            vif_type = 'ovs'
+            regular_host = 'host1'
+            regular_binding_levels = [
+                {'host': 'host1',
+                 'segment_id': ha_segment['id'],
+                 'level': 0,
+                 'driver': 'openvswitch'}]
+            port_ctr += 1
+            ha_router_port = {'admin_state_up': True,
+                              'status': 'ACTIVE',
+                              'device_id': '%s%s' % (device_owner, vnic_type),
+                              'device_owner': device_owner,
+                              'binding': {'host': regular_host,
+                                          'vif_type': vif_type,
+                                          'vnic_type': vnic_type,
+                                          'profile': binding_profile},
+                              'tenant_id': '',
+                              'id': 'p%d' % port_ctr,
+                              'network_id': ha_network['id'],
+                              'mac_address': '00:00:00:00:00:%02x' % port_ctr,
+                              'name': 'regular_port',
+                              'binding_levels': regular_binding_levels}
+            ports.extend([ha_router_port])
+        else:
+            ports.extend([regular_port, hpb_port])
         if device_owner == n_const.DEVICE_OWNER_COMPUTE_PREFIX:
             port_ctr += 1
             trunk_subport = {'admin_state_up': True,
@@ -637,9 +677,9 @@ def setup_scenario():
             trunks.append(trunk)
             subports.append(subport)
 
-    create_networks([regular_network, hpb_network])
+    create_networks([regular_network, hpb_network, ha_network])
     create_segments([regular_segment, fabric_segment, flat_segment,
-                     dynamic_segment1, dynamic_segment2])
+                     dynamic_segment1, dynamic_segment2, ha_segment])
     create_ports(ports)
     create_trunks(trunks)
     create_subports(subports)

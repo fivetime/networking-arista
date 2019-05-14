@@ -20,6 +20,7 @@ from neutron_lib import constants as n_const
 from neutron_lib.services.trunk import constants as t_const
 from oslo_log import log as logging
 
+from networking_arista.common import constants as a_const
 from networking_arista.common import db_lib
 from networking_arista.common import exceptions as arista_exc
 from networking_arista.common import utils
@@ -49,7 +50,8 @@ class AttributeFormatter(object):
     def transform(self, resource):
         if self.submodel:
             resource = getattr(resource, self.submodel)
-        return (self.cvx_key, self.format(resource[self.neutron_key]))
+        return (self.cvx_key,
+                self.format(resource[self.neutron_key] if resource else ''))
 
 
 class AristaResourcesBase(object):
@@ -261,11 +263,19 @@ class AristaResourcesBase(object):
                       'pid': os.getpid()})
         return resources_to_delete
 
+    @staticmethod
+    def modify_blank_project_id(project_id):
+        if len(project_id) == 0:
+            return a_const.INTERNAL_TENANT_ID
+        return project_id
+
 
 class Tenants(AristaResourcesBase):
 
     endpoint = 'region/%(region)s/tenant'
-    formatter = [AttributeFormatter('project_id', 'id')]
+    formatter = [AttributeFormatter('project_id', 'id',
+                                    AristaResourcesBase.modify_blank_project_id
+                                    )]
     get_db_resources = staticmethod(db_lib.get_tenants)
 
 
@@ -279,7 +289,9 @@ class Networks(AristaResourcesBase):
         return False
 
     formatter = [AttributeFormatter('id', 'id'),
-                 AttributeFormatter('project_id', 'tenantId'),
+                 AttributeFormatter('project_id', 'tenantId',
+                                    AristaResourcesBase.modify_blank_project_id
+                                    ),
                  AttributeFormatter('name', 'name'),
                  AttributeFormatter('rbac_entries', 'shared', _is_shared)]
     endpoint = 'region/%(region)s/network'
@@ -315,10 +327,13 @@ class Routers(AristaResourcesBase):
 
     formatter = [AttributeFormatter('device_id', 'id',
                                     submodel='Port'),
-                 AttributeFormatter('device_owner', 'hostId',
-                                    lambda *args: 'distributed',
-                                    submodel='Port'),
+                 AttributeFormatter('host', 'hostId',
+                                    lambda h: (utils.hostname(h) or
+                                               'distributed'),
+                                    submodel='PortBinding'),
                  AttributeFormatter('project_id', 'tenantId',
+                                    AristaResourcesBase
+                                    .modify_blank_project_id,
                                     submodel='Port')]
     endpoint = 'region/%(region)s/router'
     get_db_resources = staticmethod(db_lib.get_router_instances)
@@ -375,7 +390,9 @@ class RouterPorts(AristaResourcesBase):
                  AttributeFormatter('device_id', 'instanceId'),
                  AttributeFormatter('device_owner', 'instanceType',
                                     lambda *args: 'router'),
-                 AttributeFormatter('project_id', 'tenantId')]
+                 AttributeFormatter('project_id', 'tenantId',
+                                    AristaResourcesBase.modify_blank_project_id
+                                    )]
     get_db_resources = staticmethod(db_lib.get_router_ports)
 
 
