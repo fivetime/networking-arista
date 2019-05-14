@@ -21,15 +21,20 @@ from pstats import Stats
 from neutron_lib.api.definitions import portbindings
 from neutron_lib import constants as n_const
 import neutron_lib.context
+from neutron_lib.plugins import constants as p_const
 from neutron_lib.plugins import directory
 from oslo_config import cfg
 
+from neutron.api.rpc.handlers import l3_rpc
+from neutron.common import constants as c_const
 from neutron.common import utils as common_utils
 from neutron.plugins.ml2.drivers import type_vxlan  # noqa
 from neutron.services.trunk import constants as trunk_const
 from neutron.tests.common import helpers
 from neutron.tests.unit.plugins.ml2 import test_plugin
 
+from networking_arista.common import constants as a_const
+from networking_arista.common import db_lib
 from networking_arista.ml2 import arista_sync
 from networking_arista.tests.unit import utils
 
@@ -167,7 +172,6 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
 
     def create_network(self, net_dict):
         net = self.plugin.create_network(self.context, net_dict)
-        n_ctxs = self.plugin.get_network_contexts(self.context, [net['id']])
         self.plugin.create_subnet(self.context,
                                   {'subnet':
                                    {'tenant_id': net['tenant_id'],
@@ -175,10 +179,13 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                                     'network_id': net['id'],
                                     'ip_version': 4,
                                     'cidr': '10.0.%d.0/24' % self.net_count,
+                                    'gateway_ip': '10.0.%d.1' % self.net_count,
                                     'allocation_pools': None,
                                     'enable_dhcp': False,
                                     'dns_nameservers': None,
                                     'host_routes': None}})
+        self.net_count += 1
+        n_ctxs = self.plugin.get_network_contexts(self.context, [net['id']])
         return net, n_ctxs[net['id']]
 
     def delete_network(self, net_id):
@@ -385,3 +392,156 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
 
     def assertPortBindingDeleted(self, pb_key):
         self._assertResourceDeleted('port_binding', pb_key)
+
+
+class L3HARouterTestFramework(MechTestBase):
+
+    L3Plugin = ('neutron.services.l3_router.l3_router_plugin.'
+                'L3RouterPlugin')
+
+    def get_additional_service_plugins(self):
+        p = super(L3HARouterTestFramework,
+                  self).get_additional_service_plugins()
+        p.update({'flavors_plugin_name': 'neutron.services.flavors.'
+                                         'flavors_plugin.FlavorsPlugin'})
+        p.update({'l3_plugin_name': self.L3Plugin})
+        return p
+
+    def _register_l3_agent(self, host):
+        return helpers.register_l3_agent(host=host)
+
+    def setUp(self):
+        super(L3HARouterTestFramework, self).setUp()
+        self.l3_plugin = directory.get_plugin(p_const.L3)
+        self.l3_rpc_cb = l3_rpc.L3RpcCallback()
+
+    def create_router(self, ha=False):
+        router = self.l3_plugin.create_router(
+            self.context, {'router': {'name': 'router',
+                                      'admin_state_up': True,
+                                      'tenant_id': self._tenant_id,
+                                      'ha': ha,
+                                      'distributed': False}})
+        self.l3_plugin.schedule_router(self.context, router['id'])
+        for host in self.l3_agents:
+            self.sync_routers(router['id'], host['host'])
+        return router
+
+    def sync_routers(self, router_id, host):
+        """Call to L3 Agent plugin sync_routers
+
+        Since only l3 agent plugin is enabled in the unit test, to get the
+        sync data for routers (which causes port update), we need to call the
+        l3 agent plugin sync_routers method directly.
+        This call is normally done by a process running periodically on
+        l3 agent server (neutron-l3-agent).
+        """
+        self.l3_rpc_cb.sync_routers(self.context, host=host,
+                                    router_ids=[router_id])
+
+    def add_router_interface(self, router, interface_info):
+        return self.l3_plugin.add_router_interface(self.context, router['id'],
+                                                   interface_info)
+
+    def remove_router_interface(self, router, interface_info):
+        return self.l3_plugin.remove_router_interface(self.context,
+                                                      router['id'],
+                                                      interface_info)
+
+    def delete_router(self, router_id):
+        return self.l3_plugin.delete_router(self.context, router_id)
+
+    def get_ha_network(self, router):
+        networks = db_lib.get_networks()
+        HA_network_name = c_const.HA_NETWORK_NAME % router['project_id']
+        net_id = [net.id for net in networks if net.name == HA_network_name]
+        return net_id[0]
+
+    def get_network_segments(self, network_id):
+        segments = db_lib.get_segments()
+        net_segs = [seg.id for seg in segments if seg.network_id == network_id]
+        return net_segs
+
+    def update_routers_states(self, router_id, l3_agent):
+        binding_l3_agent_host = l3_agent['host']
+        binding_l3_agent_id = l3_agent['id']
+        self.l3_plugin.update_routers_states(self.context,
+                                             {router_id: 'active'},
+                                             binding_l3_agent_host)
+        bindings = self.l3_plugin.get_ha_router_port_bindings(self.context,
+                                                              [router_id])
+        binding = [binding for binding in bindings
+                   if binding.l3_agent_id == binding_l3_agent_id][0]
+        return self.plugin.get_port(self.context, binding.port_id)
+
+    def get_legacy_router_port(self, port_id):
+        return self.plugin.get_port(self.context, port_id)
+
+    def assertL3HANetworkCreated(self, router, net_id):
+        endpoint = self._get_endpoint('network')
+        HA_network_name = c_const.HA_NETWORK_NAME % router['project_id']
+
+        def resource_created():
+            cvx_data = self.cvx.endpoint_data[endpoint]
+            return (cvx_data and net_id in cvx_data and
+                    HA_network_name == cvx_data[net_id]['name'])
+        common_utils.wait_until_true(resource_created)
+
+    def assertLegacyRouterCreated(self, router, host):
+        endpoint = self._get_endpoint('router')
+
+        def resource_created():
+            cvx_data = list(self.cvx.endpoint_data[endpoint].values())
+            expected_data = {'hostId': host,
+                             'tenantId': router['project_id'],
+                             'id': router['id']}
+            return cvx_data and cvx_data[0] == expected_data
+        common_utils.wait_until_true(resource_created)
+
+    def assertL3HARouterCreated(self, router_id):
+        endpoint = self._get_endpoint('router')
+
+        def resource_created():
+            cvx_data = list(self.cvx.endpoint_data[endpoint].values())
+            expected_data = {'hostId': 'HA Router',
+                             'tenantId': a_const.INTERNAL_TENANT_ID,
+                             'id': router_id}
+            return cvx_data and cvx_data[0] == expected_data
+        common_utils.wait_until_true(resource_created)
+
+    def assertL3HAPortCreated(self, router, port_id):
+        endpoint = self._get_endpoint('router_port')
+        port_name = c_const.HA_PORT_NAME % router['project_id']
+
+        def resource_created():
+            cvx_data = self.cvx.endpoint_data[endpoint]
+            return (cvx_data and port_id in cvx_data and all(
+                [cvx_data[port_id]['tenantId'] == a_const.INTERNAL_TENANT_ID,
+                 cvx_data[port_id]['portName'] == port_name,
+                 cvx_data[port_id]['instanceId'] == router['id']]))
+        common_utils.wait_until_true(resource_created)
+
+    def assertSegmentsCreated(self, segments):
+        segment_endpoint = self._get_endpoint('segment')
+
+        def resource_created():
+            cvx_segments = self.cvx.endpoint_data[segment_endpoint].keys()
+            return cvx_segments and set(cvx_segments) == set(segments)
+        common_utils.wait_until_true(resource_created)
+
+    def assertSegmentsDeleted(self, segments):
+        segment_endpoint = self._get_endpoint('segment')
+
+        def resource_deleted():
+            cvx_data = self.cvx.endpoint_data[segment_endpoint]
+            cvx_segments = cvx_data.keys()
+            return all(seg not in cvx_segments for seg in segments)
+        common_utils.wait_until_true(resource_deleted)
+
+    def assertRouterPortsDeleted(self, ports):
+        endpoint = self._get_endpoint('router_port')
+
+        def resource_deleted():
+            cvx_data = self.cvx.endpoint_data[endpoint]
+            return all(port not in cvx_data for port in ports)
+        common_utils.wait_until_true(resource_deleted)
