@@ -18,7 +18,10 @@ import mock
 from neutron_lib import constants as n_const
 from oslo_config import cfg
 
+from networking_arista.common import constants as a_const
 from networking_arista.tests.unit.ml2 import ml2_test_base
+
+from neutron_lib.api.definitions import portbindings
 
 
 class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
@@ -1115,3 +1118,165 @@ class ManagedFabricManagedFabricHpbTestCase(ml2_test_base.MechTestBase):
         self.assertVmDeleted(device_id)
         self.assertVmPortDeleted(port['id'])
         self.assertPortBindingDeleted((port['id'], port_host))
+
+
+class BasicL3HARouterTests(object):
+
+    def test_create_delete_router(self):
+        router = self.create_router(ha=True)
+        ha_router_ports = []
+        for l3_agent in self.l3_agents:
+            port = self.update_routers_states(router['id'], l3_agent)
+            ha_router_ports.append(port)
+        ha_network_id = self.get_ha_network(router)
+        ha_segments = self.get_network_segments(ha_network_id)
+        self.assertTenantCreated(a_const.INTERNAL_TENANT_ID)
+        self.assertL3HANetworkCreated(router, ha_network_id)
+        self.assertRouterCreated(router['id'])
+        self.assertL3HARouterCreated(router['id'])
+        for port in ha_router_ports:
+            self.assertL3HAPortCreated(router, port['id'])
+            self.assertPortBindingCreated((port['id'],
+                                           port[portbindings.HOST_ID]))
+        self.assertSegmentsCreated(ha_segments)
+
+        # Delete the router
+        self.delete_router(router['id'])
+        self.assertRouterPortsDeleted([p['id'] for p in ha_router_ports])
+        self.assertRouterDeleted(router['id'])
+        self.assertSegmentsDeleted(ha_segments)
+        self.assertNetworkDeleted(ha_network_id)
+        self.assertTenantDeleted(a_const.INTERNAL_TENANT_ID)
+        for port in ha_router_ports:
+            self.assertPortBindingDeleted((port['id'],
+                                           port[portbindings.HOST_ID]))
+
+
+class BasicRouterTests(object):
+    def test_create_delete_router(self):
+        router = self.create_router()
+        net_list = []
+        port_list = []
+        segment_list = []
+        for net in self.net_dict:
+            network, net_ctx = self.create_network(net)
+            net_list.append((network, net_ctx))
+        self.assertTenantCreated(router['project_id'])
+        for net, net_ctx in net_list:
+            interface_info = {'subnet_id': net_ctx.current['subnets'][0]}
+            intf = self.add_router_interface(router, interface_info)
+            port = self.update_legacy_router_port(intf['port_id'],
+                                                  self.l3_agent1)
+            self.assertNotEqual(len(port), 0)
+            port_list.append(port)
+        self.assertLegacyRouterCreated(router, self.l3_agent1['host'])
+        for network, _ in net_list:
+            self.assertNetworkCreated(network['id'])
+            segment_list.extend(self.get_network_segments(network['id']))
+        self.assertEqual(len(segment_list), self.total_segments)
+        self.assertSegmentsCreated(segment_list)
+        for port in port_list:
+            self.assertRouterPortCreated(port['id'])
+            self.assertPortBindingCreated((port['id'],
+                                           port[portbindings.HOST_ID]))
+
+        # Delete the router interfaces and router
+        # Remove one of router's interface
+        network, net_ctx = net_list[0]
+        interface_info = {'subnet_id': net_ctx.current['subnets'][0]}
+        intf = self.remove_router_interface(router, interface_info)
+        self.assertRouterCreated(router['id'])
+        self.assertRouterPortDeleted(intf['port_id'])
+        self.assertPortBindingDeleted((intf['port_id'],
+                                       port[portbindings.HOST_ID]))
+
+        # Remove second router interface
+        network, net_ctx = net_list[1]
+        interface_info = {'subnet_id': net_ctx.current['subnets'][0]}
+        intf = self.remove_router_interface(router, interface_info)
+        self.assertRouterDeleted(router['id'])
+        self.assertRouterPortDeleted(intf['port_id'])
+        self.assertPortBindingDeleted((intf['port_id'],
+                                       port[portbindings.HOST_ID]))
+
+        for network, _ in net_list:
+            self.delete_network(network['id'])
+            self.assertNetworkDeleted(network['id'])
+        self.assertSegmentsDeleted(segment_list)
+
+
+class BasicL3HARouterTestCases(ml2_test_base.L3HARouterTestFramework,
+                               BasicL3HARouterTests):
+
+    def setUp(self):
+        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        super(BasicL3HARouterTestCases, self).setUp()
+        cfg.CONF.set_override('max_l3_agents_per_router', 2)
+        self.l3_agent1 = self._register_l3_agent(host=self.host1)
+        self.l3_agent2 = self._register_l3_agent(host=self.host2)
+        self.l3_agents = [self.l3_agent1, self.l3_agent2]
+
+
+class BasicHpbL3HARouterTestCases(ml2_test_base.L3HARouterTestFramework,
+                                  BasicL3HARouterTests):
+
+    def setUp(self):
+        cfg.CONF.set_override('manage_fabric', True, 'ml2_arista')
+        cfg.CONF.set_override('tenant_network_types', 'vxlan', 'ml2')
+        super(BasicHpbL3HARouterTestCases, self).setUp()
+        cfg.CONF.set_override('l3_ha', True)
+        cfg.CONF.set_override('max_l3_agents_per_router', 3)
+        self.l3_agent1 = self._register_l3_agent(host=self.host1)
+        self.l3_agent2 = self._register_l3_agent(host=self.host2)
+        self.l3_agent3 = self._register_l3_agent(host=self.host3)
+        self.l3_agents = [self.l3_agent1, self.l3_agent2, self.l3_agent3]
+
+        def get_host_physnet(context):
+            if context.host == 'host3':
+                return self.physnet2
+            if context.host == 'host1':
+                return self.physnet
+            if context.host == 'host2':
+                return self.physnet
+
+        ghp = mock.patch.object(self.drv.eapi, 'get_host_physnet').start()
+        ghp.side_effect = get_host_physnet
+
+
+class BasicRouterTestCases(ml2_test_base.L3HARouterTestFramework,
+                           BasicRouterTests):
+
+    def setUp(self):
+        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        super(BasicRouterTestCases, self).setUp()
+        self.l3_agent1 = self._register_l3_agent(host=self.host1)
+        self.net_dict = [
+            {'network': {'name': 'net-%d' % r,
+                         'tenant_id': self._tenant_id,
+                         'admin_state_up': True,
+                         'shared': False,
+                         'provider:physical_network': self.physnet,
+                         'provider:network_type': 'vlan'}}
+            for r in range(1, 3)]
+        self.total_segments = 2
+
+
+class BasicHpbRouterTestCases(ml2_test_base.L3HARouterTestFramework,
+                              BasicRouterTests):
+
+    def setUp(self):
+        cfg.CONF.set_override('manage_fabric', True, 'ml2_arista')
+        cfg.CONF.set_override('tenant_network_types', 'vxlan', 'ml2')
+        super(BasicHpbRouterTestCases, self).setUp()
+        self.l3_agent1 = self._register_l3_agent(host=self.host1)
+
+        def get_host_physnet(context):
+            return self.physnet
+        ghp = mock.patch.object(self.drv.eapi, 'get_host_physnet').start()
+        ghp.side_effect = get_host_physnet
+        self.net_dict = [{'network': {'name': 'hpb_net-%d' % r,
+                                      'tenant_id': self._tenant_id,
+                                      'admin_state_up': True,
+                                      'shared': False}}
+                         for r in range(1, 3)]
+        self.total_segments = 4
