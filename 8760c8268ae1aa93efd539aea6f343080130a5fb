@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfbec78f_569c030d",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-15T00:38:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be filter_unnecessary_segments?",
+      "range": {
+        "startLine": 232,
+        "startChar": 40,
+        "endLine": 232,
+        "endChar": 60
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfbec78f_16b3eb99",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-15T00:38:19Z",
+      "side": 1,
+      "message": "It\u0027d be cleaner to do this by passing a function into the project_id AttributeFormatter. See _is_shared() for an example. Since a number of resource type will use it, it\u0027d make sense to put it in AristaResourcesBase",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 61
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfbec78f_566ac3ec",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-15T00:38:19Z",
+      "side": 1,
+      "message": "We should set this to distributed DVR routers, and maybe \u0027HA\u0027 HA routers, but for legacy routers, we should be able to fill in the correct host",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 64
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfbec78f_d6a8f320",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_resources.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-15T00:38:19Z",
+      "side": 1,
+      "message": "We should also add test cases for legacy router intfs",
+      "range": {
+        "startLine": 579,
+        "startChar": 8,
+        "endLine": 579,
+        "endChar": 18
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfbec78f_f6a5f747",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-15T00:38:19Z",
+      "side": 1,
+      "message": "Again, we should add legacy router intfs",
+      "range": {
+        "startLine": 534,
+        "startChar": 22,
+        "endLine": 534,
+        "endChar": 58
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
