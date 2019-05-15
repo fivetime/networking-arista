@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfbec78f_71111104",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-05-15T01:40:23Z",
+      "side": 1,
+      "message": "Was thinking to remove the filter_unnecessary_segments which was added to filter project_id\u003d\u0027\u0027 and not being used anymore, but forgot to remove that.",
+      "parentUuid": "dfbec78f_569c030d",
+      "range": {
+        "startLine": 232,
+        "startChar": 40,
+        "endLine": 232,
+        "endChar": 60
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfbec78f_16b3eb99",
         "filename": "networking_arista/ml2/arista_resources.py",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "dfbec78f_1123f557",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-05-15T01:40:23Z",
+      "side": 1,
+      "message": "replace it with \u0027HA router\u0027",
+      "parentUuid": "dfbec78f_566ac3ec",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 64
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfbec78f_d6a8f320",
         "filename": "networking_arista/tests/unit/ml2/test_arista_resources.py",
         "patchSetId": 2
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "dfbec78f_b1d9c957",
+        "filename": "networking_arista/tests/unit/ml2/test_arista_resources.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-05-15T01:40:23Z",
+      "side": 1,
+      "message": "will add",
+      "parentUuid": "dfbec78f_d6a8f320",
+      "range": {
+        "startLine": 579,
+        "startChar": 8,
+        "endLine": 579,
+        "endChar": 18
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfbec78f_f6a5f747",
         "filename": "networking_arista/tests/unit/utils.py",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2019-05-15T00:38:19Z",
       "side": 1,
       "message": "Again, we should add legacy router intfs",
+      "range": {
+        "startLine": 534,
+        "startChar": 22,
+        "endLine": 534,
+        "endChar": 58
+      },
+      "revId": "8760c8268ae1aa93efd539aea6f343080130a5fb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfbec78f_51dacd4a",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-05-15T01:40:23Z",
+      "side": 1,
+      "message": "will add",
+      "parentUuid": "dfbec78f_f6a5f747",
       "range": {
         "startLine": 534,
         "startChar": 22,
