@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb3d3c7_68f4835c",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-16T18:32:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we came to the correct conclusion here yesterday. The DHCP case in the show command from yesterday was basing the host on the port bindings there. Other show commands use the instance host ID and there can be only one value set there.\n\nThe net effect here will be randomly selecting one of the network nodes as the HA host. This isn\u0027t what we want - I\u0027m back to thinking we want the hostname for legacy routers, but HA for HA routers and distributed for DVR.\n\nI also don\u0027t think we can rely on host being empty for these other types. It\u0027s going to be populated, but it\u0027ll just be one of the network nodes for HA and one of the compute nodes for DVR. I think we need to be a bit more clever here and find a way to first look at the device owner, then the host if the device owner is a legacy router intf.",
+      "range": {
+        "startLine": 331,
+        "startChar": 47,
+        "endLine": 332,
+        "endChar": 60
+      },
+      "revId": "386e757204af041052194e4d92596f6b1b6a85f5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfb3d3c7_289d2b59",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-16T18:32:09Z",
+      "side": 1,
+      "message": "We\u0027d typically expect at least 2 HA router intfs per router. Please add a second ha router port to better emulate a real world scenario",
+      "range": {
+        "startLine": 636,
+        "startChar": 12,
+        "endLine": 636,
+        "endChar": 26
+      },
+      "revId": "386e757204af041052194e4d92596f6b1b6a85f5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfb3d3c7_e8c71345",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-16T18:32:09Z",
+      "side": 1,
+      "message": "We should also add a test case for HA router + HPB since that\u0027s the use case that\u0027s driving this work",
+      "range": {
+        "startLine": 649,
+        "startChar": 48,
+        "endLine": 649,
+        "endChar": 70
+      },
+      "revId": "386e757204af041052194e4d92596f6b1b6a85f5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
