@@ -62,4 +62,4 @@ EGRESS_DIRECTION = 'in'
 
 # EAPI error messages of interest
 EOS_UNREACHABLE_MSG = _('Unable to reach EOS')
-ERR_CVX_NOT_LEADER = _('Only available on cluster leader')
+ERR_CVX_NOT_LEADER = _('only available on cluster leader')
