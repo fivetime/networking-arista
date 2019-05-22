@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb3d3c7_4f99251d",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-22T20:15:46Z",
+      "side": 1,
+      "message": "This seems like it\u0027s unnecessarily confusing since anyone implementing a formatter will now have to trace through here to figure out what arg[0] is and what arg[1] is. We\u0027re always passing exactly 2 args and they\u0027re the same every time: the neutron value and the base resource. Why not make that clearer?\n\n...\n        self.format \u003d format or (lambda neutron_val, base_resource: neutron_val)\n\n...\n\n    def transform(self, resource):\n        base_resource \u003d resource\n        if self.submodel:\n            resource \u003d getattr(resource, self.submodel)\n        return (self.cvx_key, self.format(resource[self.neutron_key], base_model)",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "b5890a27f1d5842b1b04a5a79525544f62f67eb7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
