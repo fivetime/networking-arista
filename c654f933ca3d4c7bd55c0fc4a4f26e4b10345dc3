@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb3d3c7_a0446eb8",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-22T23:05:23Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 48,
+        "startChar": 60,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "c654f933ca3d4c7bd55c0fc4a4f26e4b10345dc3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfb3d3c7_80492ad1",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-05-22T23:05:23Z",
+      "side": 1,
+      "message": "s/resource/value\n\nThis isn\u0027t the full resource - it\u0027s just the value of the neutron_key",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "c654f933ca3d4c7bd55c0fc4a4f26e4b10345dc3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
