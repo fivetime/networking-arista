@@ -45,6 +45,30 @@
       "revId": "c654f933ca3d4c7bd55c0fc4a4f26e4b10345dc3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfb3d3c7_20d5deb9",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-05-22T23:16:08Z",
+      "side": 1,
+      "message": "right, it is value. will change it.",
+      "parentUuid": "bfb3d3c7_80492ad1",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "c654f933ca3d4c7bd55c0fc4a4f26e4b10345dc3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
