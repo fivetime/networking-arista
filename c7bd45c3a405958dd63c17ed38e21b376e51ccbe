@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb8cfa7_c604607e",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-03T22:37:34Z",
+      "side": 1,
+      "message": "Can we just change utils.hostname so that it accepts an optional second argument?",
+      "range": {
+        "startLine": 324,
+        "startChar": 49,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_e605e47b",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-03T22:37:34Z",
+      "side": 1,
+      "message": "pass this to utils.hostname() so that we choose whether to send fqdn appropriately",
+      "range": {
+        "startLine": 343,
+        "startChar": 19,
+        "endLine": 343,
+        "endChar": 35
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_06303856",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-03T22:37:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we get a port update that does this?",
+      "range": {
+        "startLine": 418,
+        "startChar": 16,
+        "endLine": 418,
+        "endChar": 53
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_0694b836",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-03T22:37:34Z",
+      "side": 1,
+      "message": "Is there a reason that the ovs agents running in the test don\u0027t do this? I\u0027m trying to understand why this is necessary",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_c69d405a",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-03T22:37:34Z",
+      "side": 1,
+      "message": "Again, why can\u0027t the ovs agents do this?",
+      "range": {
+        "startLine": 476,
+        "startChar": 8,
+        "endLine": 483,
+        "endChar": 57
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_a6aa8c82",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-03T22:37:34Z",
+      "side": 1,
+      "message": "s/created/deleted",
+      "range": {
+        "startLine": 541,
+        "startChar": 21,
+        "endLine": 541,
+        "endChar": 28
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_86918855",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-03T22:37:34Z",
+      "side": 1,
+      "message": "deleted",
+      "range": {
+        "startLine": 550,
+        "startChar": 21,
+        "endLine": 550,
+        "endChar": 28
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
