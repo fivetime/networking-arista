@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_a9f25d05",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T00:32:25Z",
+      "side": 1,
+      "message": "we could but I hesitate to do it as second argument was meaningless for the hostname() method.",
+      "parentUuid": "9fb8cfa7_c604607e",
+      "range": {
+        "startLine": 324,
+        "startChar": 49,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_e605e47b",
         "filename": "networking_arista/ml2/arista_resources.py",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-03T22:37:34Z",
       "side": 1,
       "message": "pass this to utils.hostname() so that we choose whether to send fqdn appropriately",
+      "range": {
+        "startLine": 343,
+        "startChar": 19,
+        "endLine": 343,
+        "endChar": 35
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_c9d0f153",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T00:32:25Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "9fb8cfa7_e605e47b",
       "range": {
         "startLine": 343,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_49bc0105",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T00:32:25Z",
+      "side": 1,
+      "message": "The port update is already called and we are deleting a segment here without informing cvx for the deleted segment. Without this we would endup having undeleted dynamic segments in cvx.",
+      "parentUuid": "9fb8cfa7_06303856",
+      "range": {
+        "startLine": 418,
+        "startChar": 16,
+        "endLine": 418,
+        "endChar": 53
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_0694b836",
         "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
         "patchSetId": 11
@@ -82,6 +154,30 @@
       "writtenOn": "2019-06-03T22:37:34Z",
       "side": 1,
       "message": "Is there a reason that the ovs agents running in the test don\u0027t do this? I\u0027m trying to understand why this is necessary",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_8952f966",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T00:32:25Z",
+      "side": 1,
+      "message": "After creating the HA router, the only update_port_postcommit came with DOWN and I had to update the port status to get the update port with ACTIVE status to have a successful binding.\nI tried to understand the flow of events by comparing logs from real scenario of creating HA router which port update with ACTIVE status usually happens after \u0027update_ha_routers_states\u0027 but haven\u0027t figured out why it is not happening in this case. Also based on the comment in \u0027update_all_ha_network_port_statuses\u0027 (in l3_rpc.py\u0027) \u0027... we will require the L2 agent to essentially ack that the port is indeed ACTIVE by reacting to the port update and calling update_device_up.\u0027",
+      "parentUuid": "9fb8cfa7_0694b836",
       "range": {
         "startLine": 463,
         "startChar": 8,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_e9c61517",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T00:32:25Z",
+      "side": 1,
+      "message": "will change",
+      "parentUuid": "9fb8cfa7_a6aa8c82",
+      "range": {
+        "startLine": 541,
+        "startChar": 21,
+        "endLine": 541,
+        "endChar": 28
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_86918855",
         "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
         "patchSetId": 11
@@ -151,6 +271,30 @@
       "writtenOn": "2019-06-03T22:37:34Z",
       "side": 1,
       "message": "deleted",
+      "range": {
+        "startLine": 550,
+        "startChar": 21,
+        "endLine": 550,
+        "endChar": 28
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_c9d551bb",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T00:32:25Z",
+      "side": 1,
+      "message": "will change.",
+      "parentUuid": "9fb8cfa7_86918855",
       "range": {
         "startLine": 550,
         "startChar": 21,
