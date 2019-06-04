@@ -334,6 +334,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_3b622140",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T16:05:29Z",
+      "side": 1,
+      "message": "I need to correct previous reply:\n1. After creating router, Arista ML2 driver does not receive update port event,\n2. The port update event is generated after updating binding information for the port  (L463-467) and after that, _mock_port_update() is called,",
+      "parentUuid": "9fb8cfa7_eca063a8",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_c69d405a",
         "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
         "patchSetId": 11
