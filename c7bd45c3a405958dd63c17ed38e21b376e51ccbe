@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_690d453d",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T01:46:40Z",
+      "side": 1,
+      "message": "Sure. Will update the utils.hostname.",
+      "parentUuid": "9fb8cfa7_c9a3114f",
+      "range": {
+        "startLine": 324,
+        "startChar": 49,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_e605e47b",
         "filename": "networking_arista/ml2/arista_resources.py",
         "patchSetId": 11
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_cc39df41",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T01:46:40Z",
+      "side": 1,
+      "message": "This is a case that port is being deleted without deleting the network. You are correct, with this we only delete the segment that Arista driver allocated. Will implement what you suggested to cover segment allocated by other ml2 drivers",
+      "parentUuid": "9fb8cfa7_096849f3",
+      "range": {
+        "startLine": 418,
+        "startChar": 16,
+        "endLine": 418,
+        "endChar": 53
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_0694b836",
         "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
         "patchSetId": 11
@@ -250,6 +298,30 @@
       "side": 1,
       "message": "_mock_port_update() is supposed to fulfill the role of the l2 agent here. It calls update_device_list, but that should have the same effect of update_device_up.\n\nI think we should try to get a better understanding of why this is needed before we add it just because it works.",
       "parentUuid": "9fb8cfa7_8952f966",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_eca063a8",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-04T01:46:40Z",
+      "side": 1,
+      "message": "Good you mentioned that(I missed that) In the ha/legacy router test cases that I was running, I noticed  _mock_port_update() was getting called. However, the update port with ACTIVE status wasn\u0027t received since only turnk port update and update_device_down is supported. I will add update_device_up to _mock_port_update, which can cover this case so no need to call update_port_status separately.",
+      "parentUuid": "9fb8cfa7_895c394c",
       "range": {
         "startLine": 463,
         "startChar": 8,
