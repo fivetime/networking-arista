@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_c9a3114f",
+        "filename": "networking_arista/ml2/arista_resources.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-04T00:47:03Z",
+      "side": 1,
+      "message": "My suggestion is largely for consistency as all of our other formatters just ignore the second argument as well. You\u0027re essentially wrapping utils.hostname in a lambda function that drops the second arg here, so there\u0027s functionally no difference",
+      "parentUuid": "9fb8cfa7_a9f25d05",
+      "range": {
+        "startLine": 324,
+        "startChar": 49,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_e605e47b",
         "filename": "networking_arista/ml2/arista_resources.py",
         "patchSetId": 11
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_096849f3",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-04T00:47:03Z",
+      "side": 1,
+      "message": "Do we get a network update?\n\nIf not, we should add a \u0027delete_segment_if_removed()\u0027 to _delete_port_resources instead. Putting this here only works if we\u0027re the driver that bound the segment\u0027s prior level. If some other vendor\u0027s driver bound the higher level segment, we\u0027d have the same issue.",
+      "parentUuid": "9fb8cfa7_49bc0105",
+      "range": {
+        "startLine": 418,
+        "startChar": 16,
+        "endLine": 418,
+        "endChar": 53
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_0694b836",
         "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
         "patchSetId": 11
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "After creating the HA router, the only update_port_postcommit came with DOWN and I had to update the port status to get the update port with ACTIVE status to have a successful binding.\nI tried to understand the flow of events by comparing logs from real scenario of creating HA router which port update with ACTIVE status usually happens after \u0027update_ha_routers_states\u0027 but haven\u0027t figured out why it is not happening in this case. Also based on the comment in \u0027update_all_ha_network_port_statuses\u0027 (in l3_rpc.py\u0027) \u0027... we will require the L2 agent to essentially ack that the port is indeed ACTIVE by reacting to the port update and calling update_device_up.\u0027",
       "parentUuid": "9fb8cfa7_0694b836",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 66
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_895c394c",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-04T00:47:03Z",
+      "side": 1,
+      "message": "_mock_port_update() is supposed to fulfill the role of the l2 agent here. It calls update_device_list, but that should have the same effect of update_device_up.\n\nI think we should try to get a better understanding of why this is needed before we add it just because it works.",
+      "parentUuid": "9fb8cfa7_8952f966",
       "range": {
         "startLine": 463,
         "startChar": 8,
