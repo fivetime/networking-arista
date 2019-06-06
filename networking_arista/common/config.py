@@ -43,7 +43,10 @@ ARISTA_DRIVER_OPTS = [
                default='',
                help=_('Arista EOS IP address. This is required field. '
                       'If not set, all communications to Arista EOS '
-                      'will fail.')),
+                      'will fail.'
+                      'If CVX has been deployed in a highly available (HA) '
+                      'cluster, specify each instance IP separated by '
+                      'a comma.')),
     cfg.BoolOpt('use_fqdn',
                 default=True,
                 help=_('Defines if hostnames are sent to Arista EOS as FQDNs '
