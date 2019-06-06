@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_f7e0e7fc",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-06-06T22:38:02Z",
+      "side": 1,
+      "message": "I kept it in here as we are not able to enqueue segments for deletion allocated by other drivers as the deleted segment cannot be extracted from context.binding_levels or context.original_binding_levels as bound_segment, in binding_levels, and also original_binding_level will be None in such a case.",
+      "parentUuid": "9fb8cfa7_cc39df41",
+      "range": {
+        "startLine": 418,
+        "startChar": 16,
+        "endLine": 418,
+        "endChar": 53
+      },
+      "revId": "c7bd45c3a405958dd63c17ed38e21b376e51ccbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_0694b836",
         "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
         "patchSetId": 11
