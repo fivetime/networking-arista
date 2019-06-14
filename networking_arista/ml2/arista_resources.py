@@ -104,6 +104,13 @@ class AristaResourcesBase(object):
                  {'action': action, 'class': self.__class__.__name__, 'id': id,
                   'pid': os.getpid()})
         resource = self.get_db_resources(id)
+        if action == a_const.FULL_SYNC:
+            self.clear_neutron_data()
+            LOG.info("%(pid)s Full sync resource %(class)s",
+                     {'class': self.__class__.__name__,
+                      'pid': os.getpid()})
+            return
+
         assert(len(resource) <= 1)
         if resource:
             # Until we start using etcd, we need to unconditionally send the
@@ -265,24 +272,12 @@ class AristaResourcesBase(object):
                       'pid': os.getpid()})
         return resources_to_delete
 
-    @staticmethod
-    def modify_blank_project_id(project_id, resource):
-        if len(project_id) == 0:
-            return a_const.INTERNAL_TENANT_ID
-        return project_id
-
 
 class Tenants(AristaResourcesBase):
 
     endpoint = 'region/%(region)s/tenant'
-    formatter = [AttributeFormatter('project_id', 'id',
-                                    AristaResourcesBase.modify_blank_project_id
-                                    )]
+    formatter = [AttributeFormatter('project_id', 'id')]
     get_db_resources = staticmethod(db_lib.get_tenants)
-
-    @classmethod
-    def format_for_delete(cls, id):
-        return {cls.id_key: id if id else a_const.INTERNAL_TENANT_ID}
 
 
 class Networks(AristaResourcesBase):
@@ -294,12 +289,22 @@ class Networks(AristaResourcesBase):
                 return True
         return False
 
-    formatter = [AttributeFormatter('id', 'id'),
+    def modify_blank_project_id(project_id, resource):
+        if len(project_id) == 0:
+            l3ha_network = getattr(resource, 'L3HARouterNetwork')
+            if l3ha_network:
+                project_id = l3ha_network.project_id
+        return project_id
+
+    formatter = [AttributeFormatter('id', 'id',
+                                    submodel='Network'),
                  AttributeFormatter('project_id', 'tenantId',
-                                    AristaResourcesBase.modify_blank_project_id
-                                    ),
-                 AttributeFormatter('name', 'name'),
-                 AttributeFormatter('rbac_entries', 'shared', _is_shared)]
+                                    modify_blank_project_id,
+                                    submodel='Network'),
+                 AttributeFormatter('name', 'name',
+                                    submodel='Network'),
+                 AttributeFormatter('rbac_entries', 'shared', _is_shared,
+                                    submodel='Network')]
     endpoint = 'region/%(region)s/network'
     get_db_resources = staticmethod(db_lib.get_networks)
 
@@ -342,14 +347,20 @@ class Routers(AristaResourcesBase):
             portbinding = getattr(resource, 'PortBinding')
             return utils.hostname(portbinding.host) if portbinding else ''
 
+    def modify_blank_project_id(project_id, resource):
+        if len(project_id) == 0:
+            l3ha_router = getattr(resource, 'Router')
+            if l3ha_router:
+                project_id = l3ha_router.project_id
+        return project_id
+
     formatter = [AttributeFormatter('device_id', 'id',
                                     submodel='Port'),
                  AttributeFormatter('device_owner', 'hostId',
                                     set_router_host_id,
                                     submodel='Port'),
                  AttributeFormatter('project_id', 'tenantId',
-                                    AristaResourcesBase
-                                    .modify_blank_project_id,
+                                    modify_blank_project_id,
                                     submodel='Port')]
     endpoint = 'region/%(region)s/router'
     get_db_resources = staticmethod(db_lib.get_router_instances)
@@ -383,57 +394,76 @@ class Baremetals(AristaResourcesBase):
 class DhcpPorts(AristaResourcesBase):
 
     endpoint = 'region/%(region)s/port?type=dhcp'
-    formatter = [AttributeFormatter('id', 'id'),
-                 AttributeFormatter('name', 'portName'),
+    formatter = [AttributeFormatter('id', 'id', submodel='Port'),
+                 AttributeFormatter('name', 'portName', submodel='Port'),
                  AttributeFormatter('device_owner', 'vlanType',
-                                    lambda *args: 'allowed'),
-                 AttributeFormatter('network_id', 'networkId'),
-                 AttributeFormatter('device_id', 'instanceId'),
+                                    lambda *args: 'allowed',
+                                    submodel='Port'),
+                 AttributeFormatter('network_id', 'networkId',
+                                    submodel='Port'),
+                 AttributeFormatter('device_id', 'instanceId',
+                                    submodel='Port'),
                  AttributeFormatter('device_owner', 'instanceType',
-                                    lambda *args: 'dhcp'),
-                 AttributeFormatter('project_id', 'tenantId')]
+                                    lambda *args: 'dhcp',
+                                    submodel='Port'),
+                 AttributeFormatter('project_id', 'tenantId',
+                                    submodel='Port')]
     get_db_resources = staticmethod(db_lib.get_dhcp_ports)
 
 
 class RouterPorts(AristaResourcesBase):
 
+    def modify_blank_project_id(project_id, resource):
+        if len(project_id) == 0:
+            l3ha_router = getattr(resource, 'Router')
+            if l3ha_router:
+                project_id = l3ha_router.project_id
+        return project_id
+
     endpoint = 'region/%(region)s/port?type=router'
-    formatter = [AttributeFormatter('id', 'id'),
-                 AttributeFormatter('name', 'portName'),
+    formatter = [AttributeFormatter('id', 'id', submodel='Port'),
+                 AttributeFormatter('name', 'portName', submodel='Port'),
                  AttributeFormatter('device_owner', 'vlanType',
-                                    lambda *args: 'allowed'),
-                 AttributeFormatter('network_id', 'networkId'),
-                 AttributeFormatter('device_id', 'instanceId'),
+                                    lambda *args: 'allowed',
+                                    submodel='Port'),
+                 AttributeFormatter('network_id', 'networkId',
+                                    submodel='Port'),
+                 AttributeFormatter('device_id', 'instanceId',
+                                    submodel='Port'),
                  AttributeFormatter('device_owner', 'instanceType',
-                                    lambda *args: 'router'),
+                                    lambda *args: 'router',
+                                    submodel='Port'),
                  AttributeFormatter('project_id', 'tenantId',
-                                    AristaResourcesBase.modify_blank_project_id
-                                    )]
+                                    modify_blank_project_id, submodel='Port')]
     get_db_resources = staticmethod(db_lib.get_router_ports)
 
 
 class VmPorts(AristaResourcesBase):
 
     endpoint = 'region/%(region)s/port?type=vm'
-    formatter = [AttributeFormatter('id', 'id'),
-                 AttributeFormatter('name', 'portName'),
+    formatter = [AttributeFormatter('id', 'id', submodel='Port'),
+                 AttributeFormatter('name', 'portName', submodel='Port'),
                  AttributeFormatter('device_owner', 'vlanType',
-                                    lambda *args: 'allowed'),
-                 AttributeFormatter('network_id', 'networkId'),
-                 AttributeFormatter('device_id', 'instanceId'),
+                                    lambda *args: 'allowed', submodel='Port'),
+                 AttributeFormatter('network_id', 'networkId',
+                                    submodel='Port'),
+                 AttributeFormatter('device_id', 'instanceId',
+                                    submodel='Port'),
                  AttributeFormatter('device_owner', 'instanceType',
-                                    lambda *args: 'vm'),
-                 AttributeFormatter('project_id', 'tenantId')]
+                                    lambda *args: 'vm', submodel='Port'),
+                 AttributeFormatter('project_id', 'tenantId',
+                                    submodel='Port')]
     get_db_resources = staticmethod(db_lib.get_vm_ports)
 
     @classmethod
-    def format_for_create(cls, port):
+    def format_for_create(cls, resource):
         # This is needed until we can update the upstream trunk port
         # handling to add device_id to subports
+        port = getattr(resource, 'Port')
         if port['device_owner'] == t_const.TRUNK_SUBPORT_OWNER:
             parent_port = db_lib.get_parent(port['id'])
             port['device_id'] = parent_port.get('device_id')
-        return super(VmPorts, cls).format_for_create(port)
+        return super(VmPorts, cls).format_for_create(resource)
 
 
 class BaremetalPorts(AristaResourcesBase):
@@ -446,15 +476,18 @@ class BaremetalPorts(AristaResourcesBase):
             return 'allowed'
 
     endpoint = 'region/%(region)s/port?type=baremetal'
-    formatter = [AttributeFormatter('id', 'id'),
-                 AttributeFormatter('name', 'portName'),
+    formatter = [AttributeFormatter('id', 'id', submodel='Port'),
+                 AttributeFormatter('name', 'portName', submodel='Port'),
                  AttributeFormatter('device_owner', 'vlanType',
-                                    _get_vlan_type),
-                 AttributeFormatter('network_id', 'networkId'),
-                 AttributeFormatter('device_id', 'instanceId'),
+                                    _get_vlan_type, submodel='Port'),
+                 AttributeFormatter('network_id', 'networkId',
+                                    submodel='Port'),
+                 AttributeFormatter('device_id', 'instanceId',
+                                    submodel='Port'),
                  AttributeFormatter('device_owner', 'instanceType',
-                                    lambda *args: 'baremetal'),
-                 AttributeFormatter('project_id', 'tenantId')]
+                                    lambda *args: 'baremetal',
+                                    submodel='Port'),
+                 AttributeFormatter('project_id', 'tenantId', submodel='Port')]
     get_db_resources = staticmethod(db_lib.get_baremetal_ports)
 
 

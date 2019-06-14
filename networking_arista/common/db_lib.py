@@ -26,6 +26,8 @@ from neutron_lib import constants as n_const
 from neutron_lib.db import api as db
 from neutron_lib.services.trunk import constants as t_const
 
+from neutron.db.models import l3 as l3_models
+from neutron.db.models import l3ha as l3ha_models
 from neutron.db.models.plugins.ml2 import vlanallocation
 from neutron.db.models import securitygroup as sg_models
 from neutron.db.models import segment as segment_models
@@ -193,9 +195,9 @@ def get_tenants(tenant_id=None):
     session = db.get_reader_session()
     project_ids = set()
     with session.begin():
-        for m in [models_v2.Network, models_v2.Port]:
-            q = session.query(m.project_id)
-            if tenant_id is not None:
+        for m in [models_v2.Network, models_v2.Port, l3_models.Router]:
+            q = session.query(m.project_id).filter(m.project_id != '')
+            if tenant_id:
                 q = q.filter(m.project_id == tenant_id)
             project_ids.update(pid[0] for pid in q.distinct())
     return [{'project_id': project_id} for project_id in project_ids]
@@ -206,7 +208,10 @@ def get_networks(network_id=None):
     session = db.get_reader_session()
     with session.begin():
         model = models_v2.Network
-        networks = session.query(model)
+        l3ha_network = l3ha_models.L3HARouterNetwork
+        networks = (session.query(model, l3ha_network)
+                           .outerjoin(l3ha_network,
+                                      l3ha_network.network_id == model.id))
         if network_id:
             networks = networks.filter(model.id == network_id)
     return networks.all()
@@ -229,12 +234,17 @@ def get_instances(device_owners=None, vnic_type=None, instance_id=None):
     with session.begin():
         port_model = models_v2.Port
         binding_model = ml2_models.PortBinding
+        router_model = l3_models.Router
         instances = (session
                      .query(port_model,
-                            binding_model)
+                            binding_model,
+                            router_model)
                      .outerjoin(
                          binding_model,
                          port_model.id == binding_model.port_id)
+                     .outerjoin(
+                         router_model,
+                         port_model.device_id == router_model.id)
                      .distinct(port_model.device_id)
                      .group_by(port_model.device_id)
                      .filter_unnecessary_ports(device_owners, vnic_type))
@@ -275,8 +285,11 @@ def get_ports(device_owners=None, vnic_type=None, port_id=None, active=True):
     session = db.get_reader_session()
     with session.begin():
         port_model = models_v2.Port
+        router_model = l3_models.Router
         ports = (session
-                 .query(port_model)
+                 .query(port_model, router_model)
+                 .outerjoin(router_model,
+                            router_model.id == port_model.device_id)
                  .filter_unnecessary_ports(device_owners, vnic_type, active))
         if port_id:
             ports = ports.filter(port_model.id == port_id)
@@ -469,7 +482,8 @@ def get_parent(port_id):
                      filter(trunk_model.id == subport.trunk_id).first())
             if trunk:
                 trunk_port_id = trunk.port.id
-                res = get_ports(port_id=trunk_port_id, active=False)[0]
+                res = getattr(get_ports(port_id=trunk_port_id,
+                                        active=False)[0], 'Port')
     return res
 
 
