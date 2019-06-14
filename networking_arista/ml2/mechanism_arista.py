@@ -80,14 +80,16 @@ class AristaDriver(driver_api.MechanismDriver):
     def create_tenant(self, tenant_id):
         """Enqueue tenant create"""
         t_res = MechResource(tenant_id, a_const.TENANT_RESOURCE,
-                             a_const.CREATE)
+                             a_const.CREATE if tenant_id
+                             else a_const.FULL_SYNC)
         self.provision_queue.put(t_res)
 
     def delete_tenant_if_removed(self, tenant_id):
         """Enqueue tenant delete if it's no longer in the db"""
         if not db_lib.tenant_provisioned(tenant_id):
             t_res = MechResource(tenant_id, a_const.TENANT_RESOURCE,
-                                 a_const.DELETE)
+                                 a_const.DELETE if tenant_id
+                                 else a_const.FULL_SYNC)
             self.provision_queue.put(t_res)
 
     def create_network(self, network):

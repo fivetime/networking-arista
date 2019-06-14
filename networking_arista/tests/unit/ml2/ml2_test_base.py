@@ -33,7 +33,6 @@ from neutron.services.trunk import constants as trunk_const
 from neutron.tests.common import helpers
 from neutron.tests.unit.plugins.ml2 import test_plugin
 
-from networking_arista.common import constants as a_const
 from networking_arista.common import db_lib
 from networking_arista.ml2 import arista_sync
 from networking_arista.tests.unit import utils
@@ -452,7 +451,7 @@ class L3HARouterTestFramework(MechTestBase):
         return self.l3_plugin.delete_router(self.context, router_id)
 
     def get_ha_network(self, router):
-        networks = db_lib.get_networks()
+        networks = [getattr(net, 'Network') for net in db_lib.get_networks()]
         HA_network_name = c_const.HA_NETWORK_NAME % router['project_id']
         net_id = [net.id for net in networks if net.name == HA_network_name]
         return net_id[0]
@@ -498,14 +497,14 @@ class L3HARouterTestFramework(MechTestBase):
             return cvx_data and cvx_data[0] == expected_data
         common_utils.wait_until_true(resource_created)
 
-    def assertL3HARouterCreated(self, router_id):
+    def assertL3HARouterCreated(self, router):
         endpoint = self._get_endpoint('router')
 
         def resource_created():
             cvx_data = list(self.cvx.endpoint_data[endpoint].values())
             expected_data = {'hostId': 'HA Router',
-                             'tenantId': a_const.INTERNAL_TENANT_ID,
-                             'id': router_id}
+                             'tenantId': router['project_id'],
+                             'id': router['id']}
             return cvx_data and cvx_data[0] == expected_data
         common_utils.wait_until_true(resource_created)
 
@@ -516,7 +515,7 @@ class L3HARouterTestFramework(MechTestBase):
         def resource_created():
             cvx_data = self.cvx.endpoint_data[endpoint]
             return (cvx_data and port_id in cvx_data and all(
-                [cvx_data[port_id]['tenantId'] == a_const.INTERNAL_TENANT_ID,
+                [cvx_data[port_id]['tenantId'] == router['project_id'],
                  cvx_data[port_id]['portName'] == port_name,
                  cvx_data[port_id]['instanceId'] == router['id']]))
         common_utils.wait_until_true(resource_created)
