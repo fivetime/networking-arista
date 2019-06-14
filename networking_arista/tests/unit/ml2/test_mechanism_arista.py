@@ -18,7 +18,6 @@ import mock
 from neutron_lib import constants as n_const
 from oslo_config import cfg
 
-from networking_arista.common import constants as a_const
 from networking_arista.tests.unit.ml2 import ml2_test_base
 
 from neutron_lib.api.definitions import portbindings
@@ -1122,23 +1121,37 @@ class ManagedFabricManagedFabricHpbTestCase(ml2_test_base.MechTestBase):
 
 class BasicL3HARouterTests(object):
 
+    def _add_network(self):
+        net_dict = {'network': {'name': 'net1',
+                                'tenant_id': 'test_tenant_id',
+                                'admin_state_up': True,
+                                'shared': False,
+                                'provider:physical_network': self.physnet,
+                                'provider:network_type': 'vlan'}}
+        net, nctx = self.create_network(net_dict)
+        return net, nctx
+
     def test_create_delete_router(self):
-        router = self.create_router(ha=True)
         ha_router_ports = []
+        all_segments = []
+        net, nctx = self._add_network()
+        router = self.create_router(ha=True)
         for l3_agent in self.l3_agents:
             port = self.update_routers_states(router['id'], l3_agent)
             ha_router_ports.append(port)
         ha_network_id = self.get_ha_network(router)
         ha_segments = self.get_network_segments(ha_network_id)
-        self.assertTenantCreated(a_const.INTERNAL_TENANT_ID)
+        all_segments.extend(ha_segments + [nctx.network_segments[0]['id']])
+        self.assertTenantCreated(net['project_id'])
+        self.assertTenantCreated(router['project_id'])
         self.assertL3HANetworkCreated(router, ha_network_id)
         self.assertRouterCreated(router['id'])
-        self.assertL3HARouterCreated(router['id'])
+        self.assertL3HARouterCreated(router)
         for port in ha_router_ports:
             self.assertL3HAPortCreated(router, port['id'])
             self.assertPortBindingCreated((port['id'],
                                            port[portbindings.HOST_ID]))
-        self.assertSegmentsCreated(ha_segments)
+        self.assertSegmentsCreated(all_segments)
 
         # Delete the router
         self.delete_router(router['id'])
@@ -1146,7 +1159,7 @@ class BasicL3HARouterTests(object):
         self.assertRouterDeleted(router['id'])
         self.assertSegmentsDeleted(ha_segments)
         self.assertNetworkDeleted(ha_network_id)
-        self.assertTenantDeleted(a_const.INTERNAL_TENANT_ID)
+        self.assertTenantDeleted(router['project_id'])
         for port in ha_router_ports:
             self.assertPortBindingDeleted((port['id'],
                                            port[portbindings.HOST_ID]))

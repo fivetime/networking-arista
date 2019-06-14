@@ -55,7 +55,7 @@ class DbLibTest(testlib_api.SqlTestCase):
                                 'project_id': tenant_1_id},
                                {'id': 'n2',
                                 'project_id': tenant_2_id}])
-        networks = db_lib.get_networks()
+        networks = [getattr(net, 'Network') for net in db_lib.get_networks()]
         project_list = [net.project_id for net in networks]
         self.assertIn(tenant_1_id, project_list)
         self.assertIn(tenant_2_id, project_list)

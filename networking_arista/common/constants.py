@@ -18,6 +18,7 @@ from networking_arista._i18n import _
 # Resource actions
 CREATE = 'create'
 DELETE = 'delete'
+FULL_SYNC = 'full_sync'
 
 # Resource types
 TENANT_RESOURCE = 'tenant'

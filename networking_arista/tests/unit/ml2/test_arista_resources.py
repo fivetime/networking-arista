@@ -26,7 +26,7 @@ from neutron_lib.plugins import directory
 from oslo_config import cfg
 from oslo_utils import importutils
 
-from networking_arista.common import constants as a_const
+from networking_arista.common import db_lib
 import networking_arista.ml2.arista_resources as resources
 from networking_arista.tests.unit import utils
 
@@ -331,41 +331,25 @@ class AristaTenantTest(AristaResourcesTestBase):
         self.ar = resources.Tenants(self.rpc)
 
     def delete_helper(self, tenant_id):
-        if tenant_id == a_const.INTERNAL_TENANT_ID:
-            tenant_id = ''
         utils.delete_ports_for_tenant(tenant_id)
         utils.delete_segments_for_tenant(tenant_id)
         utils.delete_networks_for_tenant(tenant_id)
+        utils.delete_ha_router_for_tenant(tenant_id)
 
     def test_scenario_tenants(self):
         expect_created = {'t1': {'id': 't1'},
                           't2': {'id': 't2'},
-                          a_const.INTERNAL_TENANT_ID: {
-                              'id': a_const.INTERNAL_TENANT_ID}}
+                          'ha-router-project': {'id': 'ha-router-project'}}
         self.run_scenario(expect_created)
 
     def test_format_tenants(self):
         # format_for_create test setup
         neutron_data = [{'project_id': '1'},
-                        {'project_id': '2'},
-                        {'project_id': ''}]
+                        {'project_id': '2'}]
         expected_cvx_data = [{'1': {'id': '1'}},
-                             {'2': {'id': '2'}},
-                             {a_const.INTERNAL_TENANT_ID: {
-                                 'id': a_const.INTERNAL_TENANT_ID}}]
+                             {'2': {'id': '2'}}]
         test_cases = [(neutron_data[i], expected_cvx_data[i])
                       for i in range(len(neutron_data))]
-        self.verify_format_for_create(test_cases)
-
-    def test_format_networks_for_create_no_tenant(self):
-        net1_neutron = {'id': 'HA network',
-                        'project_id': '',
-                        'name': 'l3 ha',
-                        'admin_state_up': True,
-                        'rbac_entries': []}
-        tenant_expected = {a_const.INTERNAL_TENANT_ID:
-                           {'id': a_const.INTERNAL_TENANT_ID}}
-        test_cases = [(net1_neutron, tenant_expected)]
         self.verify_format_for_create(test_cases)
 
     def test_format_tenants_for_delete(self):
@@ -398,8 +382,7 @@ class AristaNetworkTest(AristaResourcesTestBase):
                                  'name': 'hpb',
                                  'shared': False},
                           'HA network': {'id': 'HA network',
-                                         'tenantId':
-                                         a_const.INTERNAL_TENANT_ID,
+                                         'tenantId': 'ha-router-project',
                                          'name': 'l3 ha',
                                          'shared': False}}
         self.run_scenario(expect_created)
@@ -448,9 +431,10 @@ class AristaNetworkTest(AristaResourcesTestBase):
                                 'tenantId': 't3',
                                 'name': 'n3_name',
                                 'shared': False}}
-        test_cases = [(net1_neutron, net1_expected),
-                      (net2_neutron, net2_expected),
-                      (net3_neutron, net3_expected)]
+        utils.create_networks([net1_neutron, net2_neutron, net3_neutron])
+        test_cases = [(db_lib.get_networks('n1')[0], net1_expected),
+                      (db_lib.get_networks('n2')[0], net2_expected),
+                      (db_lib.get_networks('n3')[0], net3_expected)]
         self.verify_format_for_create(test_cases)
 
     def test_format_networks_for_delete(self):
@@ -603,7 +587,7 @@ class AristaRouterTest(AristaInstancesTestBase):
                            'hostId': 'distributed',
                            'id': '%s2' % id_base},
                           '%s' % ha_id_base:
-                          {'tenantId': a_const.INTERNAL_TENANT_ID,
+                          {'tenantId': 'ha-router-project',
                            'hostId': 'HA Router',
                            'id': '%s' % ha_id_base},
                           '%s1' % legacy_id_base:
@@ -630,7 +614,7 @@ class AristaRouterTest(AristaInstancesTestBase):
                            'tenantId': 't2',
                            'hostId': 'host2'},
                           '%s' % ha_id_base:
-                          {'tenantId': a_const.INTERNAL_TENANT_ID,
+                          {'tenantId': 'ha-router-project',
                            'hostId': 'HA Router',
                            'id': '%s' % ha_id_base}}
         self.run_scenario(expect_created)
@@ -780,7 +764,7 @@ class AristaRouterPortTest(AristaPortTestBase):
                           'uuid-ha-1': {
                               'id': 'uuid-ha-1',
                               'portName': 'regular_port',
-                              'tenantId': a_const.INTERNAL_TENANT_ID,
+                              'tenantId': 'ha-router-project',
                               'instanceType': 'router',
                               'instanceId': '%s' % ha_id_base,
                               'networkId': 'HA network',
@@ -788,7 +772,7 @@ class AristaRouterPortTest(AristaPortTestBase):
                           'uuid-ha-2': {
                               'id': 'uuid-ha-2',
                               'portName': 'regular_port',
-                              'tenantId': a_const.INTERNAL_TENANT_ID,
+                              'tenantId': 'ha-router-project',
                               'instanceType': 'router',
                               'instanceId': '%s' % ha_id_base,
                               'networkId': 'HA network',
@@ -796,7 +780,7 @@ class AristaRouterPortTest(AristaPortTestBase):
                           'uuid-hpb-ha-1': {
                               'id': 'uuid-hpb-ha-1',
                               'portName': 'ha_router_hpb_port',
-                              'tenantId': a_const.INTERNAL_TENANT_ID,
+                              'tenantId': 'ha-router-project',
                               'instanceType': 'router',
                               'instanceId': '%s' % ha_id_base,
                               'networkId': 'HA network',
@@ -804,7 +788,7 @@ class AristaRouterPortTest(AristaPortTestBase):
                           'uuid-hpb-ha-2': {
                               'id': 'uuid-hpb-ha-2',
                               'portName': u'ha_router_hpb_port',
-                              'tenantId': a_const.INTERNAL_TENANT_ID,
+                              'tenantId': 'ha-router-project',
                               'instanceType': 'router',
                               'networkId': u'HA network',
                               'instanceId': '%s' % ha_id_base,
@@ -840,7 +824,7 @@ class AristaRouterPortTest(AristaPortTestBase):
                           'uuid-hpb-ha-1': {
                               'id': 'uuid-hpb-ha-1',
                               'portName': 'ha_router_hpb_port',
-                              'tenantId': a_const.INTERNAL_TENANT_ID,
+                              'tenantId': 'ha-router-project',
                               'instanceType': 'router',
                               'instanceId': '%s' % ha_id_base,
                               'networkId': 'HA network',
