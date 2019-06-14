@@ -22,6 +22,8 @@ from oslo_log import log as logging
 from neutron_lib import constants as n_const
 from neutron_lib.db import api as db_api
 
+from neutron.db.models import l3 as l3_models
+from neutron.db.models import l3ha as l3ha_models
 from neutron.db.models import segment as segment_models
 from neutron.db import models_v2
 from neutron.plugins.ml2 import models as ml2_models
@@ -465,6 +467,32 @@ def create_subports(subports):
             session.add(t_models.SubPort(**subport))
 
 
+# L3 HA Router utils #
+
+def create_ha_routers(routers):
+    session = db_api.get_writer_session()
+    with session.begin():
+        for router in routers:
+            session.add(l3_models.Router(**router))
+
+
+def create_ha_router_networks(networks):
+    session = db_api.get_writer_session()
+    with session.begin():
+        for network in networks:
+            session.add(l3ha_models.L3HARouterNetwork(**network))
+
+
+def delete_ha_router_for_tenant(tenant_id):
+    session = db_api.get_writer_session()
+    with session.begin():
+        router_model = l3_models.Router
+        routers = session.query(router_model).filter(
+            router_model.project_id == tenant_id).all()
+        for router in routers:
+            session.delete(router)
+
+
 def setup_scenario():
     # Create networks
     regular_network = {'id': 'n1',
@@ -719,7 +747,16 @@ def setup_scenario():
                       'driver': 'openvswitch'}]} for p in range(1, 3)]
             ports.extend(ha_router_hpb_ports)
 
+    routers = [
+        {'project_id': 'ha-router-project',
+         'id': n_const.DEVICE_OWNER_ROUTER_HA_INTF + 'normal',
+         'name': 'test-router'}]
+    create_ha_routers(routers)
     create_networks([regular_network, hpb_network, ha_network])
+    ha_router_networks = [
+        {'project_id': 'ha-router-project',
+         'network_id': ha_network['id']}]
+    create_ha_router_networks(ha_router_networks)
     create_segments([regular_segment, fabric_segment, flat_segment,
                      dynamic_segment1, dynamic_segment2, ha_segment,
                      ha_fabric_segment, ha_dynamic_segment['1'],
