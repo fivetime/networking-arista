@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb8cfa7_6914aae9",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-06-29T01:25:34Z",
+      "side": 1,
+      "message": "We don\u0027t need the lock for the read",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 364,
+        "endChar": 41
+      },
+      "revId": "166a11b3604206f80de0edf97416f9a8646e8619",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
