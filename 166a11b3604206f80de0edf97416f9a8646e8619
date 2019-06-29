@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9fb8cfa7_a9914254",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 30127
+      },
+      "writtenOn": "2019-06-29T01:33:15Z",
+      "side": 1,
+      "message": "Is this lock  necessary?",
+      "range": {
+        "startLine": 357,
+        "startChar": 8,
+        "endLine": 357,
+        "endChar": 36
+      },
+      "revId": "166a11b3604206f80de0edf97416f9a8646e8619",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_6914aae9",
         "filename": "networking_arista/ml2/mechanism_arista.py",
         "patchSetId": 2
