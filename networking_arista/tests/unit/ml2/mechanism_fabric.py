@@ -20,6 +20,10 @@ from neutron_lib.plugins.ml2 import api as driver_api
 
 class TestFabricDriver(driver_api.MechanismDriver):
 
+    def __init__(self):
+        self.vif_details = {portbindings.VIF_DETAILS_CONNECTIVITY:
+                            portbindings.CONNECTIVITY_L2}
+
     def initialize(self):
         pass
 
