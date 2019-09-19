@@ -16,6 +16,7 @@
 from eventlet import greenthread
 from eventlet import queue
 import mock
+import time
 
 from neutron_lib.plugins import constants as plugin_constants
 from neutron_lib.plugins import directory
@@ -25,6 +26,7 @@ from oslo_utils import importutils
 from neutron.tests.unit import testlib_api
 
 from networking_arista.common import constants as a_const
+from networking_arista.common import exceptions as arista_exc
 from networking_arista.ml2 import arista_sync
 from networking_arista.ml2.mechanism_arista import MechResource
 from networking_arista.tests.unit import utils
@@ -137,7 +139,7 @@ class SyncServiceTest(testlib_api.SqlTestCase):
 
     def test_full_sync_required(self):
         self.sync_service.initialize()
-        self.sync_service.cvx_uuid = 'old-id'
+        self.sync_service._cvx_uuid = 'old-id'
         self.sync_service._rpc = mock.MagicMock()
         self.sync_service._rpc.get_cvx_uuid.return_value = 'new-id'
         with mock.patch.object(self.sync_service, 'force_full_sync') as ffs:
@@ -171,3 +173,18 @@ class SyncServiceTest(testlib_api.SqlTestCase):
             resource_type.delete_cvx_resources.assert_not_called()
             resource_type.create_cvx_resources.assert_not_called()
         self.sync_service._rpc.sync_end.assert_not_called()
+
+    def test_sync_lock_release_on_failure(self):
+        self.sync_service.initialize()
+        self.sync_service._rpc = mock.MagicMock()
+        self.sync_service.update_neutron_resource = mock.Mock(
+            side_effect=arista_exc.AristaRpcError(msg='fail'))
+        resource = MechResource('tid', a_const.TENANT_RESOURCE, a_const.CREATE)
+        self.sync_service.start()
+        self.sync_service._last_sync_time = time.time()
+        self.sync_service._cvx_uuid = 'cvx-id'
+        self.mech_queue.put(resource)
+        greenthread.sleep(0)
+        self.sync_service.stop()
+        self.sync_service.wait()
+        self.sync_service._rpc.sync_end.assert_called_once()
