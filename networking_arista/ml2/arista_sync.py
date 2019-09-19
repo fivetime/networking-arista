@@ -14,6 +14,7 @@
 # limitations under the License.
 
 import os
+import random
 import time
 
 from eventlet import event
@@ -130,6 +131,15 @@ class AristaSyncWorker(worker.BaseWorker):
                   'pid': os.getpid()})
         resource_class = self.get_resource_class(resource.resource_type)
         resource_class.update_neutron_resource(resource.id, resource.action)
+        for resource_type, resource_id in resource.related_resources:
+            LOG.info("%(pid)s %(action)s requisite %(rtype) with id %(id)s",
+                     {'action': resource.action,
+                      'rtype': resource_type,
+                      'id': resource_id,
+                      'pid': os.getpid()})
+            resource_class = self.get_resource_class(resource_type)
+            resource_class.update_neutron_resource(resource_id,
+                                                   resource.action)
 
     def force_full_sync(self):
         for resource_type in reversed(self.sync_order):
@@ -213,7 +223,6 @@ class AristaSyncWorker(worker.BaseWorker):
         if not self._rpc.sync_start():
             LOG.info("%(pid)s Failed to grab the sync lock",
                      {'pid': os.getpid()})
-            greenthread.sleep(1)
             return
 
         for resource in self._resources_to_update:
@@ -250,10 +259,15 @@ class AristaSyncWorker(worker.BaseWorker):
             except Exception:
                 LOG.exception("%(pid)s Arista Sync failed",
                               {'pid': os.getpid()})
+                # Release sync lock if held and at least one full sync was
+                # successful with the current cvx uuid
+                if (self._rpc.current_sync_name is not None and
+                        self._cvx_uuid is not None):
+                    self._rpc.sync_end()
                 self._cvx_uuid = None
                 self._synchronizing_uuid = None
 
             # Yield to avoid starvation
-            greenthread.sleep(0)
+            greenthread.sleep(random.random())
 
         self.done.send(True)
