@@ -244,6 +244,9 @@ class AristaL3ServicePlugin(db_base_plugin_v2.NeutronDbPluginV2,
         LOG.info(_LI('Syncing Neutron Router DB <-> EOS'))
         ctx = nctx.get_admin_context()
 
+        # Update vrf creation command support if needed
+        self.driver._update_vrf_commands()
+
         routers = super(AristaL3ServicePlugin, self).get_routers(ctx)
         for r in routers:
             tenant_id = r['tenant_id']

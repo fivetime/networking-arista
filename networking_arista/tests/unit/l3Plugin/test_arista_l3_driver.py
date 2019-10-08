@@ -57,7 +57,8 @@ class AristaL3DriverTestCasesDefaultVrf(base.BaseTestCase):
                                       self.drv._servers[0])
         cmds = ['enable', 'configure', 'exit']
 
-        self.drv._servers[0].execute.assert_called_once_with(cmds)
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
 
     def test_delete_router_from_eos(self):
         router_name = 'test-router-1'
@@ -65,7 +66,8 @@ class AristaL3DriverTestCasesDefaultVrf(base.BaseTestCase):
         self.drv.delete_router_from_eos(router_name, self.drv._servers[0])
         cmds = ['enable', 'configure', 'exit']
 
-        self.drv._servers[0].execute.assert_called_once_with(cmds)
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
 
     def test_add_interface_to_router_on_eos(self):
         router_name = 'test-router-1'
@@ -81,7 +83,8 @@ class AristaL3DriverTestCasesDefaultVrf(base.BaseTestCase):
                 'interface vlan %s' % segment_id,
                 'ip address %s/%s' % (gw_ip, mask), 'exit']
 
-        self.drv._servers[0].execute.assert_called_once_with(cmds)
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
 
     def test_delete_interface_from_router_on_eos(self):
         router_name = 'test-router-1'
@@ -92,7 +95,8 @@ class AristaL3DriverTestCasesDefaultVrf(base.BaseTestCase):
         cmds = ['enable', 'configure', 'no interface vlan %s' % segment_id,
                 'exit']
 
-        self.drv._servers[0].execute.assert_called_once_with(cmds)
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
 
 
 class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
@@ -113,10 +117,34 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
     def test_no_exception_on_correct_configuration(self):
         self.assertIsNotNone(self.drv)
 
-    def test_create_router_on_eos(self):
+    def test_create_router_on_eos_v2_syntax(self):
         max_vrfs = 5
-        routers = ['testRouter-%s' % n for n in range(max_vrfs)]
+        routers = ['testRouterV2-%s' % n for n in range(max_vrfs)]
+        domains = ['20%s' % n for n in range(max_vrfs)]
+
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = True
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        for (r, d) in zip(routers, domains):
+            self.drv.create_router_on_eos(r, d, self.drv._servers[0])
+
+            cmds = ['enable', 'configure',
+                    'vrf instance %s' % r,
+                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit', 'exit']
+
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
+
+    def test_create_router_on_eos_v1_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouterV1-%s' % n for n in range(max_vrfs)]
         domains = ['10%s' % n for n in range(max_vrfs)]
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = False
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0], keep_alive=True)
 
         for (r, d) in zip(routers, domains):
             self.drv.create_router_on_eos(r, d, self.drv._servers[0])
@@ -125,18 +153,40 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
                     'vrf definition %s' % r,
                     'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit', 'exit']
 
-            self.drv._servers[0].execute.assert_called_with(cmds)
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
 
-    def test_delete_router_from_eos(self):
+    def test_delete_router_from_eos_v1_syntax(self):
         max_vrfs = 5
         routers = ['testRouter-%s' % n for n in range(max_vrfs)]
 
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = False
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
         for r in routers:
             self.drv.delete_router_from_eos(r, self.drv._servers[0])
-            cmds = ['enable', 'configure', 'no vrf definition %s' % r,
-                    'exit']
+            cmds = ['enable', 'configure', 'no vrf definition %s' % r, 'exit']
 
-            self.drv._servers[0].execute.assert_called_with(cmds)
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
+
+    def test_delete_router_from_eos_v2_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouter-%s' % n for n in range(max_vrfs)]
+
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = True
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        for r in routers:
+            self.drv.delete_router_from_eos(r, self.drv._servers[0])
+            cmds = ['enable', 'configure', 'no vrf instance %s' % r, 'exit']
+
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
 
     def test_add_interface_to_router_on_eos(self):
         router_name = 'test-router-1'
@@ -154,7 +204,8 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
                 'vrf forwarding %s' % router_name,
                 'ip address %s/%s' % (gw_ip, mask), 'exit']
 
-        self.drv._servers[0].execute.assert_called_once_with(cmds)
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
 
     def test_delete_interface_from_router_on_eos(self):
         router_name = 'test-router-1'
@@ -165,7 +216,8 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
         cmds = ['enable', 'configure', 'no interface vlan %s' % segment_id,
                 'exit']
 
-        self.drv._servers[0].execute.assert_called_once_with(cmds)
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
 
 
 class AristaL3DriverTestCasesMlagConfig(base.BaseTestCase):
@@ -198,7 +250,7 @@ class AristaL3DriverTestCasesMlagConfig(base.BaseTestCase):
             cmds = ['enable', 'configure',
                     'ip virtual-router mac-address %s' % router_mac, 'exit']
 
-            s.execute.assert_called_with(cmds)
+            s.execute.assert_called_with(cmds, keep_alive=True)
 
     def test_delete_router_from_eos(self):
         router_name = 'test-router-1'
@@ -207,7 +259,7 @@ class AristaL3DriverTestCasesMlagConfig(base.BaseTestCase):
             self.drv.delete_router_from_eos(router_name, s)
             cmds = ['enable', 'configure', 'exit']
 
-            s.execute.assert_called_once_with(cmds)
+            s.execute.assert_called_once_with(cmds, keep_alive=True)
 
     def test_add_interface_to_router_on_eos(self):
         router_name = 'test-router-1'
@@ -225,7 +277,7 @@ class AristaL3DriverTestCasesMlagConfig(base.BaseTestCase):
                     'ip address %s' % router_ip,
                     'ip virtual-router address %s' % gw_ip, 'exit']
 
-            s.execute.assert_called_once_with(cmds)
+            s.execute.assert_called_once_with(cmds, keep_alive=True)
 
     def test_delete_interface_from_router_on_eos(self):
         router_name = 'test-router-1'
@@ -237,7 +289,7 @@ class AristaL3DriverTestCasesMlagConfig(base.BaseTestCase):
             cmds = ['enable', 'configure', 'no interface vlan %s' % segment_id,
                     'exit']
 
-            s.execute.assert_called_once_with(cmds)
+            s.execute.assert_called_once_with(cmds, keep_alive=True)
 
 
 class AristaL3DriverTestCases_v4(base.BaseTestCase):
