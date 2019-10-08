@@ -595,7 +595,7 @@ class AristaRPCWrapperJSON(AristaRPCWrapperBase):
         except ValueError:
             LOG.warning(_LW("Ignoring invalid JSON response: %s"), resp.text)
         except Exception as error:
-            msg = unicode(error)
+            msg = six.text_type(error)
             LOG.warning(msg)
             # reraise the exception
             with excutils.save_and_reraise_exception() as ctxt:
@@ -1272,8 +1272,8 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
                     for data in response.json()['error']['data']:
                         if type(data) == dict and 'errors' in data:
                             if ERR_CVX_NOT_LEADER in data['errors'][0]:
-                                msg = unicode("%s is not the master" % (
-                                              self._server_ip))
+                                msg = six.text_type("%s is not the master" % (
+                                                    self._server_ip))
                                 LOG.info(msg)
                                 return None
 
@@ -1304,7 +1304,7 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
             LOG.info("Ignoring invalid JSON response")
             return None
         except Exception as error:
-            msg = unicode(error)
+            msg = six.text_type(error)
             LOG.warning(msg)
             raise
 
