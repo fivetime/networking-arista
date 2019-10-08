@@ -64,6 +64,7 @@ class TestEAPIClientExecute(testtools.TestCase):
         self.addCleanup(mock.patch.stopall)
 
         self.client = api.EAPIClient('10.0.0.1', timeout=99)
+        self.client.session.config = mock.MagicMock()
 
     def _test_execute_helper(self, commands, commands_to_log=None):
         expected_data = {
