@@ -1,0 +1,8 @@
+Code-Review+2: mark mcclain <mark@mcclain.xyz>
+Workflow+1: mark mcclain <mark@mcclain.xyz>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Tue, 08 Oct 2019 21:46:12 +0000
+Reviewed-on: https://review.opendev.org/687426
+Project: x/networking-arista
+Branch: refs/heads/stable/queens
