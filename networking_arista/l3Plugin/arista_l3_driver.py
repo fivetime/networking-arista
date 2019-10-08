@@ -36,11 +36,18 @@ IPV6_BITS = 128
 
 # This string-format-at-a-distance confuses pylint :(
 # pylint: disable=too-many-format-args
+vrf_router_v1 = {'create': ['vrf definition {0}',
+                            'rd {1}',
+                            'exit'],
+                 'delete': ['no vrf definition {0}']}
+vrf_router_v2 = {'create': ['vrf instance {0}',
+                            'rd {1}',
+                            'exit'],
+                 'delete': ['no vrf instance {0}']}
+
 router_in_vrf = {
-    'router': {'create': ['vrf definition {0}',
-                          'rd {1}',
-                          'exit'],
-               'delete': ['no vrf definition {0}']},
+    'router': {'create': [],  # update on init
+               'delete': []},
 
     'interface': {'add': ['ip routing vrf {1}',
                           'vlan {0}',
@@ -103,6 +110,16 @@ class AristaL3Driver(object):
         host = cfg.CONF.l3_arista.primary_l3_host
         self._hosts.append(host)
         self._servers.append(self._make_eapi_client(host))
+        self._vrf_instance_supported = self._check_vrf_instance_support(
+            self._servers[0], keep_alive=False)
+        if self._vrf_instance_supported is None:
+            # We have to assume something for now, we'll update later, once we
+            # know for sure
+            self._vrf_instance_supported = True
+        if self._vrf_instance_supported:
+            router_in_vrf['router'] = vrf_router_v2
+        else:
+            router_in_vrf['router'] = vrf_router_v1
         self._mlag_configured = cfg.CONF.l3_arista.mlag_config
         self._use_vrf = cfg.CONF.l3_arista.use_vrf
         if self._mlag_configured:
@@ -163,6 +180,41 @@ class AristaL3Driver(object):
             timeout=cfg.CONF.l3_arista.conn_timeout
         )
 
+    def _check_vrf_instance_support(self, host, keep_alive=True):
+        cmds = ['vrf instance _tmp_openstack_vrf',
+                'no vrf instance _tmp_openstack_vrf']
+        try:
+            self._run_config_cmds(cmds, host, log_exception=False,
+                                  keep_alive=keep_alive)
+        except arista_exc.AristaServicePluginInvalidCommand:
+            msg = _('Switch does not support vrf instance command')
+            LOG.info(msg)
+            return False
+        except Exception:
+            # We don't know what exception we got return None
+            # At this moment we don't know what command we support for vrf
+            # creation
+            return None
+
+        return True
+
+    def update_vrf_commands(self):
+        # This assumes all switches run the same version. This needs to be
+        # updated if we'll support distributed routing
+        new_vrf_support = self._check_vrf_instance_support(
+            self._servers[0])
+        if new_vrf_support is None or\
+           new_vrf_support == self._vrf_instance_supported:
+            return False
+
+        LOG.info(_LI('Updating VRF command supported: %s'), new_vrf_support)
+        self._vrf_instance_supported = new_vrf_support
+        if self._vrf_instance_supported:
+            router_in_vrf['router'] = vrf_router_v2
+        else:
+            router_in_vrf['router'] = vrf_router_v1
+        return True
+
     def _validate_config(self):
         if cfg.CONF.l3_arista.get('primary_l3_host') == '':
             msg = _('Required option primary_l3_host is not set')
@@ -196,7 +248,17 @@ class AristaL3Driver(object):
             for c in self._additionalRouterCmdsDict['create']:
                 cmds.append(c.format(mac))
 
-        self._run_config_cmds(cmds, server)
+        refresh_vrf_cmds = False
+        try:
+            self._run_config_cmds(cmds, server)
+        except arista_exc.AristaServicePluginInvalidCommand:
+            if self._use_vrf:
+                refresh_vrf_cmds = True
+        except Exception:
+            raise
+
+        if refresh_vrf_cmds:
+            self.update_vrf_commands()
 
     def delete_router_from_eos(self, router_name, server):
         """Deletes a router from Arista HW Device.
@@ -211,7 +273,17 @@ class AristaL3Driver(object):
             for c in self._additionalRouterCmdsDict['delete']:
                 cmds.append(c)
 
-        self._run_config_cmds(cmds, server)
+        refresh_vrf_cmds = False
+        try:
+            self._run_config_cmds(cmds, server)
+        except arista_exc.AristaServicePluginInvalidCommand:
+            if self._use_vrf:
+                refresh_vrf_cmds = True
+        except Exception:
+            raise
+
+        if refresh_vrf_cmds:
+            self.update_vrf_commands()
 
     def _select_dicts(self, ipv):
         if self._use_vrf:
@@ -397,7 +469,8 @@ class AristaL3Driver(object):
                         LOG.exception(msg)
                         raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
-    def _run_config_cmds(self, commands, server):
+    def _run_config_cmds(self, commands, server, log_exception=True,
+                         keep_alive=True):
         """Execute/sends a CAPI (Command API) command to EOS.
 
         In this method, list of commands is appended with prefix and
@@ -409,22 +482,26 @@ class AristaL3Driver(object):
         command_start = ['enable', 'configure']
         command_end = ['exit']
         full_command = command_start + commands + command_end
-        self._run_eos_cmds(full_command, server)
+        self._run_eos_cmds(full_command, server, log_exception, keep_alive)
 
-    def _run_eos_cmds(self, commands, server):
+    def _run_eos_cmds(self, commands, server, log_exception=True,
+                      keep_alive=True):
         LOG.info(_LI('Executing command on Arista EOS: %s'), commands)
 
         try:
             # this returns array of return values for every command in
             # full_command list
-            ret = server.execute(commands)
+            ret = server.execute(commands, keep_alive=keep_alive)
             LOG.info(_LI('Results of execution on Arista EOS: %s'), ret)
             return ret
+        except arista_exc.AristaServicePluginInvalidCommand:
+            raise
         except Exception:
             msg = (_('Error occurred while trying to execute '
                      'commands %(cmd)s on EOS %(host)s') %
                    {'cmd': commands, 'host': server})
-            LOG.exception(msg)
+            if log_exception:
+                LOG.exception(msg)
             raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
     def _arista_router_name(self, router_id, name):
