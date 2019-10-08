@@ -28,6 +28,7 @@ LOG = logging.getLogger(__name__)
 
 # EAPI error message
 ERR_CVX_NOT_LEADER = 'only available on cluster leader'
+ERR_INVALID_COMMAND = 'invalid command'
 
 
 class EAPIClient(object):
@@ -48,7 +49,7 @@ class EAPIClient(object):
             (scheme, host, '/command-api', '', '')
         )
 
-    def execute(self, commands, commands_to_log=None):
+    def execute(self, commands, commands_to_log=None, keep_alive=True):
         params = {
             'timestamps': False,
             'format': 'json',
@@ -74,6 +75,11 @@ class EAPIClient(object):
             _LI('EAPI request %(ip)s contains %(data)s'),
             {'ip': self.host, 'data': json.dumps(log_data)}
         )
+
+        # We can disable keep_alive if we call this from plugin init so we
+        # don't break the SSL session. Normally keep_alive=False should be used
+        # only for calls from init, all the rest should use keep_alive=True
+        self.session.config['keep_alive'] = keep_alive
 
         # request handling
         try:
@@ -134,6 +140,9 @@ class EAPIClient(object):
                             LOG.info(_LI('%(ip)s is not the CVX leader'),
                                      {'ip': self.host})
                             return
+                msg = resp_data['error'].get('message', '')
+                if ERR_INVALID_COMMAND in msg:
+                    raise arista_exc.AristaServicePluginInvalidCommand(msg=msg)
             msg = ('Unexpected EAPI error: %s' %
                    resp_data.get('error', {}).get('message', 'Unknown Error'))
             LOG.info(msg)
