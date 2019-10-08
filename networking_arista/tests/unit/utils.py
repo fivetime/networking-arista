@@ -111,7 +111,7 @@ class MockSwitch(object):
         self._access_group_re = re.compile(
             '^(?P<delete>no )?ip access-group (?P<acl>\S+) (?P<dir>\S+)$')
         self._vrf_mode_re = re.compile(
-            '^(?P<delete>no )?vrf definition (?P<name>\S+)$')
+            '^(?P<delete>no )?vrf instance (?P<name>\S+)$')
         self._vlan_re = re.compile('^(?P<delete>no )?vlan (?P<vlan>\d+)$')
         self._ip_address_re = re.compile(
             '^ip address (?P<ip>[\d.]+)/(?P<mask>\d+)$')
@@ -189,7 +189,7 @@ class MockSwitch(object):
                                             'mask': '',
                                             'vip': ''}
                     self._mode = ('interface', intf)
-            elif 'vrf definition' in command:
+            elif 'vrf instance' in command:
                 vrf_match = self._vrf_mode_re.match(command)
                 delete = vrf_match.group('delete')
                 vrf_name = vrf_match.group('name')
