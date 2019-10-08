@@ -117,10 +117,34 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
     def test_no_exception_on_correct_configuration(self):
         self.assertIsNotNone(self.drv)
 
-    def test_create_router_on_eos(self):
+    def test_create_router_on_eos_v2_syntax(self):
         max_vrfs = 5
-        routers = ['testRouter-%s' % n for n in range(max_vrfs)]
+        routers = ['testRouterV2-%s' % n for n in range(max_vrfs)]
+        domains = ['20%s' % n for n in range(max_vrfs)]
+
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = True
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0])
+
+        for (r, d) in zip(routers, domains):
+            self.drv.create_router_on_eos(r, d, self.drv._servers[0])
+
+            cmds = ['enable', 'configure',
+                    'vrf instance %s' % r,
+                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit', 'exit']
+
+            self.drv._servers[0].runCmds.assert_called_with(cmds=cmds,
+                                                            version=1)
+
+    def test_create_router_on_eos_v1_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouterV1-%s' % n for n in range(max_vrfs)]
         domains = ['10%s' % n for n in range(max_vrfs)]
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = False
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0])
 
         for (r, d) in zip(routers, domains):
             self.drv.create_router_on_eos(r, d, self.drv._servers[0])
@@ -132,14 +156,34 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
             self.drv._servers[0].runCmds.assert_called_with(version=1,
                                                             cmds=cmds)
 
-    def test_delete_router_from_eos(self):
+    def test_delete_router_from_eos_v1_syntax(self):
         max_vrfs = 5
         routers = ['testRouter-%s' % n for n in range(max_vrfs)]
 
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = False
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0])
+
         for r in routers:
             self.drv.delete_router_from_eos(r, self.drv._servers[0])
-            cmds = ['enable', 'configure', 'no vrf definition %s' % r,
-                    'exit']
+            cmds = ['enable', 'configure', 'no vrf definition %s' % r, 'exit']
+
+            self.drv._servers[0].runCmds.assert_called_with(cmds=cmds,
+                                                            version=1)
+
+    def test_delete_router_from_eos_v2_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouter-%s' % n for n in range(max_vrfs)]
+
+        with mock.patch.object(self.drv, '_check_vrf_instance_support') as chk:
+            chk.return_value = True
+            self.drv._update_vrf_commands()
+            chk.assert_called_once_with(self.drv._servers[0])
+
+        for r in routers:
+            self.drv.delete_router_from_eos(r, self.drv._servers[0])
+            cmds = ['enable', 'configure', 'no vrf instance %s' % r, 'exit']
 
             self.drv._servers[0].runCmds.assert_called_with(version=1,
                                                             cmds=cmds)
