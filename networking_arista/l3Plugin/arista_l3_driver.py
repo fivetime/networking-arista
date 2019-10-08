@@ -36,11 +36,20 @@ IPV6_BITS = 128
 
 # This string-format-at-a-distance confuses pylint :(
 # pylint: disable=too-many-format-args
+vrf_router_v1 = {'create': ['vrf instance {0}',
+                            'rd {1}',
+                            'exit'],
+                 'delete': ['no vrf instance {0}']}
+vrf_router_v2 = {'create': ['vrf definition {0}',
+                            'rd {1}',
+                            'exit'],
+                 'delete': ['no vrf definition {0}']}
+
 router_in_vrf = {
-    'router': {'create': ['vrf definition {0}',
+    'router': {'create': ['vrf instance {0}',
                           'rd {1}',
                           'exit'],
-               'delete': ['no vrf definition {0}']},
+               'delete': ['no vrf instance {0}']},
 
     'interface': {'add': ['ip routing vrf {1}',
                           'vlan {0}',
@@ -103,6 +112,10 @@ class AristaL3Driver(object):
         host = cfg.CONF.l3_arista.primary_l3_host
         self._hosts.append(host)
         self._servers.append(self._make_eapi_client(host))
+        self._vrf_instance_supported = self._def_suppords_vrf_instance(
+            self._servers[0])
+        if not self._vrf_instance_supported:
+            router_in_vrf['router'] = vrf_router_v2
         self._mlag_configured = cfg.CONF.l3_arista.mlag_config
         self._use_vrf = cfg.CONF.l3_arista.use_vrf
         if self._mlag_configured:
@@ -162,6 +175,16 @@ class AristaL3Driver(object):
             verify=False,
             timeout=cfg.CONF.l3_arista.conn_timeout
         )
+
+    def _def_suppords_vrf_instance(self, host):
+        cmds = ['vrf instance _tmp_openstack_vrf',
+                'no vrf instance _tmp_openstack_vrf']
+        try:
+            self._run_config_cmds(cmds, host, log_exception=False)
+        except Exception:
+            return False
+
+        return True
 
     def _validate_config(self):
         if cfg.CONF.l3_arista.get('primary_l3_host') == '':
@@ -397,7 +420,7 @@ class AristaL3Driver(object):
                         LOG.exception(msg)
                         raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
-    def _run_config_cmds(self, commands, server):
+    def _run_config_cmds(self, commands, server, log_exception=True):
         """Execute/sends a CAPI (Command API) command to EOS.
 
         In this method, list of commands is appended with prefix and
@@ -409,9 +432,9 @@ class AristaL3Driver(object):
         command_start = ['enable', 'configure']
         command_end = ['exit']
         full_command = command_start + commands + command_end
-        self._run_eos_cmds(full_command, server)
+        self._run_eos_cmds(full_command, server, log_exception)
 
-    def _run_eos_cmds(self, commands, server):
+    def _run_eos_cmds(self, commands, server, log_exception=True):
         LOG.info(_LI('Executing command on Arista EOS: %s'), commands)
 
         try:
@@ -424,7 +447,8 @@ class AristaL3Driver(object):
             msg = (_('Error occurred while trying to execute '
                      'commands %(cmd)s on EOS %(host)s') %
                    {'cmd': commands, 'host': server})
-            LOG.exception(msg)
+            if log_exception:
+                LOG.exception(msg)
             raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
     def _arista_router_name(self, router_id, name):

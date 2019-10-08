@@ -130,7 +130,7 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
             self.drv.create_router_on_eos(r, d, self.drv._servers[0])
 
             cmds = ['enable', 'configure',
-                    'vrf definition %s' % r,
+                    self.drv.routerDict['create'][0].format(r),
                     'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit', 'exit']
 
             self.drv._servers[0].execute.assert_called_with(cmds)
@@ -141,8 +141,10 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
 
         for r in routers:
             self.drv.delete_router_from_eos(r, self.drv._servers[0])
-            cmds = ['enable', 'configure', 'no vrf definition %s' % r,
-                    'exit']
+            cmds = ['enable', 'configure', 'exit']
+            # Insert the formated delete commands after position 2
+            for i in range(len(self.drv.routerDict['delete'])):
+                cmds.insert(i + 2, self.drv.routerDict['delete'][i].format(r))
 
             self.drv._servers[0].execute.assert_called_with(cmds)
 

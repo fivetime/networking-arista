@@ -165,8 +165,9 @@ class AristaL3SyncWorker(worker.BaseWorker):
             if self._use_vrf:
                 eos_vrfs = self.get_vrfs(server)
                 vrfs_to_delete = eos_vrfs - expected_vrfs
-                delete_cmds.extend(['no vrf definition %s' % vrf
-                                    for vrf in vrfs_to_delete])
+                for vrf in vrfs_to_delete:
+                    for c in self.driver.routerDict['delete']:
+                        delete_cmds.extend([c.format(vrf)])
             if delete_cmds:
                 self.driver._run_config_cmds(delete_cmds, server)
 
