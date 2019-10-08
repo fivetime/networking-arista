@@ -112,6 +112,9 @@ class AristaL3SyncWorker(worker.BaseWorker):
         Uses idempotent properties of EOS configuration, which means
         same commands can be repeated.
         """
+        # Update vrf creation command support if needed
+        self.driver._update_vrf_commands()
+
         LOG.info(_LI('Syncing Neutron Router DB <-> EOS'))
         routers, router_interfaces = self.get_routers_and_interfaces()
         expected_vrfs = set()
@@ -167,7 +170,8 @@ class AristaL3SyncWorker(worker.BaseWorker):
             if self._use_vrf:
                 eos_vrfs = self.get_vrfs(server)
                 vrfs_to_delete = eos_vrfs - expected_vrfs
-                delete_cmds.extend(['no vrf definition %s' % vrf
+                delete_cmds.extend([c.format(vrf)
+                                    for c in self.driver.routerDict['delete']
                                     for vrf in vrfs_to_delete])
             if delete_cmds:
                 self.driver._run_config_cmds(delete_cmds, server)
