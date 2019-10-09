@@ -22,6 +22,30 @@
       "revId": "56f8429e21a645fc35c82b40dd3f9ecd41baf4c1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_ea0a181e",
+        "filename": "dockerfiles/Dockerfile.RHOSP13",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2019-10-09T21:28:20Z",
+      "side": 1,
+      "message": "good catch",
+      "parentUuid": "3fa7e38b_8f56165c",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "56f8429e21a645fc35c82b40dd3f9ecd41baf4c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
