@@ -3,7 +3,7 @@ FROM registry.access.redhat.com/rhosp13/openstack-neutron-server
 MAINTAINER Arista Networks <openstack-dev@arista.com>
 
 # Modify these values for each Arista ML2 release
-ARG ARISTA_ML2_DRIVER_VERSION="2018.1.7"
+ARG ARISTA_ML2_DRIVER_VERSION="2018.1.9"
 
 ###Required Labels
 LABEL name="rhosp13/openstack-neutron-server-arista-ml2" \
@@ -16,16 +16,12 @@ LABEL name="rhosp13/openstack-neutron-server-arista-ml2" \
 
 USER root
 
-RUN curl -L -o /python-networking-arista.rpm http://mirror.centos.org/centos/7/cloud/x86_64/openstack-queens/python-networking-arista-$ARISTA_ML2_DRIVER_VERSION-1.el7.noarch.rpm
-
-# Enable a repo to install a package
-RUN yum clean all
-RUN yum-config-manager --enable rhel-7-server-openstack-13-rpms
-RUN yum install -y python-networking-arista.rpm
-RUN yum-config-manager --disable rhel-7-server-openstack-13-rpms
-
-# Add required license as text file in Liceses directory (GPL, MIT, APACHE, Partner End User Agreement, etc)
-RUN mkdir /licenses
-RUN ln -s /usr/share/licenses/python-networking-arista-2018.1.7/LICENSE /licenses/LICENSE
-
+WORKDIR /tmp
+RUN curl -L -o networking-arista.tar.gz https://tarballs.openstack.org/networking-arista/networking_arista-$ARISTA_ML2_DRIVER_VERSION.tar.gz \
+    && tar -zxf networking-arista.tar.gz \
+    && cd networking_arista-$ARISTA_ML2_DRIVER_VERSION \
+    && python setup.py install \
+    && mkdir /licenses \
+    && cp LICENSE /licenses/LICENSE
+    
 USER neutron
