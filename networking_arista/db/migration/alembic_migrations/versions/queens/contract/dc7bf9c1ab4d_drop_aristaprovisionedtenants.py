@@ -13,6 +13,9 @@
 #    under the License.
 #
 
+from alembic import op
+
+
 """Drop AristaProvisionedTenants
 
 Revision ID: dc7bf9c1ab4d
@@ -26,8 +29,6 @@ revision = 'dc7bf9c1ab4d'
 down_revision = '47036dc8697a'
 branch_labels = None
 depends_on = None
-
-from alembic import op
 
 
 def upgrade():
