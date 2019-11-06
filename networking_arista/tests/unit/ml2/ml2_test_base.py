@@ -175,6 +175,8 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
             rpc_plugin.update_device_down(context, **device_dict)
 
     def create_network(self, net_dict):
+        network = net_dict.get('network', {})
+        network['mtu'] = network.get('mtu', 1450)
         net = self.plugin.create_network(self.context, net_dict)
         self.plugin.create_subnet(self.context,
                                   {'subnet':
