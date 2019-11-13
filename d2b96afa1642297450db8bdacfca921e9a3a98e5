@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_598b331d",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-13T23:28:50Z",
+      "side": 1,
+      "message": "Is this a useful log? Won\u0027t it simply log \u0027arista_exc.AristaServicePluginRpcError\u0027? Can we log something like \"VRF instance not supported\" instead?",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 186,
+        "endChar": 25
+      },
+      "revId": "d2b96afa1642297450db8bdacfca921e9a3a98e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_19e85bb1",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-13T23:28:50Z",
+      "side": 1,
+      "message": "This updates both the create and delete commands. \"update_vrf_commands\" would probably be more appropriate.",
+      "range": {
+        "startLine": 191,
+        "startChar": 19,
+        "endLine": 191,
+        "endChar": 33
+      },
+      "revId": "d2b96afa1642297450db8bdacfca921e9a3a98e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_59901343",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-13T23:28:50Z",
+      "side": 1,
+      "message": "Looks like we\u0027re assuming that all switches will be running the same version of EOS. I think that\u0027s fine as long as we\u0027re only supporting a single MLAG pair, but can you add a comment that indicates we should fix this if we ever support distributed routing (ie. routing at more than a single MLAG pair)",
+      "range": {
+        "startLine": 193,
+        "startChar": 12,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "d2b96afa1642297450db8bdacfca921e9a3a98e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_79aaaf71",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-13T23:28:50Z",
+      "side": 1,
+      "message": "These cases are backwards. If vrf_instance_supported is true, we should be using v2",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 51
+      },
+      "revId": "d2b96afa1642297450db8bdacfca921e9a3a98e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_b9926757",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-13T23:28:50Z",
+      "side": 1,
+      "message": "Please use arista_exc.AristaServicePluginRpcError. Additionally, can we do some parsing of the error message to see if the issue is that \u0027vrf definition\u0027 wasn\u0027t a supported command and only call update_vrf_create_command if that\u0027s the case?",
+      "range": {
+        "startLine": 241,
+        "startChar": 15,
+        "endLine": 241,
+        "endChar": 24
+      },
+      "revId": "d2b96afa1642297450db8bdacfca921e9a3a98e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_19b37beb",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-13T23:28:50Z",
+      "side": 1,
+      "message": "I think retrying unnecessarily complicates this. We can leave it to the sync_worker to create the VRF",
+      "range": {
+        "startLine": 243,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 47
+      },
+      "revId": "d2b96afa1642297450db8bdacfca921e9a3a98e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_59ded310",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-13T23:28:50Z",
+      "side": 1,
+      "message": "Can we also try updating the vrf command if delete fails? (Subject to parsing the failure message as stated above)",
+      "range": {
+        "startLine": 265,
+        "startChar": 8,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "d2b96afa1642297450db8bdacfca921e9a3a98e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
