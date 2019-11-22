@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_0fe08d96",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "self._vrf_instance_supported \u003d self._check_vrf_instance_support(self._servers[0], keep_alive\u003dFalse) or True\n\nOr better yet, why not call \"update_vrf_commands\" with keep_alive\u003dFalse (and add the keep_alive argument to that function)",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_6ffee138",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "You\u0027re treating None as \"does not support vrf instance\" here, but doing the opposite in __init__. Please be consistent.",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 24
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_6faca134",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "You don\u0027t need this",
+      "range": {
+        "startLine": 257,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 17
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_0f7c0db4",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this whole block is needed here. See my comment about calling update_vrf_commands in run_eos_cmds",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 261,
+        "endChar": 38
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_2fa22940",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "You don\u0027t need this",
+      "range": {
+        "startLine": 282,
+        "startChar": 8,
+        "endLine": 283,
+        "endChar": 17
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_cf4b5584",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "Consider moving this logic to run_eos_cmds",
+      "range": {
+        "startLine": 276,
+        "startChar": 8,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_ef65f11d",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "Why not just call \u0027update_vrf_commands\u0027 here?",
+      "range": {
+        "startLine": 498,
+        "startChar": 12,
+        "endLine": 498,
+        "endChar": 17
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_ef1c1178",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "Not only is this less readable, but if we base the test on the product code, we\u0027re not going to be able to catch typos in the config commands in the driver. Please type the expect cmds out.",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 62
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_4f0d253c",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-22T22:40:31Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 152,
+        "startChar": 15,
+        "endLine": 152,
+        "endChar": 78
+      },
+      "revId": "5829138a30ed8a2086f6f609601bf0e7c6dd91ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
