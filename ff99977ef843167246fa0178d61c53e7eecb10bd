@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_d5dc4219",
+        "filename": "networking_arista/common/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-11-23T01:58:34Z",
+      "side": 1,
+      "message": "Isn\u0027t the EAPIClient ctor better place to update keep_alive attribute of the session?",
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_f58cde35",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-11-23T01:58:34Z",
+      "side": 1,
+      "message": "I think this check should be done  before L#198",
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_557db219",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-11-23T01:58:34Z",
+      "side": 1,
+      "message": "Wouldn\u0027t be more informative to log what version of command is supported instead of True or False",
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_b5974639",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-11-23T01:58:34Z",
+      "side": 1,
+      "message": "nit: don\u0027t need to use \\. end the line with quote and start the next line with quote.",
+      "range": {
+        "startLine": 475,
+        "startChar": 76,
+        "endLine": 476,
+        "endChar": 22
+      },
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_d505227b",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-11-23T01:58:34Z",
+      "side": 1,
+      "message": "Does it mean, no need to have test cases for vrf_router_v1 command anymore?",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
