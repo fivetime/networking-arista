@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_f27cdf20",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-25T22:26:39Z",
+      "side": 1,
+      "message": "self.routerDict \u003d vrf_router_v2, then delete the if statement from line 125-line 128",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 53
+      },
+      "revId": "08ec0253495a59ac67ef7f471490aa5a09307b83",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
