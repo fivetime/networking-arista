@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_27b1ed8f",
+        "filename": "networking_arista/common/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-11-25T19:08:20Z",
+      "side": 1,
+      "message": "We want keep_alive\u003dFalse only for the requests initiated from init, all the rest should have keep_alive\u003dTrue. I\u0027ve updated the comment and reset the keep_alive to True at the end of the call.",
+      "parentUuid": "3fa7e38b_d5dc4219",
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_f58cde35",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-23T01:58:34Z",
       "side": 1,
       "message": "I think this check should be done  before L#198",
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_e7a67554",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-11-25T19:08:20Z",
+      "side": 1,
+      "message": "new_vrf_support is None, only before the first call. We want to make sure that we choose a default if the first request failed (maybe the switch that we were checking was offline exactly then neutron started). After that we will update the support in synchronize calls if needed.\n\nIf we put new_vrf_support\u003d\u003d_vrf_instance_supported before this, in the beginning both are None and the condition would be true and just exit.\n\nAlternatively this check with is None could be moved in init after the first call, since it is needed only there. Probably it would be more cleaner this way.",
+      "parentUuid": "3fa7e38b_f58cde35",
       "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
