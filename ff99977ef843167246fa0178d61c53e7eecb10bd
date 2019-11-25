@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_52b6138b",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-11-25T22:45:37Z",
+      "side": 1,
+      "message": "I think it would be more readable if _check_vrf_instance_support and update_vrf_commands implemented in one method, as the former only is called in the update. Instead of returning two different type in the _check method, the router_in_vrf can be set directly in the _check_vrf_instance_suppoort.",
+      "parentUuid": "3fa7e38b_e7a67554",
+      "revId": "ff99977ef843167246fa0178d61c53e7eecb10bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_557db219",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 6
