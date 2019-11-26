@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_01f11ddf",
+        "filename": "networking_arista/tests/unit/common/test_api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-26T18:11:41Z",
+      "side": 1,
+      "message": "This is no longer necessary",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "107afe193ab319d49fd9feb8b59a02a472c66692",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
