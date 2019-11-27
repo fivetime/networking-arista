@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_d0a3c942",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-11-27T00:52:44Z",
+      "side": 1,
+      "message": "We never raise this exception? How will this code block ever be reached?",
+      "range": {
+        "startLine": 428,
+        "startChar": 8,
+        "endLine": 428,
+        "endChar": 60
+      },
+      "revId": "32b32d7a591b812d0698804f4e57051616ab98ad",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
