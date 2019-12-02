@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_c4af4cde",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-02T23:08:33Z",
+      "side": 1,
+      "message": "Can you either:\n1. Call this check_vrf_syntax_v2_support (It\u0027s odd to return True/False otherwise)\n2. Return an enum (v1 or v2)",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 33
+      },
+      "revId": "12f8a32c222ff0139cfb4085f50bce239f53f17b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
