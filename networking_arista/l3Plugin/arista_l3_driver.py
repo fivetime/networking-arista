@@ -36,23 +36,29 @@ IPV6_BITS = 128
 
 # This string-format-at-a-distance confuses pylint :(
 # pylint: disable=too-many-format-args
-vrf_router_v1 = {'create': ['vrf definition {0}',
-                            'rd {1}',
-                            'exit'],
-                 'delete': ['no vrf definition {0}']}
-vrf_router_v2 = {'create': ['vrf instance {0}',
-                            'rd {1}',
-                            'exit'],
-                 'delete': ['no vrf instance {0}']}
-
-router_in_vrf = {
-    'router': {},  # update on init
-
+router_in_vrf_v1 = {
+    'router': {'create': ['vrf definition {0}',
+                          'rd {1}',
+                          'exit'],
+               'delete': ['no vrf definition {0}']},
     'interface': {'add': ['ip routing vrf {1}',
                           'vlan {0}',
                           'exit',
                           'interface vlan {0}',
                           'vrf forwarding {1}',
+                          'ip address {2}'],
+                  'remove': ['no interface vlan {0}']}}
+
+router_in_vrf_v2 = {
+    'router': {'create': ['vrf instance {0}',
+                          'rd {1}',
+                          'exit'],
+               'delete': ['no vrf instance {0}']},
+    'interface': {'add': ['ip routing vrf {1}',
+                          'vlan {0}',
+                          'exit',
+                          'interface vlan {0}',
+                          'vrf {1}',
                           'ip address {2}'],
                   'remove': ['no interface vlan {0}']}}
 
@@ -110,7 +116,8 @@ class AristaL3Driver(object):
         self._hosts.append(host)
         self._servers.append(self._make_eapi_client(host))
         self._mlag_configured = cfg.CONF.l3_arista.mlag_config
-        self._vrf_instance_supported = None
+        self._vrf_syntax_v2_supported = None
+        self._router_in_vrf = router_in_vrf_v2
         self._use_vrf = cfg.CONF.l3_arista.use_vrf
         if self._mlag_configured:
             host = cfg.CONF.l3_arista.secondary_l3_host
@@ -120,9 +127,9 @@ class AristaL3Driver(object):
             self._additionalInterfaceCmdsDict = (
                 additional_cmds_for_mlag['interface'])
         if self._use_vrf:
-            self.routerDict = vrf_router_v2
+            self.routerDict = self._router_in_vrf['router']
             self._update_vrf_commands(keep_alive=False)
-            self._interfaceDict = router_in_vrf['interface']
+            self._interfaceDict = self._router_in_vrf['interface']
         else:
             self.routerDict = router_in_default_vrf['router']
             self._interfaceDict = router_in_default_vrf['interface']
@@ -171,7 +178,7 @@ class AristaL3Driver(object):
             timeout=cfg.CONF.l3_arista.conn_timeout
         )
 
-    def _check_vrf_instance_support(self, host, keep_alive=True):
+    def _check_vrf_syntax_support(self, host, keep_alive=True):
         cmds = ['vrf instance _tmp_openstack_vrf',
                 'no vrf instance _tmp_openstack_vrf']
         try:
@@ -192,19 +199,22 @@ class AristaL3Driver(object):
     def _update_vrf_commands(self, keep_alive=True):
         # This assumes all switches run the same version. This needs to be
         # updated if we'll support distributed routing
-        new_vrf_support = self._check_vrf_instance_support(
+        new_vrf_support = self._check_vrf_syntax_support(
             self._servers[0], keep_alive=keep_alive)
 
-        if new_vrf_support == self._vrf_instance_supported:
+        if new_vrf_support == self._vrf_syntax_v2_supported:
             return
 
         LOG.info(_LI('Updating VRF command supported: %s'),
                  'vrf instance' if new_vrf_support else 'vrf definition')
-        self._vrf_instance_supported = new_vrf_support
-        if self._vrf_instance_supported:
-            self.routerDict = vrf_router_v2
+        self._vrf_syntax_v2_supported = new_vrf_support
+        if self._vrf_syntax_v2_supported is False:
+            self._router_in_vrf = router_in_vrf_v1
         else:
-            self.routerDict = vrf_router_v1
+            self._router_in_vrf = router_in_vrf_v2
+        # we don't need to update self.interfaceDict as it is updated by
+        # _select_dicts function before it is used
+        self.routerDict = self._router_in_vrf['router']
 
     def _validate_config(self):
         if cfg.CONF.l3_arista.get('primary_l3_host') == '':
@@ -262,10 +272,10 @@ class AristaL3Driver(object):
                 msg = (_('IPv6 subnets are not supported with VRFs'))
                 LOG.exception(msg)
                 raise arista_exc.AristaServicePluginRpcError(msg=msg)
-            self._interfaceDict = router_in_vrf['interface']
+            self._interfaceDict = self._router_in_vrf['interface']
         else:
             if ipv == 6:
-                # for IPv6 use IPv6 commmands
+                # for IPv6 use IPv6 commands
                 self._interfaceDict = router_in_default_vrf_v6['interface']
                 self._additionalInterfaceCmdsDict = (
                     additional_cmds_for_mlag_v6['interface'])
