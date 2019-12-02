@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_64fbf814",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-02T22:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa7e38b_81bdc668",
+      "revId": "38499c891fadb0b16c788adbf34f7ea50d0d766b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_e1d6fac4",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -53,6 +71,30 @@
       "writtenOn": "2019-12-02T22:52:08Z",
       "side": 1,
       "message": "I spoke to Alin offline and we update interfaceDict in _select_dicts, so it\u0027s not needed here. Alin\u0027s going to add a comment explaining this.",
+      "parentUuid": "3fa7e38b_e1d6fac4",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 55
+      },
+      "revId": "38499c891fadb0b16c788adbf34f7ea50d0d766b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_c125fec0",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-02T22:56:03Z",
+      "side": 1,
+      "message": "interfaceDict depends on which Ipv we are using and it is updated in _select_dicts",
       "parentUuid": "3fa7e38b_e1d6fac4",
       "range": {
         "startLine": 215,
