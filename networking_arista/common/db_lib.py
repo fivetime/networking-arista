@@ -524,3 +524,42 @@ def get_baremetal_sg_bindings():
                        .group_by(sg_binding_model.port_id)
                        .having(func.count(sg_binding_model.port_id) == 1))
     return sg_bindings
+
+
+def get_routers_with_subnet_ipv4_gateway(subnet_id):
+    """Returns the IPV4 gateway of the router if exists"""
+    session = db.get_reader_session()
+    res = None
+    with session.begin():
+        subnet_model = models_v2.Subnet
+        router_model = l3_models.Router
+        port_model = models_v2.Port
+        results = (session
+                   .query(router_model, subnet_model.gateway_ip)
+                   .outerjoin(router_model,
+                              port_model.device_id == router_model.id)
+                   .outerjoin(port_model,
+                              port_model.network_id == subnet_model.network_id)
+                   .filter(subnet_model.id == subnet_id)
+                   .filter(subnet_model.ip_version == 4))
+        if results:
+            res = results.gateway_ip
+    return res
+
+
+def get_routers_with_network_ipv4_gateway(network_id):
+    """Returns all the routers and IPV4 gateway that have network as gateway"""
+    session = db.get_reader_session()
+    with session.begin():
+        subnet_model = models_v2.Subnet
+        router_model = l3_models.Router
+        port_model = models_v2.Port
+        routers = (session
+                   .query(router_model, subnet_model.gateway_ip)
+                   .outerjoin(router_model,
+                              port_model.device_id == router_model.id)
+                   .outerjoin(port_model,
+                              port_model.network_id == subnet_model.network_id)
+                   .filter(port_model.network_id == network_id)
+                   .filter(subnet_model.ip_version == 4))
+    return routers.all()

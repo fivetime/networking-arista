@@ -165,6 +165,14 @@ ARISTA_L3_PLUGIN = [
                        'in default VRF. '
                        'This is optional. If not set, a value of "False" '
                        'is assumed.')),
+    cfg.BoolOpt('vrf_default_route',
+                default=False,
+                help=_('A "True" value for this flag indicates to create a '
+                       'default route in VRF. This setting is valid only '
+                       'when used with the use_vrf=True. If not set, '
+                       'all routers are created without default gateway.'
+                       'This is optional. If not set, a value of "False" '
+                       'is assumed.')),
     cfg.IntOpt('l3_sync_interval',
                default=180,
                help=_('Sync interval in seconds between L3 Service plugin '

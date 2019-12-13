@@ -22,7 +22,11 @@ from oslo_log import log as logging
 
 from networking_arista._i18n import _, _LI
 from networking_arista.common import api
+from networking_arista.common import db_lib
 from networking_arista.common import exceptions as arista_exc
+from neutron_lib.callbacks import events
+from neutron_lib.callbacks import registry
+from neutron_lib.callbacks import resources
 
 LOG = logging.getLogger(__name__)
 cfg.CONF.import_group('l3_arista', 'networking_arista.common.config')
@@ -39,10 +43,10 @@ IPV6_BITS = 128
 router_in_vrf_v1 = {
     'router': {'create': ['vrf definition {0}',
                           'rd {1}',
-                          'exit'],
+                          'exit',
+                          'ip routing vrf {0}'],
                'delete': ['no vrf definition {0}']},
-    'interface': {'add': ['ip routing vrf {1}',
-                          'vlan {0}',
+    'interface': {'add': ['vlan {0}',
                           'exit',
                           'interface vlan {0}',
                           'vrf forwarding {1}',
@@ -52,10 +56,10 @@ router_in_vrf_v1 = {
 router_in_vrf_v2 = {
     'router': {'create': ['vrf instance {0}',
                           'rd {1}',
-                          'exit'],
+                          'exit',
+                          'ip routing vrf {0}'],
                'delete': ['no vrf instance {0}']},
-    'interface': {'add': ['ip routing vrf {1}',
-                          'vlan {0}',
+    'interface': {'add': ['vlan {0}',
                           'exit',
                           'interface vlan {0}',
                           'vrf {1}',
@@ -99,6 +103,12 @@ additional_cmds_for_mlag_v6 = {
     'interface': {'add': ['ipv6 virtual-router address {0}'],
                   'remove': []}}
 
+additional_cmds_for_default_route = {
+    'add': ['ip route vrf {0} 0.0.0.0/0 {1}'],
+    # Remove is used when updating a network to remove default gateway
+    # when deleting an interface we don't need to delete the route
+    'remove': ['no ip route vrf {0} 0.0.0.0/0']}
+
 
 class AristaL3Driver(object):
     """Wraps Arista JSON RPC.
@@ -119,6 +129,12 @@ class AristaL3Driver(object):
         self._vrf_syntax_v2_supported = None
         self._router_in_vrf = router_in_vrf_v2
         self._use_vrf = cfg.CONF.l3_arista.use_vrf
+        self._vrf_default_route = False
+        if self._use_vrf:
+            self._vrf_default_route = cfg.CONF.l3_arista.vrf_default_route
+            if self._vrf_default_route:
+                # only subscribe for events if vrf default route is enabled
+                self.subscribe()
         if self._mlag_configured:
             host = cfg.CONF.l3_arista.secondary_l3_host
             self._hosts.append(host)
@@ -136,6 +152,49 @@ class AristaL3Driver(object):
         self._enable_cleanup = cfg.CONF.l3_arista.enable_cleanup
         self._protected_vlans = self._parse_protected_vlans(
             cfg.CONF.l3_arista.protected_vlans)
+
+    def subscribe(self):
+        # Subscribe to the events related to networks and subnets
+        registry.subscribe(self.update_subnet, resources.SUBNET,
+                           events.AFTER_CREATE)
+        registry.subscribe(self.update_network, resources.NETWORK,
+                           events.AFTER_CREATE)
+
+    def update_subnet(self, resource, event, trigger, **kwargs):
+        if not self._vrf_default_route:
+            return
+        subnet_info = kwargs['subnet']
+        ip_version = subnet_info['ip_version']
+        if ip_version == 6:
+            return
+        routers_info = db_lib.get_routers_with_subnet_ipv4_gateway(
+            subnet_info['id'])
+
+        for router_info in routers_info:
+            router_name = self._arista_router_name(router_info['id'],
+                                                   router_info['name'])
+            gip = routers_info.get('gateway_ip')
+            self._setup_default_gateway(gip, router_name)
+
+    def update_network(self, resource, event, trigger, **kwargs):
+        if not self._vrf_default_route:
+            return
+        network_info = kwargs['network']
+        network_id = network_info['id']
+        # We get all the routers and their IPV4 gateways that have as gateway
+        # this network
+        routers_details = db_lib.get_routers_with_network_ipv4_gateway(
+            network_id)
+        if not routers_details:
+            return
+
+        for router_info in routers_details:
+            # Update each router to add the default gateway
+            gip = router_info['gateway_ip']
+            router_name = self._arista_router_name(router_info['id'],
+                                                   router_info['name'])
+            LOG.info('Setup gateway %s for router %s' % (gip, router_name))
+            self._setup_default_gateway(gip, router_name)
 
     @staticmethod
     def _raise_invalid_protected_vlans(vlan_string):
@@ -285,7 +344,8 @@ class AristaL3Driver(object):
                     additional_cmds_for_mlag['interface'])
 
     def add_interface_to_router(self, segment_id,
-                                router_name, gip, router_ip, mask, server):
+                                router_name, gip, router_ip, mask,
+                                ip_version, server):
         """Adds an interface to existing HW router on Arista HW device.
 
         :param segment_id: VLAN Id associated with interface that is added
@@ -293,6 +353,7 @@ class AristaL3Driver(object):
         :param gip: Gateway IP associated with the subnet
         :param router_ip: IP address of the router
         :param mask: subnet mask to be used
+        :param ip_version: Specify if we configure an IPV4/IPV4 interface
         :param server: Server endpoint on the Arista switch to be configured
         """
 
@@ -309,6 +370,10 @@ class AristaL3Driver(object):
         if self._mlag_configured:
             for c in self._additionalInterfaceCmdsDict['add']:
                 cmds.append(c.format(gip))
+        # Add default gateway only if subnet is IPV4 and feature enabled
+        if self._vrf_default_route and gip and ip_version == 4:
+            for c in additional_cmds_for_default_route['add']:
+                cmds.append(c.format(router_name, gip))
 
         self._run_config_cmds(cmds, server)
 
@@ -379,9 +444,60 @@ class AristaL3Driver(object):
     def update_router(self, context, router_id, original_router, new_router):
         """Updates a router which is already created on Arista Switch.
 
-        TODO: (Sukhdev) - to be implemented in next release.
+        TODO: more options to be implemented in future release.
         """
-        pass
+
+    def _setup_default_gateway(self, gip, router_name):
+        mlag_peer_failed = False
+
+        for s in self._servers:
+            try:
+                mlag_peer_failed = False
+                self._setup_switch_default_gateway(gip, router_name, s)
+            except Exception:
+                if self._mlag_configured and not mlag_peer_failed:
+                    # In paied switch, it is OK to fail on one switch
+                    mlag_peer_failed = True
+                else:
+                    msg = (_('Failed to setup router gateway %s on EOS') %
+                           router_name)
+                    LOG.exception(msg)
+                    raise arista_exc.AristaServicePluginRpcError(msg=msg)
+
+    def _setup_switch_default_gateway(self, router_name, gip, server):
+        cmds = []
+        if gip is not None:
+            for c in additional_cmds_for_default_route['add']:
+                cmds.append(c.format(gip, router_name))
+        else:
+            for c in additional_cmds_for_default_route['remove']:
+                cmds.append(c.format(gip, router_name))
+
+        self._run_config_cmds(cmds, server)
+
+    def _delete_default_gateway(self, gip, router_name):
+        mlag_peer_failed = False
+
+        for s in self._servers:
+            try:
+                mlag_peer_failed = False
+                self._delete_server_default_gateway(gip, router_name, s)
+            except Exception:
+                if self._mlag_configured and not mlag_peer_failed:
+                    # In paied switch, it is OK to fail on one switch
+                    mlag_peer_failed = True
+                else:
+                    msg = (_('Failed to delete router gateway %s on EOS') %
+                           router_name)
+                    LOG.exception(msg)
+                    raise arista_exc.AristaServicePluginRpcError(msg=msg)
+
+    def _delete_switch_default_gateway(self, router_name, gip, server):
+        cmds = []
+        for c in additional_cmds_for_default_route['remove']:
+            cmds.append(c.format(router_name, gip))
+
+        self._run_config_cmds(cmds, server)
 
     def add_router_interface(self, context, router_info):
         """Adds an interface to a router created on Arista HW router.
@@ -407,6 +523,7 @@ class AristaL3Driver(object):
                                                      router_name,
                                                      router_info['gip'],
                                                      router_ip, subnet_mask,
+                                                     router_info['ip_version'],
                                                      server)
                         mlag_peer_failed = False
                     except Exception:
@@ -424,7 +541,8 @@ class AristaL3Driver(object):
                     self.add_interface_to_router(router_info['seg_id'],
                                                  router_name,
                                                  router_info['gip'],
-                                                 None, subnet_mask, s)
+                                                 None, subnet_mask,
+                                                 router_info['ip_version'], s)
 
     def remove_router_interface(self, context, router_info):
         """Removes previously configured interface from router on Arista HW.
