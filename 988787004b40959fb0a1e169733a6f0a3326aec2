@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_4ab89777",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Could we just append this to the router create commands if vrf_default_route is enabled? I think that\u0027d significantly reduce the complexity of the code you\u0027re adding",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_8a168f4a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Do we need this? If we delete the vrf, shouldn\u0027t all routes in the vrf be deleted?",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_2a343b49",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Let\u0027s only do this if vrf_default_route is enabled",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 24
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_ea56232c",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "This is an inefficient and error prone way of searching for a router with a network as its external gateway. If there isn\u0027t an existing helper function, please add one to db_lib and query the neutron db for what you\u0027re looking for.\n\n(I mentioned error prone as if there are two routers with the same subnet as the external network, this function becomes non-deterministic.)",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 30
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_8a53ef3a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "See above about adding a more suitable helper function in common/db_lib.py",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 34
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_4a141751",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this logic is supposed to achieve, can you explain what you\u0027re doing here?",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 74
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_6a19d385",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Again, can you explain this?",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 74
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_8d16a94a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Don\u0027t we need to possibly delete the old route if the external network\u0027s subnets have changed?",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 53
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_0afa9f76",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "This is expensive, let\u0027s only do this if default_vrf_route is enabled",
+      "range": {
+        "startLine": 482,
+        "startChar": 12,
+        "endLine": 482,
+        "endChar": 59
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_0a7dbfe5",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Does this create issues during sync? We just pass \u0027self\u0027 for the context from the sync worker",
+      "range": {
+        "startLine": 546,
+        "startChar": 70,
+        "endLine": 546,
+        "endChar": 73
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_0a35bff6",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Where is this called?",
+      "range": {
+        "startLine": 552,
+        "startChar": 8,
+        "endLine": 552,
+        "endChar": 34
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_2a3afbe5",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Where is this called?",
+      "range": {
+        "startLine": 566,
+        "startChar": 8,
+        "endLine": 566,
+        "endChar": 35
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_2a5bdb86",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Why set this in two places?",
+      "range": {
+        "startLine": 579,
+        "startChar": 16,
+        "endLine": 579,
+        "endChar": 40
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_6aef9386",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "Why is it okay for it to fail on one switch? That\u0027s going to simply result in black-holing 50% of traffic",
+      "range": {
+        "startLine": 583,
+        "startChar": 20,
+        "endLine": 583,
+        "endChar": 69
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_0acb7f1d",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-13T23:18:29Z",
+      "side": 1,
+      "message": "typo: paired",
+      "range": {
+        "startLine": 583,
+        "startChar": 25,
+        "endLine": 583,
+        "endChar": 30
+      },
+      "revId": "988787004b40959fb0a1e169733a6f0a3326aec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
