@@ -524,3 +524,67 @@ def get_baremetal_sg_bindings():
                        .group_by(sg_binding_model.port_id)
                        .having(func.count(sg_binding_model.port_id) == 1))
     return sg_bindings
+
+
+def get_subnet_gateway_ip_v4(subnet_id):
+    """Returns the IPV4 gateway of the router if exists"""
+    session = db.get_reader_session()
+    with session.begin():
+        subnet_model = models_v2.Subnet
+        router_model = l3_models.Router
+        port_model = models_v2.Port
+        ip_allocation_model = models_v2.IPAllocation
+        result = (session
+                  .query(router_model.name,
+                         router_model.id,
+                         subnet_model.gateway_ip.label('gip'),
+                         subnet_model.cidr,
+                         subnet_model.ip_version,
+                         port_model.network_id,
+                         ip_allocation_model.ip_address)
+                  .filter(router_model.gw_port_id == port_model.id)
+                  .filter(port_model.network_id == subnet_model.network_id)
+                  .filter(ip_allocation_model.network_id ==
+                          subnet_model.network_id)
+                  .filter(subnet_model.ip_version == 4).first())
+    return _format_gateway_result(result)
+
+
+def get_network_gateway_ipv4(network_id):
+    """Returns all the routers and IPV4 gateway that have network as gateway"""
+    session = db.get_reader_session()
+    with session.begin():
+        subnet_model = models_v2.Subnet
+        router_model = l3_models.Router
+        port_model = models_v2.Port
+        ip_allocation_model = models_v2.IPAllocation
+        result = (session
+                  .query(router_model.name,
+                         router_model.id,
+                         subnet_model.gateway_ip.label('gip'),
+                         subnet_model.cidr,
+                         subnet_model.ip_version,
+                         port_model.network_id,
+                         ip_allocation_model.ip_address)
+                  .filter(router_model.gw_port_id == port_model.id)
+                  .filter(port_model.network_id == subnet_model.network_id)
+                  .filter(ip_allocation_model.network_id ==
+                          subnet_model.network_id)
+                  .filter(port_model.network_id == network_id)
+                  .filter(subnet_model.ip_version == 4).first())
+    return _format_gateway_result(result)
+
+
+def _format_gateway_result(db_result):
+    """This function formats result as needed by add_router_interface"""
+    if not db_result:
+        return None
+    result = dict()
+    result['name'] = db_result[0]
+    result['id'] = db_result[1]
+    result['gip'] = db_result[2]
+    result['cidr'] = db_result[3]
+    result['ip_version'] = db_result[4]
+    result['network_id'] = db_result[5]
+    result['fixed_ip'] = db_result[6]
+    return result
