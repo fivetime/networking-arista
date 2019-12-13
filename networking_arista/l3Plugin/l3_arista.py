@@ -98,6 +98,7 @@ class AristaL3SyncWorker(worker.BaseWorker):
                 router_interface['seg_id'] = seg_id
                 router_interface['cidr'] = subnet['cidr']
                 router_interface['gip'] = subnet['gateway_ip']
+                router_interface['fixed_ip'] = p['fixed_ips'][0]['ip_address']
                 router_interface['ip_version'] = subnet['ip_version']
                 router_interface['subnet_id'] = subnet_id
                 router_interfaces.append(router_interface)
@@ -303,9 +304,13 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
         add_by_port, add_by_sub = self._validate_interface_info(interface_info)
         if add_by_sub:
             subnet = core.get_subnet(context, interface_info['subnet_id'])
+            # If we add by subnet and we have no port allocated, assigned
+            # gateway IP for the interface
+            fixed_ip = subnet['gateway_ip']
         elif add_by_port:
             port = core.get_port(context, interface_info['port_id'])
             subnet_id = port['fixed_ips'][0]['subnet_id']
+            fixed_ip = port['fixed_ips'][0]['ip_address']
             subnet = core.get_subnet(context, subnet_id)
         network_id = subnet['network_id']
 
@@ -321,6 +326,7 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
         router_info['name'] = router['name']
         router_info['cidr'] = subnet['cidr']
         router_info['gip'] = subnet['gateway_ip']
+        router_info['fixed_ip'] = fixed_ip
         router_info['ip_version'] = subnet['ip_version']
 
         try:
@@ -360,7 +366,7 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
         router_info = copy.deepcopy(router_to_del)
         router_info['seg_id'] = seg_id
         router_info['name'] = router['name']
-
+        router_info['ip_version'] = subnet['ip_version']
         try:
             self.driver.remove_router_interface(context, router_info)
             return router_to_del
