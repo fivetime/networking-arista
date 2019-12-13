@@ -30,11 +30,14 @@ from networking_arista.l3Plugin import l3_arista
 from networking_arista.tests.unit import utils
 
 
-def setup_arista_config(value='', vrf=False, mlag=False):
+def setup_arista_config(value='', vrf=False, mlag=False, vrf_gateway=False):
     cfg.CONF.set_override('primary_l3_host', value, "l3_arista")
     cfg.CONF.set_override('primary_l3_host_username', value, "l3_arista")
     if vrf:
         cfg.CONF.set_override('use_vrf', vrf, "l3_arista")
+        if vrf_gateway:
+            cfg.CONF.set_override('vrf_default_route', vrf_gateway,
+                                  "l3_arista")
     if mlag:
         cfg.CONF.set_override('secondary_l3_host', value, "l3_arista")
         cfg.CONF.set_override('mlag_config', mlag, "l3_arista")
@@ -81,15 +84,16 @@ class AristaL3DriverTestCasesDefaultVrf(base.BaseTestCase):
         router_name = 'test-router-1'
         segment_id = '123'
         router_ip = '10.10.10.10'
-        gw_ip = '10.10.10.1'
         mask = '255.255.255.0'
+        fixed_ip = '10.10.10.15'
 
-        self.drv.add_interface_to_router(segment_id, router_name, gw_ip,
-                                         router_ip, mask, self.drv._servers[0])
+        self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
+                                         router_ip, mask,
+                                         self.drv._servers[0])
         cmds = ['enable', 'configure', 'ip routing',
                 'vlan %s' % segment_id, 'exit',
                 'interface vlan %s' % segment_id,
-                'ip address %s/%s' % (gw_ip, mask), 'exit']
+                'ip address %s/%s' % (fixed_ip, mask), 'exit']
 
         self.drv._servers[0].execute.assert_called_once_with(cmds,
                                                              keep_alive=True)
@@ -140,7 +144,8 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
 
             cmds = ['enable', 'configure',
                     'vrf instance %s' % r,
-                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit', 'exit']
+                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit',
+                    'ip routing vrf %s' % r, 'exit']
 
             self.drv._servers[0].execute.assert_called_with(cmds,
                                                             keep_alive=True)
@@ -159,7 +164,8 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
 
             cmds = ['enable', 'configure',
                     'vrf definition %s' % r,
-                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit', 'exit']
+                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit',
+                    'ip routing vrf %s' % r, 'exit']
 
             self.drv._servers[0].execute.assert_called_with(cmds,
                                                             keep_alive=True)
@@ -200,8 +206,8 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
         router_name = 'test-router-1'
         segment_id = '123'
         router_ip = '10.10.10.10'
-        gw_ip = '10.10.10.1'
         mask = '255.255.255.0'
+        fixed_ip = '10.10.10.15'
 
         with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
             c.return_value = False
@@ -209,14 +215,14 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
             self.drv._select_dicts(4)
             c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
 
-        self.drv.add_interface_to_router(segment_id, router_name, gw_ip,
-                                         router_ip, mask, self.drv._servers[0])
+        self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
+                                         router_ip, mask,
+                                         self.drv._servers[0])
         cmds = ['enable', 'configure',
-                'ip routing vrf %s' % router_name,
                 'vlan %s' % segment_id, 'exit',
                 'interface vlan %s' % segment_id,
                 'vrf forwarding %s' % router_name,
-                'ip address %s/%s' % (gw_ip, mask), 'exit']
+                'ip address %s/%s' % (fixed_ip, mask), 'exit']
 
         self.drv._servers[0].execute.assert_called_once_with(cmds,
                                                              keep_alive=True)
@@ -225,8 +231,8 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
         router_name = 'test-router-1'
         segment_id = '123'
         router_ip = '10.10.10.10'
-        gw_ip = '10.10.10.1'
         mask = '255.255.255.0'
+        fixed_ip = '10.10.10.15'
 
         with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
             c.return_value = True
@@ -234,14 +240,170 @@ class AristaL3DriverTestCasesUsingVRFs(base.BaseTestCase):
             self.drv._select_dicts(4)
             c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
 
-        self.drv.add_interface_to_router(segment_id, router_name, gw_ip,
-                                         router_ip, mask, self.drv._servers[0])
+        self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
+                                         router_ip, mask,
+                                         self.drv._servers[0])
         cmds = ['enable', 'configure',
-                'ip routing vrf %s' % router_name,
                 'vlan %s' % segment_id, 'exit',
                 'interface vlan %s' % segment_id,
                 'vrf %s' % router_name,
-                'ip address %s/%s' % (gw_ip, mask), 'exit']
+                'ip address %s/%s' % (fixed_ip, mask), 'exit']
+
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
+
+    def test_delete_interface_from_router_on_eos(self):
+        router_name = 'test-router-1'
+        segment_id = '123'
+
+        self.drv.delete_interface_from_router(segment_id, router_name,
+                                              self.drv._servers[0])
+        cmds = ['enable', 'configure', 'no interface vlan %s' % segment_id,
+                'exit']
+
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
+
+
+class AristaL3DriverTestCasesVRFDefaultGateway(base.BaseTestCase):
+    """Test cases to test the RPC between Arista Driver and EOS.
+
+    Tests all methods used to send commands between Arista L3 Driver and EOS
+    to program routing functions using multiple VRFs.
+    Note that the configuration commands are different when VRFs are used.
+    """
+
+    def setUp(self):
+        super(AristaL3DriverTestCasesVRFDefaultGateway, self).setUp()
+        setup_arista_config('value', vrf=True, vrf_gateway=True)
+        self.drv = arista.AristaL3Driver()
+        self.drv._servers = []
+        self.drv._servers.append(mock.MagicMock())
+
+    def test_no_exception_on_correct_configuration(self):
+        self.assertIsNotNone(self.drv)
+
+    def test_create_router_on_eos_v2_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouterV2-%s' % n for n in range(max_vrfs)]
+        domains = ['20%s' % n for n in range(max_vrfs)]
+
+        with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
+            c.return_value = True
+            self.drv._update_vrf_commands()
+            c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        for (r, d) in zip(routers, domains):
+            self.drv.create_router_on_eos(r, d, self.drv._servers[0])
+
+            cmds = ['enable', 'configure',
+                    'vrf instance %s' % r,
+                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit',
+                    'ip routing vrf %s' % r, 'exit']
+
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
+
+    def test_create_router_on_eos_v1_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouterV1-%s' % n for n in range(max_vrfs)]
+        domains = ['10%s' % n for n in range(max_vrfs)]
+        with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
+            c.return_value = False
+            self.drv._update_vrf_commands()
+            c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        for (r, d) in zip(routers, domains):
+            self.drv.create_router_on_eos(r, d, self.drv._servers[0])
+
+            cmds = ['enable', 'configure',
+                    'vrf definition %s' % r,
+                    'rd %(rd)s:%(rd)s' % {'rd': d}, 'exit',
+                    'ip routing vrf %s' % r, 'exit']
+
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
+
+    def test_delete_router_from_eos_v1_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouter-%s' % n for n in range(max_vrfs)]
+
+        with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
+            c.return_value = False
+            self.drv._update_vrf_commands()
+            c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        for r in routers:
+            self.drv.delete_router_from_eos(r, self.drv._servers[0])
+            cmds = ['enable', 'configure', 'no vrf definition %s' % r, 'exit']
+
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
+
+    def test_delete_router_from_eos_v2_syntax(self):
+        max_vrfs = 5
+        routers = ['testRouter-%s' % n for n in range(max_vrfs)]
+
+        with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
+            c.return_value = True
+            self.drv._update_vrf_commands()
+            c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        for r in routers:
+            self.drv.delete_router_from_eos(r, self.drv._servers[0])
+            cmds = ['enable', 'configure', 'no vrf instance %s' % r, 'exit']
+
+            self.drv._servers[0].execute.assert_called_with(cmds,
+                                                            keep_alive=True)
+
+    def test_add_interface_to_router_on_eos_v1(self):
+        router_name = 'test-router-1'
+        segment_id = '123'
+        router_ip = '10.10.10.10'
+        mask = '255.255.255.0'
+        fixed_ip = '10.10.10.15'
+
+        with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
+            c.return_value = False
+            self.drv._update_vrf_commands()
+            self.drv._select_dicts(4)
+            c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
+                                         router_ip, mask,
+                                         self.drv._servers[0])
+        cmds = ['enable', 'configure',
+                'vlan %s' % segment_id, 'exit',
+                'interface vlan %s' % segment_id,
+                'vrf forwarding %s' % router_name,
+                'ip address %s/%s' % (fixed_ip, mask),
+                'exit']
+
+        self.drv._servers[0].execute.assert_called_once_with(cmds,
+                                                             keep_alive=True)
+
+    def test_add_interface_to_router_on_eos_v2(self):
+        router_name = 'test-router-1'
+        segment_id = '123'
+        router_ip = '10.10.10.10'
+        mask = '255.255.255.0'
+        fixed_ip = '10.10.10.15'
+
+        with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
+            c.return_value = True
+            self.drv._update_vrf_commands()
+            self.drv._select_dicts(4)
+            c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
+
+        self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
+                                         router_ip, mask,
+                                         self.drv._servers[0])
+        cmds = ['enable', 'configure',
+                'vlan %s' % segment_id, 'exit',
+                'interface vlan %s' % segment_id,
+                'vrf %s' % router_name,
+                'ip address %s/%s' % (fixed_ip, mask),
+                'exit']
 
         self.drv._servers[0].execute.assert_called_once_with(cmds,
                                                              keep_alive=True)
@@ -304,17 +466,17 @@ class AristaL3DriverTestCasesMlagConfig(base.BaseTestCase):
         router_name = 'test-router-1'
         segment_id = '123'
         router_ip = '10.10.10.10'
-        gw_ip = '10.10.10.1'
         mask = '255.255.255.0'
+        fixed_ip = '10.10.10.15'
 
         for s in self.drv._servers:
-            self.drv.add_interface_to_router(segment_id, router_name, gw_ip,
+            self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
                                              router_ip, mask, s)
             cmds = ['enable', 'configure', 'ip routing',
                     'vlan %s' % segment_id, 'exit',
                     'interface vlan %s' % segment_id,
                     'ip address %s' % router_ip,
-                    'ip virtual-router address %s' % gw_ip, 'exit']
+                    'ip virtual-router address %s' % fixed_ip, 'exit']
 
             s.execute.assert_called_once_with(cmds, keep_alive=True)
 
@@ -364,6 +526,7 @@ class AristaL3DriverTestCasesMlagVRFConfig(base.BaseTestCase):
                         'vrf instance %s' % r,
                         'rd %(rd)s:%(rd)s' % {'rd': d},
                         'exit',
+                        'ip routing vrf %s' % r,
                         'ip virtual-router mac-address %s' % router_mac,
                         'exit']
                 s.execute.assert_called_with(cmds, keep_alive=True)
@@ -383,8 +546,8 @@ class AristaL3DriverTestCasesMlagVRFConfig(base.BaseTestCase):
     def test_add_interface_to_router_on_eos_v1(self):
         router_name = 'test-router-1'
         segment_id = '123'
+        fixed_ip = '10.10.10.15'
         router_ip = '10.10.10.10'
-        gw_ip = '10.10.10.1'
         mask = '255.255.255.0'
 
         with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
@@ -394,15 +557,14 @@ class AristaL3DriverTestCasesMlagVRFConfig(base.BaseTestCase):
             c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
 
         for s in self.drv._servers:
-            self.drv.add_interface_to_router(segment_id, router_name, gw_ip,
+            self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
                                              router_ip, mask, s)
             cmds = ['enable', 'configure',
-                    'ip routing vrf %s' % router_name,
                     'vlan %s' % segment_id, 'exit',
                     'interface vlan %s' % segment_id,
                     'vrf forwarding %s' % router_name,
                     'ip address %s' % router_ip,
-                    'ip virtual-router address %s' % gw_ip,
+                    'ip virtual-router address %s' % fixed_ip,
                     'exit']
 
             s.execute.assert_called_once_with(cmds, keep_alive=True)
@@ -411,8 +573,8 @@ class AristaL3DriverTestCasesMlagVRFConfig(base.BaseTestCase):
         router_name = 'test-router-1'
         segment_id = '123'
         router_ip = '10.10.10.10'
-        gw_ip = '10.10.10.1'
         mask = '255.255.255.0'
+        fixed_ip = '10.10.10.15'
 
         with mock.patch.object(self.drv, '_check_vrf_syntax_v2_support') as c:
             c.return_value = True
@@ -421,15 +583,14 @@ class AristaL3DriverTestCasesMlagVRFConfig(base.BaseTestCase):
             c.assert_called_once_with(self.drv._servers[0], keep_alive=True)
 
         for s in self.drv._servers:
-            self.drv.add_interface_to_router(segment_id, router_name, gw_ip,
+            self.drv.add_interface_to_router(segment_id, router_name, fixed_ip,
                                              router_ip, mask, s)
             cmds = ['enable', 'configure',
-                    'ip routing vrf %s' % router_name,
                     'vlan %s' % segment_id, 'exit',
                     'interface vlan %s' % segment_id,
                     'vrf %s' % router_name,
                     'ip address %s' % router_ip,
-                    'ip virtual-router address %s' % gw_ip,
+                    'ip virtual-router address %s' % fixed_ip,
                     'exit']
 
             s.execute.assert_called_once_with(cmds, keep_alive=True)
@@ -467,6 +628,7 @@ class AristaL3DriverTestCases_v4(base.BaseTestCase):
     def test_add_v4_interface_to_router(self):
         gateway_ip = '10.10.10.1'
         cidrs = ['10.10.10.0/24', '10.11.11.0/24']
+        fixed_id = '10.10.10.15'
 
         # Add couple of IPv4 subnets to router
         for cidr in cidrs:
@@ -476,13 +638,15 @@ class AristaL3DriverTestCases_v4(base.BaseTestCase):
                       'seg_id': '123',
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
-                      'ip_version': 4}
+                      'ip_version': 4,
+                      'fixed_ip': fixed_id}
 
             self.assertFalse(self.drv.add_router_interface(None, router))
 
     def test_delete_v4_interface_from_router(self):
         gateway_ip = '10.10.10.1'
         cidrs = ['10.10.10.0/24', '10.11.11.0/24']
+        fixed_ip = '10.10.10.15'
 
         # remove couple of IPv4 subnets from router
         for cidr in cidrs:
@@ -492,7 +656,8 @@ class AristaL3DriverTestCases_v4(base.BaseTestCase):
                       'seg_id': '123',
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
-                      'ip_version': 4}
+                      'ip_version': 4,
+                      'fixed_id': fixed_ip}
 
             self.assertFalse(self.drv.remove_router_interface(None, router))
 
@@ -517,6 +682,7 @@ class AristaL3DriverTestCases_v6(base.BaseTestCase):
     def test_add_v6_interface_to_router(self):
         gateway_ip = '3FFE::1'
         cidrs = ['3FFE::/16', '2001::/16']
+        fixed_ip = '3FFE::5'
 
         # Add couple of IPv6 subnets to router
         for cidr in cidrs:
@@ -526,13 +692,15 @@ class AristaL3DriverTestCases_v6(base.BaseTestCase):
                       'seg_id': '123',
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
-                      'ip_version': 6}
+                      'ip_version': 6,
+                      'fixed_ip': fixed_ip}
 
             self.assertFalse(self.drv.add_router_interface(None, router))
 
     def test_delete_v6_interface_from_router(self):
         gateway_ip = '3FFE::1'
         cidrs = ['3FFE::/16', '2001::/16']
+        fixed_ip = '3FFE::5'
 
         # remove couple of IPv6 subnets from router
         for cidr in cidrs:
@@ -542,7 +710,8 @@ class AristaL3DriverTestCases_v6(base.BaseTestCase):
                       'seg_id': '123',
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
-                      'ip_version': 6}
+                      'ip_version': 6,
+                      'fixed_ip': fixed_ip}
 
             self.assertFalse(self.drv.remove_router_interface(None, router))
 
@@ -568,6 +737,7 @@ class AristaL3DriverTestCases_MLAG_v6(base.BaseTestCase):
     def test_add_v6_interface_to_router(self):
         gateway_ip = '3FFE::1'
         cidrs = ['3FFE::/16', '2001::/16']
+        fixed_ip = '3FFE::5'
 
         # Add couple of IPv6 subnets to router
         for cidr in cidrs:
@@ -577,7 +747,8 @@ class AristaL3DriverTestCases_MLAG_v6(base.BaseTestCase):
                       'seg_id': '123',
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
-                      'ip_version': 6}
+                      'ip_version': 6,
+                      'fixed_ip': fixed_ip}
 
             self.assertFalse(self.drv.add_router_interface(None, router))
 
@@ -647,6 +818,7 @@ class AristaL3DriverTestCasesMlag_one_switch_failed(base.BaseTestCase):
         router['ip_version'] = 4
         router['cidr'] = '10.10.10.0/24'
         router['gip'] = '10.10.10.1'
+        router['fixed_ip'] = '10.10.10.15'
 
         # Make one of the switches throw an exception - i.e. fail
         self.drv._servers[1].execute = mock.Mock(side_effect=Exception)
