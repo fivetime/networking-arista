@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_065a561d",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-19T00:35:12Z",
+      "side": 1,
+      "message": "get_subnet_gateway_ip_v4()",
+      "range": {
+        "startLine": 529,
+        "startChar": 4,
+        "endLine": 529,
+        "endChar": 40
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_c6dbde1d",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-19T00:35:12Z",
+      "side": 1,
+      "message": "We need to only get the external gateway port\u0027s subnet",
+      "range": {
+        "startLine": 538,
+        "startChar": 20,
+        "endLine": 538,
+        "endChar": 25
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_86264667",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-19T00:35:12Z",
+      "side": 1,
+      "message": "add \".first()\" here to actually run the query - we don\u0027t want to have to db session open after returning from this function",
+      "range": {
+        "startLine": 544,
+        "startChar": 56,
+        "endLine": 544,
+        "endChar": 57
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_466a8e82",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-19T00:35:12Z",
+      "side": 1,
+      "message": "get_network_routers",
+      "range": {
+        "startLine": 550,
+        "startChar": 4,
+        "endLine": 550,
+        "endChar": 41
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_a6d82224",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-19T00:35:12Z",
+      "side": 1,
+      "message": "We need to only get the external gateway port\u0027s subnet",
+      "range": {
+        "startLine": 558,
+        "startChar": 20,
+        "endLine": 558,
+        "endChar": 25
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_4674ce37",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-19T00:35:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t this directly return the gateway ip?",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_86b086de",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-19T00:35:12Z",
+      "side": 1,
+      "message": "When do we expect gip to be None? Would it make more sense to simply not do anything if gip is None?",
+      "range": {
+        "startLine": 469,
+        "startChar": 7,
+        "endLine": 469,
+        "endChar": 27
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
