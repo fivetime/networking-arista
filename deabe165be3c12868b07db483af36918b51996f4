@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_46f04e93",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-24T19:29:00Z",
+      "side": 1,
+      "message": "To generate the VRF that we use to add the default router we need the info from router_model.",
+      "parentUuid": "3fa7e38b_c6dbde1d",
+      "range": {
+        "startLine": 538,
+        "startChar": 20,
+        "endLine": 538,
+        "endChar": 25
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_86264667",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 2
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_26f51285",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-24T19:29:00Z",
+      "side": 1,
+      "message": "To generate the VRF that we use to add the default router we need the info from router_model.",
+      "parentUuid": "3fa7e38b_a6d82224",
+      "range": {
+        "startLine": 558,
+        "startChar": 20,
+        "endLine": 558,
+        "endChar": 25
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_4674ce37",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 2
@@ -151,6 +199,30 @@
       "writtenOn": "2019-12-19T00:35:12Z",
       "side": 1,
       "message": "When do we expect gip to be None? Would it make more sense to simply not do anything if gip is None?",
+      "range": {
+        "startLine": 469,
+        "startChar": 7,
+        "endLine": 469,
+        "endChar": 27
+      },
+      "revId": "deabe165be3c12868b07db483af36918b51996f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_4fb4ccf1",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-24T19:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa7e38b_86b086de",
       "range": {
         "startLine": 469,
         "startChar": 7,
