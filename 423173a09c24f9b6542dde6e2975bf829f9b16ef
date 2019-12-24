@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_9d309e57",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-24T19:29:00Z",
+      "side": 1,
+      "message": "Yes. When you add a subnet to a router you can specify in openstack the address of the SVI, which is sent as fixed_ip. Also for the external default gateway we need to have the IP of the gateway different then the SVI address.\nBased on neutron my understanding(I may be wrong) is that this is the purpose of the fixed_ip to be used as SVI address",
+      "parentUuid": "3fa7e38b_5d46a624",
+      "range": {
+        "startLine": 544,
+        "startChar": 25,
+        "endLine": 544,
+        "endChar": 55
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_9d55fec4",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 3
@@ -163,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_bdfeba67",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-24T19:29:00Z",
+      "side": 1,
+      "message": "Here router_info is valid only when we have an external default gateway configured for the interface. The rest of the logic should remain the same when we delete SVI. I want to make sure I update it correctly",
+      "parentUuid": "3fa7e38b_3d6e4a64",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_1d734e50",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 3
@@ -174,6 +222,30 @@
       "writtenOn": "2019-12-24T18:20:02Z",
       "side": 1,
       "message": "Why are we adding an SVI in response to a subnet update?",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 55
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_dd01366f",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-24T19:29:00Z",
+      "side": 1,
+      "message": "We want to make sure it is always the correct SVI created, so I\u0027m recreating with proper IP address/gateway if needed",
+      "parentUuid": "3fa7e38b_1d734e50",
       "range": {
         "startLine": 179,
         "startChar": 12,
@@ -266,6 +338,30 @@
       "writtenOn": "2019-12-24T18:20:02Z",
       "side": 1,
       "message": "Why are we deleting an SVI in response to a router update?",
+      "range": {
+        "startLine": 478,
+        "startChar": 12,
+        "endLine": 479,
+        "endChar": 61
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_3deaca9f",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2019-12-24T19:29:00Z",
+      "side": 1,
+      "message": "If you remove the external_gateway_info, OpenStack will delete the port so we delete the SVI if this is set to none with update router (I\u0027ve tested this scenario)",
+      "parentUuid": "3fa7e38b_dd8a9611",
       "range": {
         "startLine": 478,
         "startChar": 12,
