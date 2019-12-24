@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_dd5b76f6",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "Can you update /etc/ml2_conf_arista.ini with this setting as well?",
+      "range": {
+        "startLine": 168,
+        "startChar": 17,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_9d3c1e93",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "nit: ipv4 for consistency with the function below",
+      "range": {
+        "startLine": 529,
+        "startChar": 23,
+        "endLine": 529,
+        "endChar": 28
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_fd5e72e6",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "nit: Typically styled as IPv4",
+      "range": {
+        "startLine": 530,
+        "startChar": 19,
+        "endLine": 530,
+        "endChar": 23
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_5d46a624",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "Why did you move to using fixed IP? Did you find something while testing?",
+      "range": {
+        "startLine": 544,
+        "startChar": 25,
+        "endLine": 544,
+        "endChar": 55
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_9d55fec4",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "nit: IPv4",
+      "range": {
+        "startLine": 554,
+        "startChar": 35,
+        "endLine": 554,
+        "endChar": 39
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_1d502ed5",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "nit: Typically styled as IPv6",
+      "range": {
+        "startLine": 171,
+        "startChar": 22,
+        "endLine": 171,
+        "endChar": 26
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_3d6e4a64",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "Isn\u0027t there the possibility of stale data that needs to be cleaned up?",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_1d734e50",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "Why are we adding an SVI in response to a subnet update?",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 55
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_1d690e8b",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "IPv6",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_3df96ac4",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "IPv4/IPv6",
+      "range": {
+        "startLine": 368,
+        "startChar": 54,
+        "endLine": 368,
+        "endChar": 63
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_9d23be58",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the logic here be if orig_ext_gateway !\u003d new_ext_gateway? Or does neutron call update_router twice? (once for delete, then again for the recreate)",
+      "range": {
+        "startLine": 468,
+        "startChar": 8,
+        "endLine": 468,
+        "endChar": 31
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_dd8a9611",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "Why are we deleting an SVI in response to a router update?",
+      "range": {
+        "startLine": 478,
+        "startChar": 12,
+        "endLine": 479,
+        "endChar": 61
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_9dd89e52",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "nit: paired",
+      "range": {
+        "startLine": 498,
+        "startChar": 25,
+        "endLine": 498,
+        "endChar": 30
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_3de72a12",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "The code will never hit this clause if MLAG is configured because you\u0027re setting mlag_peer_failed to False in each loop iteration",
+      "range": {
+        "startLine": 500,
+        "startChar": 16,
+        "endLine": 500,
+        "endChar": 21
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_5dcb0672",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "Delete this line (see above)",
+      "range": {
+        "startLine": 522,
+        "startChar": 16,
+        "endLine": 522,
+        "endChar": 40
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_5d90e64f",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "paired",
+      "range": {
+        "startLine": 526,
+        "startChar": 25,
+        "endLine": 526,
+        "endChar": 30
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_3dc08a4a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2019-12-24T18:20:02Z",
+      "side": 1,
+      "message": "IPv6",
+      "range": {
+        "startLine": 550,
+        "startChar": 47,
+        "endLine": 550,
+        "endChar": 51
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
