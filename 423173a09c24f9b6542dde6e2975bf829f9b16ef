@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_3bec08bb",
+        "filename": "networking_arista/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "Also,  \u0027vrf_default_route\u0027 needs update in devstack/plugin.sh, like other parameters to l3_arista section.",
+      "parentUuid": "3fa7e38b_dd5b76f6",
+      "range": {
+        "startLine": 168,
+        "startChar": 17,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_9d3c1e93",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 3
@@ -41,6 +65,29 @@
         "startChar": 23,
         "endLine": 529,
         "endChar": 28
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_5be9c4a8",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "subnet_id is not being used in this method and it seems it is missing to be included when filtering the result.",
+      "range": {
+        "startLine": 529,
+        "startChar": 29,
+        "endLine": 529,
+        "endChar": 38
       },
       "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -118,6 +165,29 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_1b2d8cfc",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "Can all the conditions be added in one filter call, instead of calling filter multiple times?",
+      "range": {
+        "startLine": 545,
+        "startChar": 18,
+        "endLine": 549,
+        "endChar": 55
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_9d55fec4",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 3
@@ -134,6 +204,52 @@
         "startChar": 35,
         "endLine": 554,
         "endChar": 39
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_fb27501d",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 569,
+        "startChar": 18,
+        "endLine": 574,
+        "endChar": 64
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_bb2d58fd",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "Is this condition still needed? since the subscribe is called with same condition.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 18
       },
       "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -258,6 +374,29 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_7b24c00e",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 18
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_1d690e8b",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 3
@@ -281,6 +420,23 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_db32945d",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "nit: description for ip_version needs to be removed as it does not exist and instead a description for fixed_ip needs to be added.",
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_3df96ac4",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 3
@@ -297,6 +453,52 @@
         "startChar": 54,
         "endLine": 368,
         "endChar": 63
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_7b3b6038",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "Is str(fixed_ip) is needed, since fixed_ip is already string?",
+      "range": {
+        "startLine": 380,
+        "startChar": 21,
+        "endLine": 380,
+        "endChar": 34
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_3b4168a8",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "The router is accessed in here, so this block should be under the \u0027if router:\u0027 block.",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 65
       },
       "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -374,6 +576,29 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_fb10b0ad",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "The order of parameters is not matched with _setup_switch_default_gateway. It should be router_name, gip, s.",
+      "range": {
+        "startLine": 495,
+        "startChar": 50,
+        "endLine": 495,
+        "endChar": 71
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_9dd89e52",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 3
@@ -413,6 +638,52 @@
         "startChar": 16,
         "endLine": 500,
         "endChar": 21
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_1b16eca8",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "How does gip ever set to be None?",
+      "range": {
+        "startLine": 508,
+        "startChar": 11,
+        "endLine": 508,
+        "endChar": 27
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_bb06b873",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "For remove, it seems only router_name is needed. gip should be removed.",
+      "range": {
+        "startLine": 513,
+        "startChar": 16,
+        "endLine": 513,
+        "endChar": 55
       },
       "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -482,6 +753,46 @@
         "startChar": 47,
         "endLine": 550,
         "endChar": 51
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_db0b7479",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "Don’t we need the same condition that was added to add_router_interface in L#547…#551, in here?",
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_5b3ea426",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2019-12-29T05:04:13Z",
+      "side": 1,
+      "message": "Since this file is modified, can this message be corrected? it is not ‘… add…’ instead it should be remove.",
+      "range": {
+        "startLine": 613,
+        "startChar": 34,
+        "endLine": 613,
+        "endChar": 67
       },
       "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
