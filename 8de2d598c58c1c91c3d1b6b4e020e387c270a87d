@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_a19670ee",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-03T21:13:40Z",
+      "side": 1,
+      "message": "nit: move this to line 197 to avoid this call for IPv6",
+      "range": {
+        "startLine": 192,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 38
+      },
+      "revId": "8de2d598c58c1c91c3d1b6b4e020e387c270a87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_41977ceb",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-03T21:13:40Z",
+      "side": 1,
+      "message": "Add fixed_ip",
+      "range": {
+        "startLine": 364,
+        "startChar": 15,
+        "endLine": 364,
+        "endChar": 18
+      },
+      "revId": "8de2d598c58c1c91c3d1b6b4e020e387c270a87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_619cf80c",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-03T21:13:40Z",
+      "side": 1,
+      "message": "Delete this",
+      "range": {
+        "startLine": 367,
+        "startChar": 8,
+        "endLine": 367,
+        "endChar": 73
+      },
+      "revId": "8de2d598c58c1c91c3d1b6b4e020e387c270a87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_616ab8ec",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-03T21:13:40Z",
+      "side": 1,
+      "message": "Update this comment",
+      "range": {
+        "startLine": 376,
+        "startChar": 58,
+        "endLine": 376,
+        "endChar": 76
+      },
+      "revId": "8de2d598c58c1c91c3d1b6b4e020e387c270a87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_217040da",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-03T21:13:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use fixed_ip here?",
+      "range": {
+        "startLine": 383,
+        "startChar": 37,
+        "endLine": 383,
+        "endChar": 40
+      },
+      "revId": "8de2d598c58c1c91c3d1b6b4e020e387c270a87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_e17548ca",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-03T21:13:40Z",
+      "side": 1,
+      "message": "nit: Just delete this",
+      "range": {
+        "startLine": 461,
+        "startChar": 8,
+        "endLine": 461,
+        "endChar": 63
+      },
+      "revId": "8de2d598c58c1c91c3d1b6b4e020e387c270a87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_8c728baf",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-03T21:13:40Z",
+      "side": 1,
+      "message": "These are still out of order wrt to the args in _setup_switch_default_gateway",
+      "range": {
+        "startLine": 494,
+        "startChar": 51,
+        "endLine": 494,
+        "endChar": 70
+      },
+      "revId": "8de2d598c58c1c91c3d1b6b4e020e387c270a87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
