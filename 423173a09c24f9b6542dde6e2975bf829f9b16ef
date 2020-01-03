@@ -188,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_7185bfad",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-01-03T02:54:31Z",
+      "side": 1,
+      "message": "I\u0027m trying to add this to a single filter. Is there an advantage? From what I was searching online seems that it generates the same code in both forms.",
+      "parentUuid": "3fa7e38b_1b2d8cfc",
+      "range": {
+        "startLine": 545,
+        "startChar": 18,
+        "endLine": 549,
+        "endChar": 55
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_9d55fec4",
         "filename": "networking_arista/common/db_lib.py",
         "patchSetId": 3
@@ -471,6 +495,30 @@
       "writtenOn": "2019-12-29T05:04:13Z",
       "side": 1,
       "message": "Is str(fixed_ip) is needed, since fixed_ip is already string?",
+      "range": {
+        "startLine": 380,
+        "startChar": 21,
+        "endLine": 380,
+        "endChar": 34
+      },
+      "revId": "423173a09c24f9b6542dde6e2975bf829f9b16ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_e138ef3b",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-01-03T02:54:31Z",
+      "side": 1,
+      "message": "I\u0027ve added this to fix this error:\n b\u0027    None, subnet_mask, s)\u0027\n b\u0027  File \"/home/aiorga/openstack/temp/networking-arista/networking_arista/l3Plugin/arist\n3_driver.py\", line 379, in add_interface_to_router\u0027\n b\"    ip \u003d fixed_ip + \u0027/\u0027 + mask\"\n b\u0027TypeError: can only concatenate list (not \"str\") to list\u0027",
+      "parentUuid": "3fa7e38b_7b3b6038",
       "range": {
         "startLine": 380,
         "startChar": 21,
