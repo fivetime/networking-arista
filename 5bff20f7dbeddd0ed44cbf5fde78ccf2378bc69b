@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_ffc4fc42",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2020-01-05T19:13:40Z",
+      "side": 1,
+      "message": "What is the reason to set ip_version to 4?",
+      "range": {
+        "startLine": 480,
+        "startChar": 12,
+        "endLine": 480,
+        "endChar": 40
+      },
+      "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_9fd2a8fd",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2020-01-05T19:13:40Z",
+      "side": 1,
+      "message": "typo: paired ( looks like other places in the file has this typo, such as L#427, 454 and 525)",
+      "range": {
+        "startLine": 501,
+        "startChar": 25,
+        "endLine": 501,
+        "endChar": 30
+      },
+      "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
