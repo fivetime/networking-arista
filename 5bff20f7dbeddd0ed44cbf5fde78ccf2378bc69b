@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_7ff1ec69",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-01-06T10:37:19Z",
+      "side": 1,
+      "message": "We only support this on IPV4 for now",
+      "parentUuid": "3fa7e38b_3fce142c",
+      "range": {
+        "startLine": 480,
+        "startChar": 12,
+        "endLine": 480,
+        "endChar": 40
+      },
+      "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_9fd2a8fd",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 6
