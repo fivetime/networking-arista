@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_446a1fec",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "result \u003d {\n   k:db_result[i]\n   for i,k in enumerate(\n       (\u0027name\u0027, \u0027id\u0027, \u0027gip\u0027, \u0027cidr\u0027, \u0027ip_version\u0027, \u0027network_id\u0027, \u0027fixed_ip\u0027 )\n  )}",
+      "revId": "dade28b3ba661ba31d664b1a36d7d2ef45f0dde4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_e4c78b45",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "L28-31 imports should be in same import stanza as neutron_lib, oslo_*.",
+      "revId": "dade28b3ba661ba31d664b1a36d7d2ef45f0dde4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_0438a738",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "Suggest using list comprehension here:\n\ncmds \u003d [\n    c.format(router_name, gip)\n    for c in additional_cmds_for_default_route[\u0027add\u0027]\n]",
+      "revId": "dade28b3ba661ba31d664b1a36d7d2ef45f0dde4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_a41993d2",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "Same as above. Consider list comp here too.",
+      "revId": "dade28b3ba661ba31d664b1a36d7d2ef45f0dde4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
