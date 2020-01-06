@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_421f7759",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2020-01-06T00:28:26Z",
+      "side": 1,
+      "message": "I believe you need to add the following statement before calling remove_router_interface:\nrouter_info[\u0027ip_version\u0027] \u003d subnet[\u0027ip_version\u0027]",
+      "revId": "453fb60ed5f8828ca21717e0f97f3d09ebd97776",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
