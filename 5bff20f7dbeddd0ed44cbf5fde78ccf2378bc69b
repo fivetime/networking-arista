@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "3fa7e38b_a9264ecb",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "L28-31 Should be in the same import stanza as neuton_lib/oslo_*",
+      "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_8485775b",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "Not  a blocker, but can use simplified check here:\n\nif ext_gateway:",
+      "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_ffc4fc42",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 6
@@ -90,6 +124,40 @@
         "endLine": 501,
         "endChar": 30
       },
+      "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_a46f535f",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "cmds \u003d [\n     c.format( router_name, gip)\n     for c in additional_cmds_for_default_route[\u0027add\u0027]\n]",
+      "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_e49eab53",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-06T15:12:00Z",
+      "side": 1,
+      "message": "suggest list comprehension here too:",
       "revId": "5bff20f7dbeddd0ed44cbf5fde78ccf2378bc69b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
