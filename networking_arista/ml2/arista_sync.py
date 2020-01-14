@@ -132,7 +132,7 @@ class AristaSyncWorker(worker.BaseWorker):
         resource_class = self.get_resource_class(resource.resource_type)
         resource_class.update_neutron_resource(resource.id, resource.action)
         for resource_type, resource_id in resource.related_resources:
-            LOG.info("%(pid)s %(action)s requisite %(rtype) with id %(id)s",
+            LOG.info("%(pid)s %(action)s requisite %(rtype)s with id %(id)s",
                      {'action': resource.action,
                       'rtype': resource_type,
                       'id': resource_id,
