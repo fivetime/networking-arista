@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_18178056",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-27T22:18:16Z",
+      "side": 1,
+      "message": "Remove this. It\u0027s now covered by the encompassing try/except in synchronize()",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 20
+      },
+      "revId": "722b75581e1d7517fe02db63213cde86e8ce0180",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
