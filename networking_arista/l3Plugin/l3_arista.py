@@ -13,6 +13,7 @@
 #    under the License.
 
 import copy
+import traceback
 
 from neutron_lib.agent import topics
 from neutron_lib import constants as n_const
@@ -113,20 +114,28 @@ class AristaL3SyncWorker(worker.BaseWorker):
         Uses idempotent properties of EOS configuration, which means
         same commands can be repeated.
         """
-        # Update vrf creation command support if needed
-        self.driver._update_vrf_commands()
-
         LOG.info(_LI('Syncing Neutron Router DB <-> EOS'))
-        routers, router_interfaces = self.get_routers_and_interfaces()
-        expected_vrfs = set()
-        if self._use_vrf:
-            expected_vrfs.update(self.driver._arista_router_name(
-                r['id'], r['name']) for r in routers)
-        expected_vlans = set(r['seg_id'] for r in router_interfaces)
-        if self._enable_cleanup:
-            self.do_cleanup(expected_vrfs, expected_vlans)
-        self.create_routers(routers)
-        self.create_router_interfaces(router_interfaces)
+        # Update vrf creation command support if needed
+        try:
+            self.driver._update_vrf_commands()
+
+            routers, router_interfaces = self.get_routers_and_interfaces()
+            expected_vrfs = set()
+            if self._use_vrf:
+                expected_vrfs.update(self.driver._arista_router_name(
+                    r['id'], r['name']) for r in routers)
+            expected_vlans = set(r['seg_id'] for r in router_interfaces)
+            if self._enable_cleanup:
+                LOG.info(_LI('Syncing Neutron Router DB ... doing cleanup'))
+                self.do_cleanup(expected_vrfs, expected_vlans)
+            LOG.info(_LI('Syncing Neutron Router DB .. creating routers'))
+            self.create_routers(routers)
+            LOG.info(_LI('Syncing Neutron Router DB ... creating router interfaces'))
+            self.create_router_interfaces(router_interfaces)
+            LOG.info(_LI('Syncing Neutron Router DB finished'))
+        except Exception:
+            exc_str = traceback.format_exc()
+            LOG.error(_LE("Error during synchronize processing %s"), exc_str)
 
     def get_vrfs(self, server):
         ret = self.driver._run_eos_cmds(['show vrf'], server)
@@ -173,7 +182,11 @@ class AristaL3SyncWorker(worker.BaseWorker):
                                     for c in self.driver.routerDict['delete']
                                     for vrf in vrfs_to_delete])
             if delete_cmds:
-                self.driver._run_config_cmds(delete_cmds, server)
+                try:
+                    self.driver._run_config_cmds(delete_cmds, server)
+                except Exception:
+                    LOG.error(_LE("Error during cleanup"))
+
 
     def create_routers(self, routers):
         for r in routers:
