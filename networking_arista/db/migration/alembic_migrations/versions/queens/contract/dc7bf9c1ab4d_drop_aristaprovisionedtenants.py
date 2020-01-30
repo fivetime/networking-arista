@@ -12,6 +12,7 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 #
+from alembic import op
 
 """Drop AristaProvisionedTenants
 
@@ -26,8 +27,6 @@ revision = 'dc7bf9c1ab4d'
 down_revision = '47036dc8697a'
 branch_labels = None
 depends_on = None
-
-from alembic import op
 
 
 def upgrade():

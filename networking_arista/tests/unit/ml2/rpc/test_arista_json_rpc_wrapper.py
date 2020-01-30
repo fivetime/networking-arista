@@ -73,7 +73,8 @@ class TestAristaJSONRPCWrapper(testlib_api.SqlTestCase):
         if unordered_dict_list:
             wrapper = functools.partial(_UnorderedDictList, sort_key='id')
         else:
-            wrapper = lambda x: x
+            def wrapper(x):
+                return x
 
         expected_calls = [
             mock.call(c[0], c[1], *(wrapper(d) for d in c[2:])) for c in calls
