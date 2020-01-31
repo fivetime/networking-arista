@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_8a6e7dc9",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-01-31T02:13:06Z",
+      "side": 1,
+      "message": "You\u0027re missing \u0027if self._use_vrf:\u0027 here",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 46
+      },
+      "revId": "1f3c44a3f25c81d5170256dd2df848a6b2687e68",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
