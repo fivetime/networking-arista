@@ -58,6 +58,9 @@ function configure_arista() {
     if [ -n "${ARISTA_USE_VRF+x}" ]; then
         iniset $ARISTA_ML2_CONF_FILE l3_arista use_vrf $ARISTA_USE_VRF
     fi
+    if [ -n "${ARISTA_ENABLE_CLEANUP+x}" ]; then
+        iniset $ARISTA_ML2_CONF_FILE l3_arista enable_cleanup $ARISTA_ENABLE_CLEANUP
+    fi
     if [ -n "${ARISTA_VRF_DEFAULT_ROUTE+x}" ]; then
         iniset $ARISTA_ML2_CONF_FILE l3_arista vrf_default_route $ARISTA_VRF_DEFAULT_ROUTE
     fi
