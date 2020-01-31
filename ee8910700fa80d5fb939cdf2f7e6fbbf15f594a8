@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_71ae8da2",
+        "filename": "lower-constraints.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-01-31T15:14:33Z",
+      "side": 1,
+      "message": "Neutron stable/train has the lower constraint pinned at 0.9.1. \u003e1.0.0 is not compatible with Train and python2.",
+      "revId": "ee8910700fa80d5fb939cdf2f7e6fbbf15f594a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
