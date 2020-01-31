@@ -178,7 +178,7 @@ class AristaL3Driver(object):
                                                    router_info['name'])
             self._delete_default_gateway(router_name)
             self.add_router_interface(ctx, router_info)
-            self._setup_default_gateway(ctx, router_info)
+            self._setup_default_gateway(router_info)
 
     def update_network(self, resource, event, trigger, **kwargs):
         network_info = kwargs['network']
