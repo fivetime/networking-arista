@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_516c586a",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2020-02-06T21:00:27Z",
+      "side": 1,
+      "message": "Do we need to call _update_vrf_commands in this method?\nIsn\u0027t the call to _update_vrf_commands in __init__ enough to know what version of vrf command eos supports?",
+      "revId": "ad49dcff4a854f4daeb9fe0312021a7dd0cf3db7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
