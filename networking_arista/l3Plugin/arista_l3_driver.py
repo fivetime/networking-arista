@@ -155,7 +155,8 @@ class AristaL3Driver(object):
         cmds = ['vrf instance _tmp_openstack_vrf',
                 'no vrf instance _tmp_openstack_vrf']
         try:
-            self._run_openstack_l3_cmds(cmds, host, log_exception=False)
+            self._run_openstack_l3_cmds(cmds, host, log_exception=False,
+                                        update_vrf_commands=False)
         except Exception:
             return False
 
@@ -419,7 +420,8 @@ class AristaL3Driver(object):
                         LOG.exception(msg)
                         raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
-    def _run_openstack_l3_cmds(self, commands, server, log_exception=True):
+    def _run_openstack_l3_cmds(self, commands, server, log_exception=True,
+                               update_vrf_commands=True):
         """Execute/sends a CAPI (Command API) command to EOS.
 
         In this method, list of commands is appended with prefix and
@@ -446,14 +448,11 @@ class AristaL3Driver(object):
                    {'cmd': full_command, 'host': server})
             if log_exception:
                 LOG.exception(msg)
-                # log_exception=Flase is used only in
-                # _check_vrf_instance_support so in that case we don't want to
-                # call again _update_vrf_commands to go into a loop
-                if self._use_vrf:
-                    # For now we assume that the only command that raises this
-                    # exception is vrf instance/definition and we need to
-                    # update the current support
-                    self._update_vrf_commands()
+            if self._use_vrf and update_vrf_commands:
+                # For now we assume that the only command that raises this
+                # exception is vrf instance/definition and we need to update
+                # the current support
+                self._update_vrf_commands()
             raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
     def _arista_router_name(self, tenant_id, name):
