@@ -147,8 +147,9 @@ class AristaL3Driver(object):
         cmds = ['vrf instance _tmp_openstack_vrf',
                 'no vrf instance _tmp_openstack_vrf']
         try:
-            self._run_config_cmds(cmds, host, log_exception=False,
-                                  keep_alive=keep_alive)
+            self._run_openstack_l3_cmds(cmds, host, log_exception=False,
+                                        keep_alive=keep_alive,
+                                        update_vrf_commands=False)
         except arista_exc.AristaServicePluginInvalidCommand:
             msg = _('Switch does not support vrf instance command')
             LOG.info(msg)
@@ -420,7 +421,7 @@ class AristaL3Driver(object):
                         raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
     def _run_openstack_l3_cmds(self, commands, server, log_exception=True,
-                               keep_alive=True):
+                               keep_alive=True, update_vrf_commands=True):
         """Execute/sends a CAPI (Command API) command to EOS.
 
         In this method, list of commands is appended with prefix and
@@ -446,7 +447,7 @@ class AristaL3Driver(object):
                      'work on next retry.'))
             if log_exception:
                 LOG.exception(msg)
-            if self._use_vrf:
+            if self._use_vrf and update_vrf_commands:
                 # For now we assume that the only command that raises this
                 # exception is vrf instance/definition and we need to update
                 # the current support
