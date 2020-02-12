@@ -315,7 +315,7 @@ class AristaDriver(driver_api.MechanismDriver):
                       "found", {'port': port_id})
             return False
 
-        with lockutils.lock(physnet):
+        with lockutils.lock(physnet, external=True):
             context.allocate_dynamic_segment(
                 {'network_id': context.network.current['id'],
                  'network_type': n_const.TYPE_VLAN,
