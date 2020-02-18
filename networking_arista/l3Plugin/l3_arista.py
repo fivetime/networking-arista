@@ -115,11 +115,7 @@ class AristaL3SyncWorker(worker.BaseWorker):
         same commands can be repeated.
         """
         LOG.info(_LI('Syncing Neutron Router DB <-> EOS'))
-        # Update vrf creation command support if needed
         try:
-            if self._use_vrf:
-                self.driver._update_vrf_commands()
-
             routers, router_interfaces = self.get_routers_and_interfaces()
             expected_vrfs = set()
             if self._use_vrf:
