@@ -251,24 +251,30 @@ class AristaL3Driver(object):
             timeout=cfg.CONF.l3_arista.conn_timeout
         )
 
-    def _check_vrf_syntax_v2_support(self, host, keep_alive=True):
-        cmds = ['vrf instance _tmp_openstack_vrf',
-                'no vrf instance _tmp_openstack_vrf']
-        try:
-            self._run_config_cmds(cmds, host, log_exception=False,
-                                  keep_alive=keep_alive,
-                                  update_vrf_commands=False)
-        except arista_exc.AristaServicePluginInvalidCommand:
-            msg = _('Switch does not support vrf instance command')
-            LOG.info(msg)
+    def _supports_vrf_instance(self, version):
+        ver_tokens = version.split('.')
+        if len(ver_tokens) < 2 or int(ver_tokens[0]) < 4:
             return False
+        if int(ver_tokens[0]) == 4 and int(ver_tokens[1]) < 22:
+            return False
+        return True
+
+    def _check_vrf_syntax_v2_support(self, host, keep_alive=True):
+        cmds = ['show version']
+        result = None
+        try:
+            result = self._run_eos_cmds(cmds, host, log_exception=False,
+                                        keep_alive=keep_alive,
+                                        update_vrf_commands=False)
+            LOG.info('show version result %s' % result)
         except Exception:
             # We don't know what exception we got return None
             # At this moment we don't know what command we support for vrf
             # creation
             return None
 
-        return True
+        return result and self._supports_vrf_instance(result[0].get('version',
+                                                                    ''))
 
     def _update_vrf_commands(self, keep_alive=True):
         # This assumes all switches run the same version. This needs to be
