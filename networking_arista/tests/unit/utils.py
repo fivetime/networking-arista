@@ -163,6 +163,8 @@ class MockSwitch(object):
                     vrfs['vrfs'][vrf_name] = {'interfaces': vrf['svis'],
                                               'routeDistinguisher': vrf['rd']}
                 ret.append(vrfs)
+            elif command == 'show version':
+                ret.append({'version': '4.22.0F'})
             elif command == 'enable':
                 ret.append({})
             elif 'show' in command:
