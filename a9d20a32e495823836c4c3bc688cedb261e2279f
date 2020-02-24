@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fa4df85_ded99722",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2020-02-24T19:36:34Z",
+      "side": 1,
+      "message": "return result and self._supports_vrf_instance(result[0].get(\u0027version\u0027,\u0027\u0027) . should replace \u0027return True\u0027",
+      "revId": "a9d20a32e495823836c4c3bc688cedb261e2279f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
