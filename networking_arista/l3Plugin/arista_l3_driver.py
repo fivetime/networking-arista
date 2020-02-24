@@ -143,17 +143,20 @@ class AristaL3Driver(object):
             timeout=cfg.CONF.l3_arista.conn_timeout
         )
 
-    def _check_vrf_syntax_v2_support(self, host, keep_alive=True):
-        cmds = ['vrf instance _tmp_openstack_vrf',
-                'no vrf instance _tmp_openstack_vrf']
-        try:
-            self._run_openstack_l3_cmds(cmds, host, log_exception=False,
-                                        keep_alive=keep_alive,
-                                        update_vrf_commands=False)
-        except arista_exc.AristaServicePluginInvalidCommand:
-            msg = _('Switch does not support vrf instance command')
-            LOG.info(msg)
+    def _supports_vrf_instance(self, version):
+        ver_tokens = version.split('.')
+        if len(ver_tokens) < 2 or int(ver_tokens[0]) < 4:
             return False
+        if int(ver_tokens[0]) == 4 and int(ver_tokens[1]) < 22:
+            return False
+        return True
+
+    def _check_vrf_syntax_v2_support(self, server, keep_alive=True):
+        cmds = ['show version']
+        result = None
+        try:
+            result = server.execute(cmds, keep_alive=keep_alive)
+            LOG.info(_LI('Results of show version: %s'), result)
         except Exception:
             # We don't know what exception we got return None
             # At this moment we don't know what command we support for vrf
@@ -421,7 +424,7 @@ class AristaL3Driver(object):
                         raise arista_exc.AristaServicePluginRpcError(msg=msg)
 
     def _run_openstack_l3_cmds(self, commands, server, log_exception=True,
-                               keep_alive=True, update_vrf_commands=True):
+                               keep_alive=True):
         """Execute/sends a CAPI (Command API) command to EOS.
 
         In this method, list of commands is appended with prefix and
@@ -447,7 +450,7 @@ class AristaL3Driver(object):
                      'work on next retry.'))
             if log_exception:
                 LOG.exception(msg)
-            if self._use_vrf and update_vrf_commands:
+            if self._use_vrf:
                 # For now we assume that the only command that raises this
                 # exception is vrf instance/definition and we need to update
                 # the current support
