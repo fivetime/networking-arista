@@ -180,9 +180,16 @@ class AristaL3Driver(object):
             self.add_router_interface(ctx, router_info)
             self._setup_default_gateway(router_info)
 
+    def _reset_network_default_route(self, network_id):
+        router_info = self._prepare_network_default_gateway(network_id)
+        router_name = self._arista_router_name(router_info['id'],
+                                               router_info['name'])
+        self._delete_default_gateway(router_name)
+        self._add_network_default_gateway(network_id)
+
     def update_network(self, resource, event, trigger, **kwargs):
         network_info = kwargs['network']
-        self._add_network_default_gateway(network_info['id'])
+        self._reset_network_default_route(network_info['id'])
 
     def _prepare_network_default_gateway(self, network_id):
         router_info = db_lib.get_network_gateway_ipv4(network_id)
@@ -199,6 +206,20 @@ class AristaL3Driver(object):
         seg_id = ml2_db.network_segments[0]['segmentation_id']
         router_info['seg_id'] = seg_id
         return router_info
+
+    def default_gateway_update_cmd(self, rtr, gw):
+        if gw:
+            cmds = [
+                c.format(rtr, gw)
+                for c in additional_cmds_for_default_route['add']
+            ]
+            return cmds
+        else:
+            cmds = [
+                c.format(rtr)
+                for c in additional_cmds_for_default_route['remove']
+            ]
+            return cmds
 
     def _add_network_default_gateway(self, network_id):
         router_info = self._prepare_network_default_gateway(network_id)
@@ -490,7 +511,7 @@ class AristaL3Driver(object):
 
         network_id = ext_gateway.get('network_id')
         if network_id:
-            self._add_network_default_gateway(network_id)
+            self._reset_network_default_route(network_id)
 
     def _setup_default_gateway(self, router_info):
         mlag_peer_failed = False
