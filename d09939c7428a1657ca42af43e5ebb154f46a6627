@@ -1,0 +1,481 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df33271e_93584331",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Does this need to be under an \"if router_info:\"? (_add_network_default_gateway does so)",
+      "range": {
+        "startLine": 185,
+        "startChar": 8,
+        "endLine": 188,
+        "endChar": 53
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_b8b0c4de",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "This is only called in the sync_worker. Should we move the function there?",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 34
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_d352cb66",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "I don\u0027t think this logic is correct. We\u0027re only calling this in cleanup, so we should only be deleting here (if gw doesn\u0027t exist on the switch, then clearly, there\u0027s no cleanup needed)",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 211,
+        "endChar": 14
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_78911c47",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "This needs to be deleted",
+      "range": {
+        "startLine": 230,
+        "startChar": 12,
+        "endLine": 230,
+        "endChar": 53
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_d39f6b4d",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "self._vrf_default_route \u003d driver._vrf_default_route",
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_135d5314",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "The code\u0027ll be a bit cleaner if we pass router in here:\n\next_gateway \u003d router.get(\u0027external_gatway_info\u0027)\nif not ext_gateway:\n    return None\n\u003c...\u003e",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_53a07bf4",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Should we use \"get\"s here? Are these guaranteed to be populated?",
+      "range": {
+        "startLine": 111,
+        "startChar": 26,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_f857ec56",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Can we make this a set for consistency? I think we can use (vrf_name, next_hop) tuples in the set rather than a vrf_name-\u003enext_hop dict and achieve the same result",
+      "range": {
+        "startLine": 130,
+        "startChar": 16,
+        "endLine": 130,
+        "endChar": 48
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_787bdcf3",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "if self._vrf_default_route:",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_b881e4c5",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "We\u0027re adding the router twice here (not an issue because it\u0027s a set, but it\u0027s unnecessary)",
+      "range": {
+        "startLine": 137,
+        "startChar": 24,
+        "endLine": 137,
+        "endChar": 54
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_331b3773",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "expected_vrf_default_routes.update(\n   (self.driver._arista_router_name(router[\u0027id\u0027], router[\u0027name\u0027]), \n    self._get_ext_gateway_ip(router)) for router in routers)",
+      "range": {
+        "startLine": 138,
+        "startChar": 24,
+        "endLine": 140,
+        "endChar": 68
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_13ea73d6",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Aren\u0027t routes under the \u0027routes\u0027 key?",
+      "range": {
+        "startLine": 181,
+        "startChar": 20,
+        "endLine": 181,
+        "endChar": 30
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_58cc1834",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "1. Should we use \u0027get\u0027 here to be safe? (I\u0027m not sure if these are guaranteed to be populated)\n2. Can you check the json format on a few versions of EOS to ensure this format is consistent (a specific check of 4.21.7.1M would be good as that\u0027s where this issue was discovered)",
+      "range": {
+        "startLine": 184,
+        "startChar": 24,
+        "endLine": 184,
+        "endChar": 50
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_b39d870b",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Should we loop over the vias? If there are multiple default routes, we probably want to clean them all up. This is especially relevant given that the current workaround may result in multiple default routes being configured",
+      "range": {
+        "startLine": 184,
+        "startChar": 32,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_73d49f48",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Let\u0027s return a set of (vrf_name, next_hop) tuples here so that we can do a simple set difference in do_cleanup()",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 30
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_53d7db4b",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "set()",
+      "range": {
+        "startLine": 189,
+        "startChar": 19,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_f361cf06",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Assuming that get_vrf_default_routes returns a set of (vrf, nexthop) tuples:\n\neos_vrf_gatway.update(self._get_vrf_default_route(vrf, vrf_routes) for vrf, vrf_routes in ret[0][\u0027vrfs\u0027].items() if vrf.startswitch(\u0027__OpenStack__\u0027))",
+      "range": {
+        "startLine": 191,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 78
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_939a035f",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "if self._vrf_default_route:",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 217,
+        "endChar": 40
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_33e337a6",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "I think this is backwards. We want to delete the routes that exist on EOS that aren\u0027t expected, so eos_vrf_gateway - expected_vrf_default_routes",
+      "range": {
+        "startLine": 218,
+        "startChar": 20,
+        "endLine": 219,
+        "endChar": 49
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_18a57047",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "If we make these sets from the outset, there\u0027s no need to convert them to sets here",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 219,
+        "endChar": 49
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_d87308e6",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-02T19:04:09Z",
+      "side": 1,
+      "message": "Use a list comprehension instead for consistency",
+      "range": {
+        "startLine": 220,
+        "startChar": 16,
+        "endLine": 222,
+        "endChar": 72
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
