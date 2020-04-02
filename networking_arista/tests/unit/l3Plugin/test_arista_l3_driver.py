@@ -1131,10 +1131,21 @@ class AristaL3SyncWorkerCleanupTestCases(AristaL3SyncWorkerTestBase):
         self.driver._create_gw_port(self.context, router['id'], router_model,
                                     net['id'], ext_ips)
         self.sync_worker.synchronize()
-        self.assertEqual(self.switch1._svis, {})
-        self.assertEqual(self.switch2._svis, {})
-        self.assertEqual(self.switch1._vlans, {})
-        self.assertEqual(self.switch2._vlans, {})
+        switch1_svi = {'vlan 100':
+                       {'ip': '10.0.0.254',
+                        'mask': '24',
+                        'vip': '10.0.0.2'}
+                       }
+        switch2_svi = {'vlan 100':
+                       {'ip': '10.0.0.253',
+                        'mask': '24',
+                        'vip': '10.0.0.2'}
+                       }
+        switch_vlan = {'100': {'dynamic': False}}
+        self.assertEqual(self.switch1._svis, switch1_svi)
+        self.assertEqual(self.switch2._svis, switch2_svi)
+        self.assertEqual(self.switch1._vlans, switch_vlan)
+        self.assertEqual(self.switch2._vlans, switch_vlan)
 
 
 class AristaL3SyncWorkerNoCleanupTestCases(AristaL3SyncWorkerTestBase):
