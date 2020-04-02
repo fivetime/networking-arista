@@ -49,6 +49,7 @@ class AristaL3SyncWorker(worker.BaseWorker):
         self._protected_vlans = driver._protected_vlans
         self._servers = driver._servers
         self._use_vrf = driver._use_vrf
+        self._vrf_default_route = driver._vrf_default_route
         self._loop = None
         super(AristaL3SyncWorker, self).__init__(worker_process_count=0)
 
@@ -105,6 +106,15 @@ class AristaL3SyncWorker(worker.BaseWorker):
                 router_interfaces.append(router_interface)
         return routers, router_interfaces
 
+    def _get_ext_gateway_ip(self, router):
+        ext_gateway = router.get('external_gateway_info')
+        if not ext_gateway:
+            return None
+        ext_fixed_ips = ext_gateway.get('external_fixed_ips')
+        if not ext_fixed_ips:
+            return None
+        return ext_fixed_ips[0].get('ip_address')
+
     def synchronize(self):
         """Synchronizes Router DB from Neturon DB with EOS.
 
@@ -120,14 +130,23 @@ class AristaL3SyncWorker(worker.BaseWorker):
                 self.driver._update_vrf_commands()
 
             routers, router_interfaces = self.get_routers_and_interfaces()
-            expected_vrfs = set()
-            if self._use_vrf:
-                expected_vrfs.update(self.driver._arista_router_name(
-                    r['id'], r['name']) for r in routers)
-            expected_vlans = set(r['seg_id'] for r in router_interfaces)
             if self._enable_cleanup:
+                expected_vrfs = set()
+                expected_vrf_default_routes = set()
+                if self._use_vrf:
+                    expected_vrfs.update(self.driver._arista_router_name(
+                        r['id'], r['name']) for r in routers)
+                    if self._vrf_default_route:
+                        expected_vrf_default_routes.update(
+                            (self.driver._arista_router_name(router['id'],
+                                                             router['name']),
+                             self._get_ext_gateway_ip(router))
+                            for router in routers)
+
+                expected_vlans = set(r['seg_id'] for r in router_interfaces)
                 LOG.info(_LI('Syncing Neutron Router DB - cleanup'))
-                self.do_cleanup(expected_vrfs, expected_vlans)
+                self.do_cleanup(expected_vrfs, expected_vlans,
+                                expected_vrf_default_routes)
             LOG.info(_LI('Syncing Neutron Router DB - creating routers'))
             self.create_routers(routers)
             LOG.info(_LI('Syncing Neutron Router DB - creating interfaces'))
@@ -162,14 +181,45 @@ class AristaL3SyncWorker(worker.BaseWorker):
                         if not info['dynamic'])
         return eos_vlans
 
-    def do_cleanup(self, expected_vrfs, expected_vlans):
+    def _get_vrf_default_route(self, vrf, vrf_routes):
+        result = set()
+        if not vrf_routes:
+            return result
+        routes = vrf_routes.get('routes')
+        if not routes:
+            return result
+        def_route = vrf_routes.get('0.0.0.0/0')
+        if not def_route:
+            return result
+        vias = def_route.get('vias')
+        if not vias:
+            return result
+        for via in vias:
+            result.add((vrf, via.get('nexthopAddr')))
+        return result
+
+    def get_vrf_default_routes(self, server):
+        ret = self.driver._run_eos_cmds(['show ip route vrf all'], server)
+        if len(ret or []) != 1 or 'vrfs' not in ret[0].keys():
+            return set()
+        eos_vrf_gateway = set()
+
+        eos_vrf_gateway.update(
+            self._get_vrf_default_route(vrf, vrf_routes)
+            for vrf, vrf_routes in ret[0]['vrfs'].items()
+            if '__OpenStack__' in vrf)
+        return eos_vrf_gateway
+
+    def do_cleanup(self, expected_vrfs, expected_vlans,
+                   expected_vrf_default_routes):
         for server in self._servers:
             eos_svis = self.get_svis(server)
             eos_vlans = self.get_vlans(server)
-            svis_to_delete = (eos_svis - self._protected_vlans
-                              - expected_vlans)
-            vlans_to_delete = (eos_vlans - self._protected_vlans
-                               - expected_vlans)
+            eos_vrf_gateway = self.get_vrf_default_routes(server)
+            svis_to_delete = (eos_svis - self._protected_vlans -
+                              expected_vlans)
+            vlans_to_delete = (eos_vlans - self._protected_vlans -
+                               expected_vlans)
             delete_cmds = []
             delete_cmds.extend('no interface vlan %s' % svi
                                for svi in svis_to_delete)
@@ -181,6 +231,12 @@ class AristaL3SyncWorker(worker.BaseWorker):
                 delete_cmds.extend([c.format(vrf)
                                     for c in self.driver.routerDict['delete']
                                     for vrf in vrfs_to_delete])
+                if self._vrf_default_route:
+                    vrf_gw_to_delete = expected_vrf_default_routes - \
+                        eos_vrf_gateway
+                    delete_cmds.extend(
+                        'no ip route vrf %s 0.0.0.0/0' % vrf
+                        for (vrf, _) in vrf_gw_to_delete)
             if delete_cmds:
                 self.driver._run_config_cmds(delete_cmds, server)
 
