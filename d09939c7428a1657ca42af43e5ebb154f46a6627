@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "df33271e_167540fa",
+        "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-04-03T08:19:19Z",
+      "side": 1,
+      "message": "Cleanup maybe is not a good name. I said cleanup to mean clean the wrong setting put good ones.",
+      "parentUuid": "df33271e_d352cb66",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 211,
+        "endChar": 14
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df33271e_78911c47",
         "filename": "networking_arista/l3Plugin/arista_l3_driver.py",
         "patchSetId": 1
@@ -456,6 +480,30 @@
     },
     {
       "key": {
+        "uuid": "df33271e_1289c373",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-04-03T08:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df33271e_33e337a6",
+      "range": {
+        "startLine": 218,
+        "startChar": 20,
+        "endLine": 219,
+        "endChar": 49
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df33271e_d87308e6",
         "filename": "networking_arista/l3Plugin/l3_arista.py",
         "patchSetId": 1
@@ -467,6 +515,30 @@
       "writtenOn": "2020-04-02T19:04:09Z",
       "side": 1,
       "message": "Use a list comprehension instead for consistency",
+      "range": {
+        "startLine": 220,
+        "startChar": 16,
+        "endLine": 222,
+        "endChar": 72
+      },
+      "revId": "d09939c7428a1657ca42af43e5ebb154f46a6627",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_32868767",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-04-03T08:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df33271e_d87308e6",
       "range": {
         "startLine": 220,
         "startChar": 16,
