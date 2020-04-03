@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df33271e_2a01deb0",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-03T17:29:46Z",
+      "side": 1,
+      "message": "if (\u0027external_gateway_info\u0027 not in router or\n      \u0027external_fixed_ips\u0027 not in router[\u0027external_gateway_info\u0027] or\n      len(router[\u0027external_gateway_info\u0027][\u0027external_fixed_ips\u0027]) \u003d\u003d 0 or\n      \u0027ip_address\u0027 not in router[\u0027external_gateway_info\u0027][\u0027external_fixed_ips\u0027][0]):\n   return None\nreturn router[\u0027external_gateway_info\u0027][\u0027external_fixed_ips\u0027][0][\u0027ip_address\u0027]",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "f42ac275286fdeba0b596023d441238767b1dc0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_8a73cab1",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-03T17:29:46Z",
+      "side": 1,
+      "message": "if (not vrf_routes or \n      \u0027routes\u0027 not in vrf_routes or\n      \u00270.0.0.0/0\u0027 not in vrf_routes[\u0027routes\u0027] or\n      \u0027vias\u0027 not in vrf_routes[\u0027routes\u0027][\u00270.0.0.0/0\u0027]):\n   return result\nfor via in vrf_routes[\u0027routes\u0027][\u00270.0.0.0/0\u0027][\u0027vias\u0027]:\n   result.add((vrf, via.get(\u0027nexthopAddr\u0027)))\nreturn result",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 21
+      },
+      "revId": "f42ac275286fdeba0b596023d441238767b1dc0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_4abf02d0",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-03T17:29:46Z",
+      "side": 1,
+      "message": "nit: strange spacing, can you either remove the blank line or move it between \"return set()\" and \"eos_vrf_gateway \u003d set()\"",
+      "revId": "f42ac275286fdeba0b596023d441238767b1dc0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_16752afb",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-03T17:29:46Z",
+      "side": 1,
+      "message": "This is backwards, it should be \"eos_vrf_gateway - expected_vrf_default_routes\"",
+      "range": {
+        "startLine": 235,
+        "startChar": 39,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "f42ac275286fdeba0b596023d441238767b1dc0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
