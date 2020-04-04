@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df33271e_b273a0b1",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-04T06:17:24Z",
+      "side": 1,
+      "message": "This had me questioning how things were working before given that we delete all SVIs in our ptest, so I did some additional digging and the reason is that we end up doing additional db queries in create_router.\n\nI don\u0027t think we should address that here, but I think it\u0027d be good if we had a follow-up change that refactored the code so that create_router doesn\u0027t need to query the db during sync. (I think we can also probably drop the create_router_interface from create_router and only have update_router call that in the plugin as we\u0027re now creating the SVI twice in the sync worker.)",
+      "range": {
+        "startLine": 92,
+        "startChar": 37,
+        "endLine": 92,
+        "endChar": 68
+      },
+      "revId": "2151d48942ee11a9aaf1872606678b1e354e45d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_12688cb8",
+        "filename": "networking_arista/l3Plugin/l3_arista.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-04T06:17:24Z",
+      "side": 1,
+      "message": "I think this is leftover from debugging. This generates \u0027TypeError: not all arguments converted during string formatting\u0027, so please either fix or remove it",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 49
+      },
+      "revId": "2151d48942ee11a9aaf1872606678b1e354e45d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
