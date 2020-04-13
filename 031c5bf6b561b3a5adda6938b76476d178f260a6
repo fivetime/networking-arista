@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "3f4c43b2_8b990421",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-04-13T23:24:19Z",
+      "side": 1,
+      "message": "Initially I put it for me in there to make sure that it does not happen in subsequent runs for whatever reason, then I was thinking maybe it is ok to leave it in there to validate, the only thing bad that it is doing it is taking a bit extra time to run.\n\nI can remove it if you don\u0027t think there is a need.",
+      "parentUuid": "3f4c43b2_1821c8b5",
+      "range": {
+        "startLine": 1254,
+        "startChar": 8,
+        "endLine": 1258,
+        "endChar": 71
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f4c43b2_588fd0cb",
         "filename": "networking_arista/tests/unit/utils.py",
         "patchSetId": 1
@@ -151,6 +175,30 @@
       "writtenOn": "2020-04-13T23:02:11Z",
       "side": 1,
       "message": "I don\u0027t think we really care about the number here, right? Why not just assert if we find the command:\n\ndef assert_command_not_received(self, unexpected_cmd):\n    for cmd in self._commands:\n        assert unexpected_cmd not in cmd",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 52
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_6b92b8f8",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 31076
+      },
+      "writtenOn": "2020-04-13T23:24:19Z",
+      "side": 1,
+      "message": "The complexity of the code is the same. My thinking was that giving the number pf runs is more generic and allows for other checks in the future, you can test it exists once, or multiple times ...",
+      "parentUuid": "3f4c43b2_cbb66cda",
       "range": {
         "startLine": 316,
         "startChar": 4,
