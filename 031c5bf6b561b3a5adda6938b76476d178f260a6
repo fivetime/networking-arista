@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4c43b2_4bc25c35",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-13T23:02:11Z",
+      "side": 1,
+      "message": "s/d/s",
+      "range": {
+        "startLine": 1195,
+        "startChar": 25,
+        "endLine": 1195,
+        "endChar": 26
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_9835d8fa",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-13T23:02:11Z",
+      "side": 1,
+      "message": "self.switch2?",
+      "range": {
+        "startLine": 1252,
+        "startChar": 25,
+        "endLine": 1252,
+        "endChar": 37
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_1821c8b5",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-13T23:02:11Z",
+      "side": 1,
+      "message": "Is there any benefit for checking sync a third time?",
+      "range": {
+        "startLine": 1254,
+        "startChar": 8,
+        "endLine": 1258,
+        "endChar": 71
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_588fd0cb",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-13T23:02:11Z",
+      "side": 1,
+      "message": "Creating a route for a non-existent vrf causes EOS to fail the command. We should do the same here:\n\nif vrf not in self._vrfs.keys():\n    assert False",
+      "range": {
+        "startLine": 295,
+        "startChar": 12,
+        "endLine": 295,
+        "endChar": 53
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_4b19bc77",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-13T23:02:11Z",
+      "side": 1,
+      "message": "Why not just set this at the time of vrf creation? (line 230)",
+      "range": {
+        "startLine": 296,
+        "startChar": 12,
+        "endLine": 296,
+        "endChar": 58
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_f89e9c05",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-13T23:02:11Z",
+      "side": 1,
+      "message": "del self._vrfs[vrf][\u0027routes\u0027][vrf_route_match.group(\u0027network\u0027)]",
+      "range": {
+        "startLine": 298,
+        "startChar": 16,
+        "endLine": 298,
+        "endChar": 70
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_cbb66cda",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-04-13T23:02:11Z",
+      "side": 1,
+      "message": "I don\u0027t think we really care about the number here, right? Why not just assert if we find the command:\n\ndef assert_command_not_received(self, unexpected_cmd):\n    for cmd in self._commands:\n        assert unexpected_cmd not in cmd",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 52
+      },
+      "revId": "031c5bf6b561b3a5adda6938b76476d178f260a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
