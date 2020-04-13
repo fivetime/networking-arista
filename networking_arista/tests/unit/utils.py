@@ -104,6 +104,7 @@ class MockSwitch(object):
         self._vrfs = dict()
         self._svis = dict()
         self._vlans = dict()
+        self._route = dict()
         self._acl_mode_re = re.compile('^(?P<delete>no )?ip access-list '
                                        '(?P<acl>\S+)(?P<dyn> dynamic)?$')
         self._interface_mode_re = re.compile(
@@ -116,6 +117,9 @@ class MockSwitch(object):
         self._ip_address_re = re.compile(
             '^ip address (?P<ip>[\d.]+)/(?P<mask>\d+)$')
         self._vip_re = re.compile('^ip virtual-router address (?P<ip>[\d.]+)$')
+        self._vrf_route_re = re.compile(
+            '^(?P<delete>no )?ip route vrf (?P<vrf>\S+) '
+            '(?P<network>[\d.]+/\d+) (?P<next_hop>[\d.]+)$')
         self._svi_vrf_re = re.compile('^vrf forwarding (?P<vrf>\S+)$')
         self._rd_re = re.compile('^rd (?P<rd>\S+)$')
         self._varp_mac_re = re.compile(
@@ -163,6 +167,31 @@ class MockSwitch(object):
                     vrfs['vrfs'][vrf_name] = {'interfaces': vrf['svis'],
                                               'routeDistinguisher': vrf['rd']}
                 ret.append(vrfs)
+            elif command == 'show ip route vrf all':
+                vrfs = {'vrfs': {}}
+                for vrf_name, vrf in self._vrfs.items():
+                    vrfs['vrfs'][vrf_name] = {'routes': {}}
+                    vrf_routes = vrf.get('routes')
+                    if not vrf_routes:
+                        continue
+                    for route, vrf_route in vrf['routes'].items():
+                        vrf_routes[route] = {
+                            "kernelProgrammed": True,
+                            "directlyConnected": False,
+                            "routeAction": "forward",
+                            "routeLeaked": False,
+                            "vias": [
+                                {
+                                    "interface": "Management1",
+                                    "nexthopAddr": vrf_route
+                                }
+                            ],
+                            "metric": 0,
+                            "hardwareProgrammed": True,
+                            "routeType": "static",
+                            "preference": 1
+                        }
+                ret.append(vrfs)
             elif command == 'show version':
                 ret.append({'version': '4.22.0F'})
             elif command == 'enable':
@@ -198,10 +227,12 @@ class MockSwitch(object):
                 if delete:
                     del self._vrfs[vrf_name]
                 else:
-                    self._vrfs[vrf_name] = {'svis': []}
+                    self._vrfs[vrf_name] = {'svis': [], 'routes': {}}
                     self._mode = ('vrf', vrf_name)
             elif 'vlan' in command:
                 self._parse_vlan(command)
+            elif 'ip route vrf' in command:
+                self._parse_ip_route_vrf(command)
             elif command == 'exit':
                 self._mode = None
             else:
@@ -256,6 +287,21 @@ class MockSwitch(object):
         if varp_mac_match:
             pass
 
+    def _parse_ip_route_vrf(self, command):
+        vrf_route_match = self._vrf_route_re.match(command)
+        if vrf_route_match:
+            delete = vrf_route_match.group('delete')
+            vrf = vrf_route_match.group('vrf')
+            if vrf not in self._vrfs:
+                assert False
+            vrf_dict = self._vrfs[vrf]
+            vrf_routes = vrf_dict['routes']
+            if delete:
+                del self._vrfs[vrf]['routes'][vrf_route_match.group('network')]
+            else:
+                vrf_routes[vrf_route_match.group('network')] = \
+                    vrf_route_match.group('next_hop')
+
     def _parse_vlan(self, command):
         vlan_match = self._vlan_re.match(command)
         delete = vlan_match.group('delete')
@@ -268,6 +314,10 @@ class MockSwitch(object):
     @property
     def received_commands(self):
         return self._commands
+
+    def assert_command_not_received(self, unexpected_cmd):
+        for cmd in self._commands:
+            assert unexpected_cmd not in cmd
 
     def clear_received_commands(self):
         self._commands = []
