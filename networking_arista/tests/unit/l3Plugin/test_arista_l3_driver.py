@@ -945,13 +945,16 @@ class AristaL3SyncWorkerTestBase(
         test_db_base_plugin_v2.NeutronDbPluginV2TestCase):
     """Base test class for L3 Sync Worker test cases"""
 
-    def setUp(self, cleanup=True):
+    def setUp(self, cleanup=True, vrfDefaultRoute=False):
         cfg.CONF.import_opt('network_vlan_ranges',
                             'neutron.plugins.ml2.drivers.type_vlan',
                             group='ml2_type_vlan')
         cfg.CONF.set_override('network_vlan_ranges', 'default',
                               'ml2_type_vlan')
         cfg.CONF.set_override('enable_cleanup', 'True' if cleanup else 'False',
+                              'l3_arista')
+        cfg.CONF.set_override('vrf_default_route',
+                              'True' if vrfDefaultRoute else 'False',
                               'l3_arista')
         setup_arista_config('value', mlag=True, vrf=True)
         service_plugins = {'arista_l3': 'arista_l3'}
@@ -1183,3 +1186,73 @@ class AristaL3SyncWorkerNoCleanupTestCases(AristaL3SyncWorkerTestBase):
         self.assertEqual(self.switch1._vlans, expected_vlans)
         self.assertEqual(self.switch2._svis, expected_svis)
         self.assertEqual(self.switch2._vlans, expected_vlans)
+
+
+class AristaL3SyncWorkerVrfDefaultRouteCleanupTestCases(
+        AristaL3SyncWorkerTestBase):
+    """Test cases for the L3 Sync Worker vrfDefaultRoute=True
+
+    This test also enabled cleanup=True
+    1. Test that default routes are not reset on sync
+    """
+
+    def setUp(self):
+        super(AristaL3SyncWorkerVrfDefaultRouteCleanupTestCases,
+              self).setUp(vrfDefaultRoute=True)
+
+    def test_vrf_default_route_sync(self):
+        router_dict = {'router': {'name': 'router1',
+                                  'tenant_id': 't1',
+                                  'admin_state_up': True}}
+        router = self.driver.create_router(self.context, router_dict)
+        router_model = self.driver._get_router(self.context, router['id'])
+        net_dict = {'network': {'name': 'n1',
+                                'tenant_id': 't1',
+                                'admin_state_up': True,
+                                'shared': False,
+                                'provider:physical_network': 'default',
+                                'provider:network_type': 'vlan',
+                                'provider:segmentation_id': 100}}
+        net = self.plugin.create_network(self.context, net_dict)
+        subnet_dict = {'subnet':
+                       {'tenant_id': net['tenant_id'],
+                        'name': net['name'],
+                        'network_id': net['id'],
+                        'ip_version': 4,
+                        'cidr': '10.0.0.0/24',
+                        'gateway_ip': '10.0.0.1',
+                        'allocation_pools': None,
+                        'enable_dhcp': False,
+                        'dns_nameservers': None,
+                        'host_routes': None}}
+        subnet = self.plugin.create_subnet(self.context, subnet_dict)
+        ext_ips = [{'subnet_id': subnet['id'], 'ip_address': '10.0.0.2'}]
+        self.driver._create_gw_port(self.context, router['id'], router_model,
+                                    net['id'], ext_ips)
+        self.sync_worker.synchronize()
+
+        switch1_svi = {'vlan 100':
+                       {'ip': '10.0.0.254',
+                        'mask': '24',
+                        'vip': '10.0.0.2'}
+                       }
+        switch2_svi = {'vlan 100':
+                       {'ip': '10.0.0.253',
+                        'mask': '24',
+                        'vip': '10.0.0.2'}
+                       }
+        switch_vlan = {'100': {'dynamic': False}}
+        self.assertEqual(self.switch1._svis, switch1_svi)
+        self.assertEqual(self.switch2._svis, switch2_svi)
+        self.assertEqual(self.switch1._vlans, switch_vlan)
+        self.assertEqual(self.switch2._vlans, switch_vlan)
+        self.sync_worker.synchronize()
+        self.assertEqual(self.switch1.
+                         count_received_commands('no ip route vrf'), 0)
+        self.assertEqual(self.switch1.
+                         count_received_commands('no ip route vrf'), 0)
+        self.sync_worker.synchronize()
+        self.assertEqual(self.switch1.
+                         count_received_commands('no ip route vrf'), 0)
+        self.assertEqual(self.switch1.
+                         count_received_commands('no ip route vrf'), 0)
