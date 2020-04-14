@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4c43b2_89a58cb8",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-04-14T02:38:29Z",
+      "side": 1,
+      "message": "str(vrfDefaultRoute) would also work here, but consistent style is probably best.",
+      "revId": "6fb2a740142d02c9c7b315310632b32d4593f28a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4c43b2_898e2c2c",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2020-04-14T02:38:29Z",
+      "side": 1,
+      "message": "if vrf not in self._vrfs:",
+      "revId": "6fb2a740142d02c9c7b315310632b32d4593f28a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
