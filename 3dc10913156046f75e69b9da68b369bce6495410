@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff570b3c_4a05b845",
+        "filename": "networking_arista/common/db_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2020-05-15T21:44:58Z",
+      "side": 1,
+      "message": "Did you mean n_const.PORT_STATUS_BUILD?",
+      "revId": "3dc10913156046f75e69b9da68b369bce6495410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
