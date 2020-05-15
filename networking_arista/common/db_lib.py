@@ -159,7 +159,8 @@ def filter_inactive_ports(query):
     """Filter ports that aren't in active status """
     port_model = models_v2.Port
     query = (query
-             .filter(port_model.status == n_const.PORT_STATUS_ACTIVE))
+             .filter(port_model.status.in_([n_const.PORT_STATUS_ACTIVE,
+                                            n_const.PORT_STATUS_BUILD])))
     return query
 
 
@@ -197,7 +198,7 @@ def get_tenants(tenant_id=None):
     with session.begin():
         for m in [models_v2.Network, models_v2.Port, l3_models.Router]:
             q = session.query(m.project_id).filter(m.project_id != '')
-            if tenant_id:
+            if tenant_id is not None:
                 q = q.filter(m.project_id == tenant_id)
             project_ids.update(pid[0] for pid in q.distinct())
     return [{'project_id': project_id} for project_id in project_ids]
@@ -212,7 +213,7 @@ def get_networks(network_id=None):
         networks = (session.query(model, l3ha_network)
                            .outerjoin(l3ha_network,
                                       l3ha_network.network_id == model.id))
-        if network_id:
+        if network_id is not None:
             networks = networks.filter(model.id == network_id)
     return networks.all()
 
@@ -223,7 +224,7 @@ def get_segments(segment_id=None):
     with session.begin():
         model = segment_models.NetworkSegment
         segments = session.query(model).filter_network_type()
-        if segment_id:
+        if segment_id is not None:
             segments = segments.filter(model.id == segment_id)
     return segments.all()
 
@@ -248,7 +249,7 @@ def get_instances(device_owners=None, vnic_type=None, instance_id=None):
                      .distinct(port_model.device_id)
                      .group_by(port_model.device_id)
                      .filter_unnecessary_ports(device_owners, vnic_type))
-        if instance_id:
+        if instance_id is not None:
             instances = instances.filter(port_model.device_id == instance_id)
     return instances.all()
 
@@ -291,7 +292,7 @@ def get_ports(device_owners=None, vnic_type=None, port_id=None, active=True):
                  .outerjoin(router_model,
                             router_model.id == port_model.device_id)
                  .filter_unnecessary_ports(device_owners, vnic_type, active))
-        if port_id:
+        if port_id is not None:
             ports = ports.filter(port_model.id == port_id)
     return ports.all()
 
@@ -363,8 +364,9 @@ def get_port_bindings(binding_key=None):
                                   dist_binding_model.host ==
                                   binding_level_model.host))
                          .filter_unnecessary_ports()
-                         .filter(dist_binding_model.status ==
-                                 n_const.PORT_STATUS_ACTIVE)
+                         .filter(dist_binding_model.status.in_([
+                                 n_const.PORT_STATUS_ACTIVE,
+                                 n_const.PORT_STATUS_ACTIVE]))
                          .join(aliased_blm,
                                and_(dist_binding_model.port_id ==
                                     aliased_blm.port_id,

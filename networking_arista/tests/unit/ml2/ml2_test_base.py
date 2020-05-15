@@ -294,6 +294,10 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         self.plugin.update_port_status(
             self.context, port['id'], n_const.PORT_STATUS_DOWN, host)
 
+    def set_port_to_error_state(self, port, host):
+        self.plugin.update_port_status(
+            self.context, port['id'], n_const.PORT_STATUS_ERROR, host)
+
     def delete_port(self, port_id):
         self.plugin.delete_port(self.context, port_id)
 
