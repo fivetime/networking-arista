@@ -61,6 +61,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
 
     def setUp(self):
         if ENABLE_LOGGING:
+            log_fixture.setlevel.logging.root.setLevel(logging.DEBUG)
             self.useFixture(log_fixture.SetLogLevel(['neutron'],
                                                     logging.DEBUG))
         if ENABLE_PROFILER:
@@ -291,6 +292,10 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
     def unbind_dvr_from_host(self, port, host):
         self.plugin.update_port_status(
             self.context, port['id'], n_const.PORT_STATUS_DOWN, host)
+
+    def set_port_to_error_state(self, port):
+        self.plugin.update_port_status(
+            self.context, port['id'], n_const.PORT_STATUS_ERROR)
 
     def delete_port(self, port_id):
         self.plugin.delete_port(self.context, port_id)
