@@ -786,6 +786,40 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         self.assertPortBindingDeleted(
             (subport['id'], (switch_id, switch_port)))
 
+    def test_error_port(self):
+        network_tenant = 'net-ten'
+        net_dict = {'network': {'name': 'net',
+                                'tenant_id': network_tenant,
+                                'admin_state_up': True,
+                                'shared': False,
+                                'provider:physical_network': self.physnet,
+                                'provider:network_type': 'vlan'}}
+        network, _ = self.create_network(net_dict)
+
+        # Create port
+        device_id = 'vm-1'
+        port_tenant = 'port-ten'
+        port_host = self.host1
+        port_dict = {'name': 'port1',
+                     'tenant_id': port_tenant,
+                     'network_id': network['id'],
+                     'admin_state_up': True,
+                     'fixed_ips': [],
+                     'device_id': device_id,
+                     'device_owner': 'compute:',
+                     'binding:host_id': port_host}
+        port, _ = self.create_port(port_dict)
+        self.assertTenantCreated(port_tenant)
+        self.assertVmCreated(device_id)
+        self.assertVmPortCreated(port['id'])
+        self.assertPortBindingCreated((port['id'], port_host))
+
+        # Set port to ERROR state
+        self.set_port_to_error_state(port)
+        self.assertVmDeleted(device_id)
+        self.assertVmPortDeleted(port['id'])
+        self.assertPortBindingDeleted((port['id'], port_host))
+
 
 class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
 
