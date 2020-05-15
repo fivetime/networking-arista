@@ -240,17 +240,18 @@ class AristaDriver(driver_api.MechanismDriver):
         if orig_port and port['device_id'] != orig_port['device_id']:
             self.delete_port_binding(orig_port, context.original_host)
 
-        if context.status == n_const.PORT_STATUS_DOWN:
-            if (context.original_host and
-                    context.status != context.original_status):
-                self.delete_port_binding(orig_port, context.original_host)
-                self._try_to_release_dynamic_segment(context, migration=True)
-        else:
+        if context.status in [n_const.PORT_STATUS_ACTIVE,
+                              n_const.PORT_STATUS_BUILD]:
             if context.binding_levels:
                 segments = [
                     level['bound_segment'] for level in context.binding_levels]
                 self.create_network(network, segments)
             self.create_port_binding(port, context.host)
+        else:
+            if (context.original_host and
+                    context.status != context.original_status):
+                self.delete_port_binding(orig_port, context.original_host)
+                self._try_to_release_dynamic_segment(context, migration=True)
 
     def delete_port_postcommit(self, context):
         """Delete the port from CVX"""
