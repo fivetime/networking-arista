@@ -250,3 +250,59 @@ class DbLibTest(testlib_api.SqlTestCase):
                                   'driver': 'arista'}]}])
         self.assertTrue(db_lib.segment_bound(bound_segment_id))
         self.assertFalse(db_lib.segment_bound(unbound_segment_id))
+
+    def test_empty_device_id(self):
+        utils.create_networks([{'id': 'n1',
+                                'project_id': 't1'}])
+        utils.create_segments([{'id': 's1',
+                                'network_id': 'n1',
+                                'network_type': 'vlan',
+                                'segmentation_id': 100,
+                                'is_dynamic': True}])
+        utils.create_ports([{'admin_state_up': True,
+                             'status': 'ERROR',
+                             'device_id': '',
+                             'device_owner': 'compute:None',
+                             'binding': {'host': 'host',
+                                         'vif_type': 'other',
+                                         'vnic_type': 'baremetal'},
+                             'tenant_id': 't1',
+                             'id': 'p1',
+                             'network_id': 'n1',
+                             'mac_address': '01:02:03:04:05:06',
+                             'binding_levels': []},
+                            {'admin_state_up': True,
+                             'status': 'ACTIVE',
+                             'device_id': 'bm1',
+                             'device_owner': 'compute:None',
+                             'binding': {'host': 'host',
+                                         'vif_type': 'other',
+                                         'vnic_type': 'baremetal'},
+                             'tenant_id': 't1',
+                             'id': 'p2',
+                             'network_id': 'n1',
+                             'mac_address': '01:02:03:04:05:07',
+                             'binding_levels': [
+                                 {'host': 'host',
+                                  'segment_id': 's1',
+                                  'level': 0,
+                                  'driver': 'arista'}]},
+                            {'admin_state_up': True,
+                             'status': 'ACTIVE',
+                             'device_id': 'bm2',
+                             'device_owner': 'compute:None',
+                             'binding': {'host': 'host',
+                                         'vif_type': 'other',
+                                         'vnic_type': 'baremetal'},
+                             'tenant_id': 't1',
+                             'id': 'p3',
+                             'network_id': 'n1',
+                             'mac_address': '01:02:03:04:05:08',
+                             'binding_levels': [
+                                 {'host': 'host',
+                                  'segment_id': 's1',
+                                  'level': 0,
+                                  'driver': 'arista'}]}])
+        expected_instances = []
+        instances = db_lib.get_baremetal_instances(instance_id='')
+        self.assertItemsEqual(instances, expected_instances)
