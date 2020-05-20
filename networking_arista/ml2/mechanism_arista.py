@@ -21,6 +21,7 @@ from neutron_lib.callbacks import events
 from neutron_lib.callbacks import registry
 from neutron_lib import constants as n_const
 from neutron_lib.plugins.ml2 import api as driver_api
+from oslo_concurrency import lockutils
 from oslo_config import cfg
 from oslo_log import log as logging
 from oslo_utils import excutils
@@ -343,10 +344,11 @@ class AristaDriver(driver_api.MechanismDriver):
                 # allocate dynamic segmentation id to bind the port to
                 # the network that the port belongs to.
                 try:
-                    next_segment = context.allocate_dynamic_segment(
-                        {'id': context.network.current['id'],
-                         'network_type': n_const.TYPE_VLAN,
-                         'physical_network': physnet})
+                    with lockutils.lock(physnet, external=True):
+                        next_segment = context.allocate_dynamic_segment(
+                            {'id': context.network.current['id'],
+                             'network_type': n_const.TYPE_VLAN,
+                             'physical_network': physnet})
                 except Exception as exc:
                     LOG.error(_LE("bind_port for port %(port)s: Failed to "
                                   "allocate dynamic segment for physnet "
