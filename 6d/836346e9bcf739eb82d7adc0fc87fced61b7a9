@@ -1,0 +1,8 @@
+Code-Review+2: Mitchell Jameson <mitchell@arista.com>
+Workflow+1: Mitchell Jameson <mitchell@arista.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Thu, 28 May 2020 06:06:06 +0000
+Reviewed-on: https://review.opendev.org/731430
+Project: x/networking-arista
+Branch: refs/heads/stable/queens
