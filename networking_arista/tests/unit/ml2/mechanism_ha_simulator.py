@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from multiprocessing import Queue
+from eventlet.queue import Queue
 import random
 
 from neutron.agent import rpc as agent_rpc

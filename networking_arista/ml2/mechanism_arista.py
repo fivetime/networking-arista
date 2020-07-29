@@ -14,7 +14,7 @@
 # limitations under the License.
 
 import json
-from multiprocessing import Queue
+from eventlet.queue import Queue
 
 from neutron_lib.api.definitions import portbindings
 from neutron_lib import constants as n_const
