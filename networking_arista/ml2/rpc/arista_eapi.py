@@ -22,6 +22,7 @@ from oslo_config import cfg
 from oslo_log import log as logging
 import requests
 import six
+from six.moves.urllib.parse import quote
 
 from networking_arista._i18n import _, _LI, _LW, _LE
 from networking_arista.common import constants as const
@@ -913,8 +914,8 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
 
     def _api_host_url(self, host=""):
         return ('https://%s:%s@%s/command-api' %
-                (self._api_username(),
-                 self._api_password(),
+                (quote(self._api_username()),
+                 quote(self._api_password()),
                  host))
 
     def get_physical_network(self, host_id):
