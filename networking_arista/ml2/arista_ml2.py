@@ -26,6 +26,7 @@ from oslo_log import log as logging
 from oslo_utils import excutils
 import requests
 import six
+from six.moves.urllib.parse import quote
 
 from neutron.common import constants as neutron_const
 from neutron.db import api as db_api
@@ -532,7 +533,8 @@ class AristaRPCWrapperJSON(AristaRPCWrapperBase):
                 (user, password, host))
 
     def _api_host_url(self, host=""):
-        return self._get_url(host, self._api_username(), self._api_password())
+        return self._get_url(host, quote(self._api_username()),
+                             quote(self._api_password()))
 
     def _send_request(self, host, path, method, data=None,
                       sanitized_data=None):
@@ -2044,8 +2046,8 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
 
     def _api_host_url(self, host=""):
         return ('https://%s:%s@%s/command-api' %
-                (self._api_username(),
-                 self._api_password(),
+                (quote(self._api_username()),
+                 quote(self._api_password()),
                  host))
 
     def get_physical_network(self, host_id):

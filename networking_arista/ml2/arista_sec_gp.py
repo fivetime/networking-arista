@@ -14,6 +14,7 @@
 
 import json
 import re
+from six.moves.urllib.parse import quote
 
 import jsonrpc_requests
 from oslo_config import cfg
@@ -114,7 +115,7 @@ class AristaSecGroupSwitchDriver(object):
         pwd = self._hosts[host]['password']
 
         eapi_server_url = ('https://%s:%s@%s/command-api' %
-                           (user, pwd, host))
+                           (quote(user), quote(pwd), host))
         return eapi_server_url
 
     def _validate_config(self):
