@@ -20,6 +20,7 @@ from oslo_log import log as logging
 from oslo_utils import excutils
 import requests
 import six
+from six.moves.urllib.parse import quote
 
 from networking_arista._i18n import _, _LI, _LW
 from networking_arista.common import exceptions as arista_exc
@@ -38,7 +39,8 @@ class AristaRPCWrapperJSON(AristaRPCWrapperBase):
                 (user, password, host))
 
     def _api_host_url(self, host=""):
-        return self._get_url(host, self._api_username(), self._api_password())
+        return self._get_url(host, quote(self._api_username()),
+                             quote(self._api_password()))
 
     def _send_request(self, host, path, method, data=None,
                       sanitized_data=None):
