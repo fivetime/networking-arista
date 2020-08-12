@@ -18,6 +18,7 @@ import json
 from oslo_log import log as logging
 import requests
 import six
+from six.moves.urllib.parse import quote
 
 from neutron_lib.api.definitions import portbindings
 
@@ -281,8 +282,8 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
 
     def _api_host_url(self, host=""):
         return ('https://%s:%s@%s/command-api' %
-                (self._api_username(),
-                 self._api_password(),
+                (quote(self._api_username()),
+                 quote(self._api_password()),
                  host))
 
     def get_baremetal_physnet(self, context):
