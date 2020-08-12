@@ -13,6 +13,7 @@
 #    under the License.
 
 import hashlib
+from six.moves.urllib.parse import quote
 import socket
 import struct
 
@@ -148,7 +149,7 @@ class AristaL3Driver(object):
         pwd = cfg.CONF.l3_arista.primary_l3_host_password
 
         eapi_server_url = ('https://%s:%s@%s/command-api' %
-                           (user, pwd, host))
+                           (quote(user), quote(pwd), host))
         return eapi_server_url
 
     def _supports_vrf_instance(self, version):
