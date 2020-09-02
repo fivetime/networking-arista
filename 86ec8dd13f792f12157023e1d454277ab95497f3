@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f560f44_e8db3a4c",
+        "filename": "networking_arista/ml2/mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 31289
+      },
+      "writtenOn": "2020-09-02T07:13:24Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure but I suspect this might not be a good move because one key element of this change was to import arista_sync *after* a green multiprocessing.",
+      "revId": "86ec8dd13f792f12157023e1d454277ab95497f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
