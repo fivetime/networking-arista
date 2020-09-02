@@ -59,6 +59,13 @@ for imported_module_name in sys.modules:
         modules_to_forget.append(imported_module_name)
 for module_to_forget in modules_to_forget:
     del sys.modules[module_to_forget]
+
+for module_to_forget in modules_to_forget:
+    try:
+        eventlet.import_patched(module_to_forget)
+    except ImportError:
+        pass
+
 # import a green 'multiprocessing':
 multiprocessing = eventlet.import_patched('multiprocessing')
 from networking_arista.ml2 import arista_sync  # noqa: E402
