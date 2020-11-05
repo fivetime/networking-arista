@@ -85,11 +85,12 @@ class AristaVlanTypeDriver(type_vlan.VlanTypeDriver):
                      self).release_segment(context, segment)
 
     def allocate_fully_specified_segment(self, context, **raw_segment):
-        session, ctx_manager = self._get_session(context)
-        with ctx_manager:
-            alloc = session.query(self.model).filter_by(**raw_segment).first()
+        with db_api.CONTEXT_READER.using(context):
+            alloc = (
+                context.session.query(self.model).filter_by(**raw_segment).
+                first())
             if not alloc:
                 raise exc.VlanUnavailable(**raw_segment)
-            return super(AristaVlanTypeDriver,
-                         self).allocate_fully_specified_segment(
-                             context, **raw_segment)
+        return super(AristaVlanTypeDriver,
+                     self).allocate_fully_specified_segment(
+                         context, **raw_segment)
