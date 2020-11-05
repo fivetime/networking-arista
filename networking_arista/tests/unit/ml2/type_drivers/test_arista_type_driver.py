@@ -19,13 +19,17 @@ import mock
 from mock import patch
 from neutron_lib.db import api as db_api
 from oslo_config import cfg
+from sqlalchemy.orm import query
 
 from neutron.db.models.plugins.ml2 import vlanallocation
+from neutron.tests.unit.plugins.ml2.drivers import test_helpers
 from neutron.tests.unit import testlib_api
 
-from networking_arista.ml2.drivers.driver_helpers import VlanSyncService
-from networking_arista.ml2.drivers.type_arista_vlan import AristaVlanTypeDriver
-import networking_arista.tests.unit.ml2.utils as utils
+import networking_arista.common.exceptions as exc
+from networking_arista.ml2.type_drivers.driver_helpers import VlanSyncService
+from networking_arista.ml2.type_drivers.type_arista_vlan \
+    import AristaVlanTypeDriver
+import networking_arista.tests.unit.utils as utils
 
 
 EAPI_SEND_FUNC = ('networking_arista.ml2.rpc.arista_eapi.AristaRPCWrapperEapi'
@@ -49,14 +53,33 @@ class AristaTypeDriverTest(testlib_api.SqlTestCase):
         type_driver.initialize()
 
         cmds = ['show openstack agent uuid',
-                'show openstack instances',
-                'show openstack agent uuid',
-                'show openstack features']
+                'show openstack resource-pool vlan region RegionOne uuid']
 
         calls = [mock.call(cmds=[cmd], commands_to_log=[cmd])
                  for cmd in cmds]
         mock_send_eapi_req.assert_has_calls(calls)
         type_driver.timer.cancel()
+
+
+class AristaTypeDriverHelpersTest(test_helpers.HelpersTest):
+
+    def setUp(self):
+        utils.setup_arista_wrapper_config(cfg)
+        super(AristaTypeDriverHelpersTest, self).setUp()
+        self.driver = AristaVlanTypeDriver()
+        self.driver.network_vlan_ranges = test_helpers.NETWORK_VLAN_RANGES
+
+    def test_allocate_specific_allocated_segment_outside_pools(self):
+        # Invalid test case for Arista type driver because the first
+        # allocate fails with VlanUnavailable
+        pass
+
+    def test_allocate_specific_unallocated_segment_outside_pools(self):
+        expected = dict(physical_network=test_helpers.TENANT_NET,
+                        vlan_id=test_helpers.VLAN_OUTSIDE)
+        self.assertRaises(exc.VlanUnavailable,
+                          self.driver.allocate_fully_specified_segment,
+                          self.context, **expected)
 
 
 class VlanSyncServiceTest(testlib_api.SqlTestCase):
