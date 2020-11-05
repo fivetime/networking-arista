@@ -101,8 +101,8 @@ class AristaResourcesBase(object):
 
     def update_neutron_resource(self, id, action):
         LOG.debug("%(pid)s Requesting %(action)s %(class)s resource %(id)s",
-                  {'action': action, 'class': self.__class__.__name__, 'id': id,
-                   'pid': os.getpid()})
+                  {'action': action, 'class': self.__class__.__name__,
+                   'id': id, 'pid': os.getpid()})
         resource = self.get_db_resources(id)
         if action == a_const.FULL_SYNC:
             self.clear_neutron_data()
@@ -119,8 +119,8 @@ class AristaResourcesBase(object):
             # cvx resources
             self.force_resource_update(id)
             LOG.debug("%(pid)s Resource %(class)s %(id)s found, creating",
-                     {'class': self.__class__.__name__, 'id': id,
-                      'pid': os.getpid()})
+                      {'class': self.__class__.__name__, 'id': id,
+                       'pid': os.getpid()})
             self._add_neutron_resource(resource[0])
         else:
             LOG.debug("%(pid)s Resource %(class)s %(id)s not found, deleting",
