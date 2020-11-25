@@ -363,10 +363,7 @@ def get_port_bindings(binding_key=None):
                                   binding_level_model.port_id,
                                   dist_binding_model.host ==
                                   binding_level_model.host))
-                         .filter_unnecessary_ports()
-                         .filter(dist_binding_model.status.in_([
-                                 n_const.PORT_STATUS_BUILD,
-                                 n_const.PORT_STATUS_ACTIVE]))
+                         .filter_unnecessary_ports(active=False)
                          .join(aliased_blm,
                                and_(dist_binding_model.port_id ==
                                     aliased_blm.port_id,
