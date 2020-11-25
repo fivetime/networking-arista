@@ -271,6 +271,8 @@ class AristaDriver(driver_api.MechanismDriver):
         orig_port = context.original
         network = context.network.current
 
+        log_context("update_port_postcommit: status", context.status)
+        log_context("update_port_postcommit: host", context.host)
         log_context("update_port_postcommit: port", port)
         log_context("update_port_postcommit: orig", orig_port)
 
