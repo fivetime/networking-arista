@@ -288,8 +288,7 @@ class AristaDriver(driver_api.MechanismDriver):
         # logic in _update_individual_port_db_status, update_port_postcommit
         # never gets called on the retry
         if (context.status in [n_const.PORT_STATUS_ACTIVE,
-                               n_const.PORT_STATUS_BUILD] or
-                port['device_owner'] == n_const.DEVICE_OWNER_DVR_INTERFACE):
+                               n_const.PORT_STATUS_BUILD]):
             if context.binding_levels:
                 segments = [
                     level['bound_segment'] for level in context.binding_levels]
