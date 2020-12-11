@@ -273,23 +273,14 @@ class AristaDriver(driver_api.MechanismDriver):
 
         log_context("update_port_postcommit: port", port)
         log_context("update_port_postcommit: orig", orig_port)
-        log_context("update_port_postcommit: status", context.status)
-        log_context("update_port_postcommit: host", context.host)
 
         # Device id can change without a port going DOWN, but the new device
         # id may not be supported
         if orig_port and port['device_id'] != orig_port['device_id']:
             self.delete_port_binding(orig_port, context.original_host)
 
-        # DVR port bindings are provisioned even when they are DOWN as two
-        # bindings coming up simultaneously causes a race that results in
-        # update_port_postcommit being called only for the first binding to
-        # commit. The second binding does get set to ACTIVE, but due to the
-        # logic in _update_individual_port_db_status, update_port_postcommit
-        # never gets called on the retry
-        if (context.status in [n_const.PORT_STATUS_ACTIVE,
-                               n_const.PORT_STATUS_BUILD] or
-                port['device_owner'] == n_const.DEVICE_OWNER_DVR_INTERFACE):
+        if context.status in [n_const.PORT_STATUS_ACTIVE,
+                              n_const.PORT_STATUS_BUILD]:
             if context.binding_levels:
                 segments = [
                     level['bound_segment'] for level in context.binding_levels]
