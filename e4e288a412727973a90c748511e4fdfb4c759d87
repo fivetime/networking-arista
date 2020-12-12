@@ -16,6 +16,24 @@
       "revId": "e4e288a412727973a90c748511e4fdfb4c759d87",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e0e2e8_cf62dc16",
+        "filename": "lower-constraints.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2020-12-12T05:12:07Z",
+      "side": 1,
+      "message": "AFAICT the latest pip causes lower-constraints job to run more \"correctly\" (I\u0027m not exactly sure, but my guess is that pip started considering the install_requires in setup.py which caused the conflict here between lower-constraints and flake8 https://github.com/PyCQA/flake8/blob/2.6.2/setup.py#L53.)\n\nI think in the long run, we want to track neutron\u0027s lower constraints, but I checked neutron locally and it fails lower-constraints as well. My assumption is that Neutron will probably fix this issue shortly (possibly in the same way) and when they do, we can mirror their fix. However, for the time being, in order to be able to merge changes, I think it\u0027s worth adopting this change.",
+      "parentUuid": "e10b54a8_b6767503",
+      "revId": "e4e288a412727973a90c748511e4fdfb4c759d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
     }
   ]
 }
