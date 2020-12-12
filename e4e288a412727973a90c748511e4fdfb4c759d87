@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e10b54a8_b6767503",
+        "filename": "lower-constraints.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2020-12-12T01:37:33Z",
+      "side": 1,
+      "message": "So, the version here, does not need to follow neutron stable/stein lower-constrinats?",
+      "revId": "e4e288a412727973a90c748511e4fdfb4c759d87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
+    }
+  ]
+}
