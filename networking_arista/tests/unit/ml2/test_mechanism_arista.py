@@ -178,13 +178,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
 
         # Removed the second host
         self.unbind_dvr_from_host(port, port_host_2)
-        # Due to an upstream issue, wherein if two DVR port bindings
-        # go to ACTIVE simultaneously, we only get a single
-        # update_port_postcommit, we provision DVR port bindings
-        # even in the DOWN state. If this gets fixed, we should update
-        # this test case to reflect that
-        # self.assertPortBindingDeleted((port['id'], port_host_2))
-        self.assertPortBindingCreated((port['id'], port_host_2))
+        self.assertPortBindingDeleted((port['id'], port_host_2))
         self.assertTenantCreated(port_tenant)
         self.assertRouterCreated(device_id)
         self.assertRouterPortCreated(port['id'])
