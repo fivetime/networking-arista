@@ -20,10 +20,12 @@ from neutron_lib.plugins.ml2 import api as driver_api
 import neutron.db.api as db
 from neutron.db import db_base_plugin_v2
 from neutron.db.models import segment as segment_models
+from neutron.db import models_v2
 from neutron.db import securitygroups_db as sec_db
 from neutron.db import segments_db
 from neutron.plugins.ml2 import models as ml2_models
 from neutron.services.trunk import models as trunk_models
+from sqlalchemy import and_
 
 from networking_arista.common import db as db_models
 
@@ -488,6 +490,25 @@ def get_trunk_port_by_trunk_id(trunk_id):
                       filter_by(id=trunk_id).first())
         if trunk_port:
             return trunk_port.port
+
+
+def get_unprovisioned_dvr_port_bindings():
+    """Returns DVR port bindings that don't exist in arista_provisioned_vms"""
+    session = db.get_reader_session()
+    # Hack for pep8 E711 to allow == none
+    none = None
+    with session.begin():
+        arista_vms_model = db_models.AristaProvisionedVms
+        distributed_pb_model = ml2_models.DistributedPortBinding
+        port_bindings = (session.query(distributed_pb_model, models_v2.Port).
+                         outerjoin(arista_vms_model,
+                                   and_(arista_vms_model.port_id ==
+                                        distributed_pb_model.port_id,
+                                        arista_vms_model.host_id ==
+                                        distributed_pb_model.host)).
+                         join(models_v2.Port).
+                         filter(arista_vms_model.port_id == none).all())
+        return port_bindings
 
 
 class NeutronNets(db_base_plugin_v2.NeutronDbPluginV2,

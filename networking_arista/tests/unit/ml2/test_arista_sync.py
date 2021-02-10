@@ -14,10 +14,17 @@
 # limitations under the License.
 
 import mock
+import netaddr
+from neutron_lib import context
 from neutron_lib.plugins import constants as plugin_constants
 from neutron_lib.plugins import directory
 from oslo_utils import importutils
+from oslo_utils import uuidutils
 
+import neutron.db.api as db_api
+from neutron.objects import network as network_obj
+from neutron.objects import ports as port_obj
+from neutron.plugins.ml2 import models as ml2_models
 from neutron.tests.unit import testlib_api
 
 from networking_arista.common import db_lib
@@ -489,3 +496,123 @@ class SyncServiceTest(testlib_api.SqlTestCase):
         ]
 
         self.rpc.assert_has_calls(expected_calls)
+
+    def test_synchronize_missing_dvr_bindings(self):
+        """Tests whether missing DVR bindings get synced"""
+        region_updated_time = {
+            'regionName': 'RegionOne',
+            'regionTimestamp': '12345'
+        }
+        self.rpc.get_region_updated_time.return_value = region_updated_time
+        self.sync_service._region_updated_time = region_updated_time
+
+        tenant_id = uuidutils.generate_uuid()
+        router_id = uuidutils.generate_uuid()
+        port_id = uuidutils.generate_uuid()
+        network_id = uuidutils.generate_uuid()
+        host1 = 'host1'
+        host2 = 'host2'
+
+        # Add two DVR port bindings to neutron db
+        ctx = context.get_admin_context()
+        with db_api.context_manager.writer.using(ctx):
+            network_obj.Network(ctx, id=network_id).create()
+            port_obj.Port(ctx,
+                          id=port_id,
+                          project_id=tenant_id,
+                          network_id=network_id,
+                          mac_address=netaddr.EUI('00-00-00-00-00-00'),
+                          admin_state_up=True,
+                          status='ACTIVE',
+                          device_id='',
+                          device_owner='').create()
+            for host in (host1, host2):
+                pb = ml2_models.DistributedPortBinding(port_id=port_id,
+                                                       host=host,
+                                                       router_id=router_id,
+                                                       vif_type='ovs',
+                                                       vif_details='',
+                                                       vnic_type='normal',
+                                                       profile='',
+                                                       status='ACTIVE')
+                ctx.session.add(pb)
+        # Just add one of them to arista_provisioned_vms
+        db_lib.remember_tenant(tenant_id)
+        db_lib.remember_vm(router_id, host1, port_id, network_id, tenant_id)
+
+        region_tenants = {
+            tenant_id: {
+                'tenantVmInstances': {},
+                'tenantBaremetalInstances': {},
+                'tenantRouterInstances': {
+                    router_id: {
+                        'routerPorts': {
+                            port_id: {
+                                'networkId': network_id,
+                                'portId': port_id,
+                                'hosts': [host1],
+                                },
+                            },
+                        },
+                    },
+                'tenantNetworks': {},
+            }
+        }
+        self.rpc.get_tenants.return_value = region_tenants
+        self.rpc.sync_start.return_value = True
+        self.rpc.sync_end.return_value = True
+        self.rpc.check_cvx_availability.return_value = True
+
+        self.rpc._baremetal_supported.return_value = False
+        self.rpc.get_all_baremetal_hosts.return_value = {}
+
+        # Check that sync triggers a send of the new binding
+        self.sync_service.do_synchronize()
+
+        expected_calls = [
+            mock.call.perform_sync_of_sg(),
+            mock.call.check_cvx_availability(),
+            mock.call.sync_start(),
+            mock.call.register_with_eos(sync=True),
+            mock.call.check_supported_features(),
+            mock.call.get_tenants(),
+            mock.call.create_instance_bulk(
+                tenant_id,
+                {port_id: {
+                    'id': port_id,
+                    'device_owner': '',
+                    'name': None,
+                    'network_id': network_id,
+                    'tenant_id': tenant_id,
+                    'device_id': ''}},
+                {router_id: {'vmId': router_id,
+                             'ports': [{'networkId': network_id,
+                                        'portId': port_id,
+                                        'deviceId': router_id,
+                                        'hosts': [host1, host2]}],
+                             'baremetal_instance': False}},
+                {},
+                sync=True),
+            mock.call.sync_end(),
+            mock.call.get_region_updated_time()
+        ]
+        self.assertTrue(self.rpc.mock_calls == expected_calls,
+                        "Seen: %s\nExpected: %s" % (
+                            self.rpc.mock_calls,
+                            expected_calls,
+                            )
+                        )
+
+        # Check that sync doesn't create DVR ports again
+        self.sync_service.do_synchronize()
+        expected_calls.extend([
+            mock.call.perform_sync_of_sg(),
+            mock.call.check_cvx_availability(),
+            mock.call.get_region_updated_time()
+        ])
+        self.assertTrue(self.rpc.mock_calls == expected_calls,
+                        "Seen: %s\nExpected: %s" % (
+                            self.rpc.mock_calls,
+                            expected_calls,
+                            )
+                        )
