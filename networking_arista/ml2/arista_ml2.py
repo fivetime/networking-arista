@@ -2108,6 +2108,7 @@ class SyncService(object):
         self._ndb = neutron_db
         self._force_sync = True
         self._region_updated_time = None
+        self._dvr_bindings_missing = False
 
     def force_sync(self):
         """Sets the force_sync flag."""
@@ -2131,6 +2132,8 @@ class SyncService(object):
             self.force_sync()
             return
 
+        self._update_dvr_port_bindings()
+
         if not self._sync_required():
             return
 
@@ -2151,6 +2154,7 @@ class SyncService(object):
             return
 
         self._set_region_updated_time()
+        self._dvr_bindings_missing = False
 
     def synchronize(self):
         """Sends data to EOS which differs from neutron DB."""
@@ -2291,7 +2295,8 @@ class SyncService(object):
 
         # Now update the VMs
         for tenant in instances_to_update:
-            if not instances_to_update[tenant]:
+            if (not instances_to_update[tenant] and
+                    not self._dvr_bindings_missing):
                 continue
             try:
                 db_vms = db_lib.get_vms(tenant)
@@ -2318,6 +2323,24 @@ class SyncService(object):
                      eos_region_updated_times['regionTimestamp']))
         else:
             return False
+
+    def _update_dvr_port_bindings(self):
+        """Update arista_provisioned_vms with missing DVR port bindings
+
+        Check entries in the ml2_distributed_port_bindings that are missing
+        from the arista_provisioned_vms table. These may be due to a race that
+        causes update_port_postcommit not to be called for all. DVR bindings.
+        If any missing bindings exist, add them to the arista table and
+        initiate a sync
+        """
+        unprovisioned_port_bindings = (
+            db_lib.get_unprovisioned_dvr_port_bindings())
+        if len(unprovisioned_port_bindings):
+            for pb, port in unprovisioned_port_bindings:
+                db_lib.remember_vm(pb.router_id, pb.host, pb.port_id,
+                                   port.network_id, port.tenant_id)
+            self._dvr_bindings_missing = True
+            self.force_sync()
 
     def _sync_required(self):
         """"Check whether the sync is required."""
