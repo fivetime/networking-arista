@@ -16,7 +16,8 @@ LABEL name="rhosp16/openstack-neutron-server-arista-ml2" \
 USER root
 
 WORKDIR /tmp
-RUN curl -L -o networking-arista.tar.gz https://tarballs.opendev.org/x/networking-arista/networking_arista-$ARISTA_ML2_DRIVER_VERSION.tar.gz \
+RUN yum -y update-minimal --security --sec-severity=Important --sec-severity=Critical \
+    && curl -L -o networking-arista.tar.gz https://tarballs.opendev.org/x/networking-arista/networking_arista-$ARISTA_ML2_DRIVER_VERSION.tar.gz \
     && tar -zxf networking-arista.tar.gz \
     && cd networking_arista-$ARISTA_ML2_DRIVER_VERSION \
     && python setup.py install \
