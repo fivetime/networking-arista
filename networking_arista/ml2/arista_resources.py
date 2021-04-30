@@ -496,6 +496,21 @@ class PortBindings(AristaResourcesBase):
     endpoint = 'region/%(region)s/portbinding'
     get_db_resources = staticmethod(db_lib.get_port_bindings)
 
+    @staticmethod
+    def maybe_strip_fqdn(id):
+        port_id, binding = id
+        if type(binding) != tuple:
+            binding = utils.hostname(binding)
+        return (port_id, binding)
+
+    def force_resource_update(self, id):
+        id = self.maybe_strip_fqdn(id)
+        super(PortBindings, self).force_resource_update(id)
+
+    def _delete_neutron_resource(self, id):
+        id = self.maybe_strip_fqdn(id)
+        super(PortBindings, self)._delete_neutron_resource(id)
+
     @classmethod
     def get_resource_ids(cls, resource):
         resource_ids = set()

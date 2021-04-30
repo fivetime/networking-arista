@@ -15,6 +15,7 @@
 
 import mock
 
+from neutron.tests.common import helpers
 from neutron_lib import constants as n_const
 from oslo_config import cfg
 
@@ -869,6 +870,95 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         self.assertVmDeleted(device_id)
         self.assertVmPortDeleted(port['id'])
         self.assertPortBindingDeleted((port['id'], port_host))
+
+
+class FQDNFalseTestCase(ml2_test_base.MechTestBase):
+
+    def setUp(self):
+        cfg.CONF.set_override('use_fqdn', False, "ml2_arista")
+        super(FQDNFalseTestCase, self).setUp()
+        self.fqdnHost = 'fqdnhost.full.domain.com'
+        helpers.register_ovs_agent(
+            host=self.fqdnHost, bridge_mappings={self.physnet: 'br-eth1'})
+
+    def test_fqdn_false(self):
+        network_tenant = 'net-ten'
+        net_dict = {'network': {'name': 'net',
+                                'tenant_id': network_tenant,
+                                'admin_state_up': True,
+                                'shared': False,
+                                'provider:physical_network': self.physnet,
+                                'provider:network_type': 'vlan'}}
+        network, _ = self.create_network(net_dict)
+
+        # Create VM port
+        device_id = 'vm-1'
+        port_tenant = 'port-ten'
+        port_host = self.fqdnHost
+        port_dict = {'name': 'port1',
+                     'tenant_id': port_tenant,
+                     'network_id': network['id'],
+                     'admin_state_up': True,
+                     'fixed_ips': [],
+                     'device_id': device_id,
+                     'device_owner': 'compute:',
+                     'binding:host_id': port_host}
+        port, _ = self.create_port(port_dict)
+        self.assertTenantCreated(port_tenant)
+        self.assertVmCreated(device_id)
+        self.assertVmPortCreated(port['id'])
+        self.assertPortBindingCreated((port['id'], 'fqdnhost'))
+
+        # Delete VM port
+        self.delete_port(port['id'])
+        self.assertTenantDeleted(port_tenant)
+        self.assertVmDeleted(device_id)
+        self.assertVmPortDeleted(port['id'])
+        self.assertPortBindingDeleted((port['id'], 'fqdnhost'))
+
+
+class FQDNTrueTestCase(ml2_test_base.MechTestBase):
+
+    def setUp(self):
+        super(FQDNTrueTestCase, self).setUp()
+        self.fqdnHost = 'fqdnhost.full.domain.com'
+        helpers.register_ovs_agent(
+            host=self.fqdnHost, bridge_mappings={self.physnet: 'br-eth1'})
+
+    def test_fqdn_true(self):
+        network_tenant = 'net-ten'
+        net_dict = {'network': {'name': 'net',
+                                'tenant_id': network_tenant,
+                                'admin_state_up': True,
+                                'shared': False,
+                                'provider:physical_network': self.physnet,
+                                'provider:network_type': 'vlan'}}
+        network, _ = self.create_network(net_dict)
+
+        # Create VM port
+        device_id = 'vm-1'
+        port_tenant = 'port-ten'
+        port_host = self.fqdnHost
+        port_dict = {'name': 'port1',
+                     'tenant_id': port_tenant,
+                     'network_id': network['id'],
+                     'admin_state_up': True,
+                     'fixed_ips': [],
+                     'device_id': device_id,
+                     'device_owner': 'compute:',
+                     'binding:host_id': port_host}
+        port, _ = self.create_port(port_dict)
+        self.assertTenantCreated(port_tenant)
+        self.assertVmCreated(device_id)
+        self.assertVmPortCreated(port['id'])
+        self.assertPortBindingCreated((port['id'], self.fqdnHost))
+
+        # Delete VM port
+        self.delete_port(port['id'])
+        self.assertTenantDeleted(port_tenant)
+        self.assertVmDeleted(device_id)
+        self.assertVmPortDeleted(port['id'])
+        self.assertPortBindingDeleted((port['id'], self.fqdnHost))
 
 
 class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
