@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a9f1741_28dd8070",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2021-05-06T20:13:34Z",
+      "side": 1,
+      "message": "It is redundant as it is defined in line 1326",
+      "revId": "54475eb0a28ec73ddf45967ba48f3adc7de190af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
+    }
+  ]
+}
