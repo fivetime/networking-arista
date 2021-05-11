@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4d4e8c_3d175f2b",
+        "filename": "lower-constraints.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2021-05-11T20:40:26Z",
+      "side": 1,
+      "message": "shouldn\u0027t be \u003d\u003d1.7.0 ?",
+      "revId": "691f8740f33f6d3c7fbf02ae4211d647618f7d4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
+    }
+  ]
+}
