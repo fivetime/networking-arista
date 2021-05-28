@@ -299,7 +299,7 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
                 switch_id = link.get('switch_id')
                 for host in response[0]['hosts'].values():
                     if switch_id == host['name']:
-                        physnet = host['hostname']
+                        physnet = utils.physnet(host['hostname'])
                         LOG.debug("get_physical_network: Physical Network for "
                                   "%(host)s is %(physnet)s",
                                   {'host': host_id, 'physnet': physnet})
@@ -325,7 +325,8 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
             neighbors = response[0]['neighbors']
             for neighbor in neighbors:
                 if host_id in neighbor:
-                    physnet = neighbors[neighbor]['toPort'][0]['hostname']
+                    physnet = utils.physnet(
+                        neighbors[neighbor]['toPort'][0]['hostname'])
                     LOG.debug("get_physical_network: Physical Network for "
                               "%(host)s is %(physnet)s", {'host': host_id,
                                                           'physnet': physnet})
