@@ -53,6 +53,12 @@ ARISTA_DRIVER_OPTS = [
                        '("node1.domain.com") or as short names ("node1"). '
                        'This is optional. If not set, a value of "True" '
                        'is assumed.')),
+    cfg.BoolOpt('use_fqdn_physnet',
+                default=True,
+                help=_('In HPB deployments, this should be set to False if '
+                       'short switch hostnames are used for physnets in '
+                       'network_vlan_ranges and bridge_mappings. If FQDNs '
+                       'are used in physnets, this should be set to True.')),
     cfg.IntOpt('sync_interval',
                default=30,
                help=_('Sync interval in seconds between Neutron plugin and '

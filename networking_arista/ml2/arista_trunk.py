@@ -124,44 +124,46 @@ class AristaTrunkDriver(base.DriverBase):
 
     def trunk_create(self, resource, event, trunk_plugin, payload):
         ctx = context.get_admin_context()
-        parent_id = payload.current_trunk.port_id
+        parent_id = payload.states[0].port_id
         parent = self.core_plugin.get_port(ctx, parent_id)
         if parent.get(portbindings.VNIC_TYPE) != portbindings.VNIC_BAREMETAL:
             return
         subport_ids = [subport.port_id
-                       for subport in payload.current_trunk.sub_ports]
+                       for subport in payload.states[0].sub_ports]
         self._bind_subports(ctx, subport_ids, parent)
-        trunk_plugin.update_trunk(ctx, payload.trunk_id,
+        trunk_plugin.update_trunk(ctx, payload.resource_id,
                                   {t_api.TRUNK:
                                    {'status': parent['status']}})
 
     def trunk_update(self, resource, event, trunk_plugin, payload):
-        if payload.current_trunk.status != t_const.TRUNK_ACTIVE_STATUS:
-            self._delete_trunk(payload.current_trunk)
+        if payload.states[1].status != t_const.TRUNK_ACTIVE_STATUS:
+            self._delete_trunk(payload.states[1])
 
     def trunk_delete(self, resource, event, trunk_plugin, payload):
-        self._delete_trunk(payload.original_trunk)
+        self._delete_trunk(payload.states[0])
 
     def subport_create(self, resource, event, trunk_plugin, payload):
         ctx = context.get_admin_context()
-        parent_id = payload.current_trunk.port_id
+        parent_id = payload.states[1].port_id
         parent = self.core_plugin.get_port(ctx, parent_id)
         if parent.get(portbindings.VNIC_TYPE) != portbindings.VNIC_BAREMETAL:
             return
-        subport_ids = [subport.port_id for subport in payload.subports]
+        subport_ids = [subport.port_id for subport in
+                       payload.metadata['subports']]
         self._bind_subports(ctx, subport_ids, parent)
-        trunk_plugin.update_trunk(ctx, payload.trunk_id,
+        trunk_plugin.update_trunk(ctx, payload.resource_id,
                                   {t_api.TRUNK:
                                    {'status': parent['status']}})
 
     def subport_delete(self, resource, event, trunk_plugin, payload):
         ctx = context.get_admin_context()
-        parent_id = payload.current_trunk.port_id
+        parent_id = payload.states[1].port_id
         parent = self.core_plugin.get_port(ctx, parent_id)
         if parent.get(portbindings.VNIC_TYPE) != portbindings.VNIC_BAREMETAL:
             return
-        subport_ids = [subport.port_id for subport in payload.subports]
+        subport_ids = [subport.port_id for subport in
+                       payload.metadata['subports']]
         self._unbind_subports(ctx, subport_ids, parent)
-        trunk_plugin.update_trunk(ctx, payload.trunk_id,
+        trunk_plugin.update_trunk(ctx, payload.resource_id,
                                   {t_api.TRUNK:
                                    {'status': parent['status']}})
