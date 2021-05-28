@@ -188,9 +188,8 @@ class AristaL3Driver(object):
             self._delete_default_gateway(router_name)
             self._add_network_default_gateway(network_id)
 
-    def update_network(self, resource, event, trigger, **kwargs):
-        network_info = kwargs['network']
-        self._reset_network_default_route(network_info['id'])
+    def update_network(self, resource, event, trigger, payload):
+        self._reset_network_default_route(payload.resource_id)
 
     def _prepare_network_default_gateway(self, network_id):
         router_info = db_lib.get_network_gateway_ipv4(network_id)
