@@ -67,3 +67,8 @@ def supported_device_owner(device_owner):
 def hostname(hostname, extra=None):
     fqdns_used = cfg.CONF.ml2_arista['use_fqdn']
     return hostname if fqdns_used else hostname.split('.')[0]
+
+
+def physnet(hostname):
+    fqdns_used = cfg.CONF.ml2_arista['use_fqdn_physnet']
+    return hostname if fqdns_used else hostname.split('.')[0]

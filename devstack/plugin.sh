@@ -24,6 +24,10 @@ function configure_arista() {
         iniset $ARISTA_ML2_CONF_FILE ml2_arista use_fqdn $ARISTA_USE_FQDN
     fi
 
+    if [ -n "${ARISTA_USE_FQDN_PHYSNET+x}" ]; then
+        iniset $ARISTA_ML2_CONF_FILE ml2_arista use_fqdn_physnet $ARISTA_USE_FQDN_PHYSNET
+    fi
+
     if [ -n "${ARISTA_ML2_SYNC_INTERVAL+x}" ]; then
         iniset $ARISTA_ML2_CONF_FILE ml2_arista sync_interval $ARISTA_ML2_SYNC_INTERVAL
     fi
