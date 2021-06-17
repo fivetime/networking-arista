@@ -121,8 +121,8 @@ class VlanSyncService(object):
         session = db_api.get_writer_session()
         with session.begin(subtransactions=True):
             allocs = (
-                session.query(vlanallocation.VlanAllocation).with_lockmode(
-                    'update'))
+                session.query(vlanallocation.VlanAllocation).with_for_update()
+                )
 
             for alloc in allocs:
                 if alloc.physical_network != 'default':

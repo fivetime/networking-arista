@@ -15,11 +15,13 @@
 
 import collections
 
+from contextlib import suppress
 from oslo_config import cfg
 from oslo_log import log as logging
 from sqlalchemy import and_, or_
 from sqlalchemy import func
 from sqlalchemy.orm import immediateload, Query, aliased
+from sqlalchemy.sql import visitors
 
 from neutron_lib.api.definitions import portbindings
 from neutron_lib import constants as n_const
@@ -40,20 +42,25 @@ from networking_arista.common import utils
 LOG = logging.getLogger(__name__)
 
 
+def has_table(query, table):
+    for visitor in visitors.iterate(query.statement):
+        if visitor.__visit_name__ == 'table':
+            with suppress(TypeError):
+                if table == visitor.entity_namespace:
+                    return True
+    return False
+
+
 def join_if_necessary(query, *args, **kwargs):
     table = args[0]
-    if table in [t.entity for t in query._join_entities]:
-        return query
-    elif table in query._primary_entity.entities:
+    if has_table(query, table):
         return query
     return query.join(*args, **kwargs)
 
 
 def outerjoin_if_necessary(query, *args, **kwargs):
     table = args[0]
-    if table in [t.entity for t in query._join_entities]:
-        return query
-    elif table in query._primary_entity.entities:
+    if has_table(query, table):
         return query
     return query.outerjoin(*args, **kwargs)
 
