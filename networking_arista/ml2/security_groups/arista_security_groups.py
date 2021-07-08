@@ -53,30 +53,30 @@ class AristaSecurityGroupHandler(
         return "arista_security_group"
 
     @log_helpers.log_method_call
-    def create_security_group(self, resource, event, trigger, **kwargs):
-        sg = kwargs.get('security_group')
+    def create_security_group(self, resource, event, trigger, payload):
+        sg = payload.latest_state
         rules = sg['security_group_rules']
         sg_id = sg['id']
         cmds = self.get_create_security_group_commands(sg_id, rules)
         self.run_cmds_on_all_switches(cmds)
 
     @log_helpers.log_method_call
-    def delete_security_group(self, resource, event, trigger, **kwargs):
-        sg_id = kwargs.get('security_group_id')
+    def delete_security_group(self, resource, event, trigger, payload):
+        sg_id = payload.resource_id
         cmds = self.get_delete_security_group_commands(sg_id)
         self.run_cmds_on_all_switches(cmds)
 
     @log_helpers.log_method_call
-    def create_security_group_rule(self, resource, event, trigger, **kwargs):
-        sgr = kwargs.get('security_group_rule')
+    def create_security_group_rule(self, resource, event, trigger, payload):
+        sgr = payload.latest_state
         sg_id = sgr['security_group_id']
         cmds = self.get_create_security_group_rule_commands(sg_id, sgr)
         self.run_cmds_on_all_switches(cmds)
 
     @log_helpers.log_method_call
-    def delete_security_group_rule(self, resource, event, trigger, **kwargs):
-        sgr_id = kwargs.get('security_group_rule_id')
-        context = kwargs.get('context')
+    def delete_security_group_rule(self, resource, event, trigger, payload):
+        sgr_id = payload.resource_id
+        context = payload.context
         plugin = directory.get_plugin()
         sgr = plugin.get_security_group_rule(context, sgr_id)
         sg_id = sgr['security_group_id']

@@ -162,8 +162,8 @@ class AristaL3Driver(object):
         registry.subscribe(self.update_network, resources.NETWORK,
                            events.AFTER_UPDATE)
 
-    def update_subnet(self, resource, event, trigger, **kwargs):
-        subnet_info = kwargs['subnet']
+    def update_subnet(self, resource, event, trigger, payload):
+        subnet_info = payload.latest_state
 
         if subnet_info['ip_version'] == 6:
             LOG.info('IPv6 networks not supported with L3 plugin')
