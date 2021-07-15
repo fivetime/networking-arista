@@ -100,8 +100,8 @@ class AristaSecurityGroupHandler(
         return True
 
     @log_helpers.log_method_call
-    def apply_security_group(self, resource, event, trigger, **kwargs):
-        port = kwargs.get('port')
+    def apply_security_group(self, resource, event, trigger, payload):
+        port = payload.latest_state
         if not self._valid_baremetal_port(port):
             return
         # _valid_baremetal_port guarantees we have exactly one SG
@@ -112,8 +112,8 @@ class AristaSecurityGroupHandler(
         self.run_per_switch_cmds(switch_cmds)
 
     @log_helpers.log_method_call
-    def remove_security_group(self, resource, event, trigger, **kwargs):
-        port = kwargs.get('port')
+    def remove_security_group(self, resource, event, trigger, payload):
+        port = payload.latest_state
         if not self._valid_baremetal_port(port):
             return
         # _valid_baremetal_port guarantees we have exactly one SG
