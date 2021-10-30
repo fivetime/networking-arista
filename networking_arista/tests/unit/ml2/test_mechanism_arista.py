@@ -496,7 +496,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                         'device_owner': ''}
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
-                                'tenant_id': port_tenant,
+                                'project_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'vlan',
                                                'segmentation_id': 123}]}}
@@ -566,7 +566,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                         'device_owner': ''}
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
-                                'tenant_id': port_tenant,
+                                'project_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'vlan',
                                                'segmentation_id': 123}]}}
@@ -655,7 +655,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                         'device_owner': ''}
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
-                                'tenant_id': port_tenant,
+                                'project_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
@@ -726,7 +726,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                         'device_owner': ''}
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
-                                'tenant_id': port_tenant,
+                                'project_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
@@ -813,7 +813,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                         'device_owner': ''}
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
-                                'tenant_id': port_tenant,
+                                'project_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
