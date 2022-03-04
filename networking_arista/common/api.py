@@ -122,7 +122,7 @@ class EAPIClient(object):
         try:
             resp_data = response.json()
             return resp_data['result']
-        except ValueError as e:
+        except ValueError:
             LOG.info(_LI('Ignoring invalid JSON response'))
         except KeyError:
             if 'error' in resp_data:

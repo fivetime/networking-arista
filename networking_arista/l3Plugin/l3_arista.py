@@ -409,8 +409,7 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
             super(AristaL3ServicePlugin, self).remove_router_interface(
                 context,
                 router_id,
-                interface_info)
-            )
+                interface_info))
 
         # Get network information of the subnet that is being removed
         core = directory.get_plugin()

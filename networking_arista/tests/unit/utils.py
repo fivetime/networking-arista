@@ -105,25 +105,26 @@ class MockSwitch(object):
         self._svis = dict()
         self._vlans = dict()
         self._route = dict()
-        self._acl_mode_re = re.compile('^(?P<delete>no )?ip access-list '
-                                       '(?P<acl>\S+)(?P<dyn> dynamic)?$')
+        self._acl_mode_re = re.compile(r'^(?P<delete>no )?ip access-list '
+                                       r'(?P<acl>\S+)(?P<dyn> dynamic)?$')
         self._interface_mode_re = re.compile(
-            '^(?P<delete>no )?interface (?P<intf>.+)$')
+            r'^(?P<delete>no )?interface (?P<intf>.+)$')
         self._access_group_re = re.compile(
-            '^(?P<delete>no )?ip access-group (?P<acl>\S+) (?P<dir>\S+)$')
+            r'^(?P<delete>no )?ip access-group (?P<acl>\S+) (?P<dir>\S+)$')
         self._vrf_mode_re = re.compile(
-            '^(?P<delete>no )?vrf instance (?P<name>\S+)$')
-        self._vlan_re = re.compile('^(?P<delete>no )?vlan (?P<vlan>\d+)$')
+            r'^(?P<delete>no )?vrf instance (?P<name>\S+)$')
+        self._vlan_re = re.compile(r'^(?P<delete>no )?vlan (?P<vlan>\d+)$')
         self._ip_address_re = re.compile(
-            '^ip address (?P<ip>[\d.]+)/(?P<mask>\d+)$')
-        self._vip_re = re.compile('^ip virtual-router address (?P<ip>[\d.]+)$')
+            r'^ip address (?P<ip>[\d.]+)/(?P<mask>\d+)$')
+        self._vip_re = re.compile(
+            r'^ip virtual-router address (?P<ip>[\d.]+)$')
         self._vrf_route_re = re.compile(
-            '^(?P<delete>no )?ip route vrf (?P<vrf>\S+) '
-            '(?P<network>[\d.]+/\d+) (?P<next_hop>[\d.]+)$')
-        self._svi_vrf_re = re.compile('^vrf forwarding (?P<vrf>\S+)$')
-        self._rd_re = re.compile('^rd (?P<rd>\S+)$')
+            r'^(?P<delete>no )?ip route vrf (?P<vrf>\S+) '
+            r'(?P<network>[\d.]+/\d+) (?P<next_hop>[\d.]+)$')
+        self._svi_vrf_re = re.compile(r'^vrf forwarding (?P<vrf>\S+)$')
+        self._rd_re = re.compile(r'^rd (?P<rd>\S+)$')
         self._varp_mac_re = re.compile(
-            '^ip virtual-router mac-address (?P<varp_mac>\S+)$')
+            r'^ip virtual-router mac-address (?P<varp_mac>\S+)$')
         self._mode = None
 
     def execute(self, commands, commands_to_log=None, keep_alive=True):

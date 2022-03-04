@@ -169,7 +169,7 @@ class AristaSecurityGroupSwitchHelper(object):
         all_intf_info = self._port_group_info.get(switch, {})
         intf_info = all_intf_info.get(port_id, {})
         member_info = intf_info.get('interfaceMembership', '')
-        port_group_info = re.search('Member of (?P<port_group>\S+)',
+        port_group_info = re.search(r'Member of (?P<port_group>\S+)',
                                     member_info)
         if port_group_info:
             port_id = port_group_info.group('port_group')

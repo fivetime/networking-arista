@@ -2,6 +2,5 @@
     name: x/networking-arista
     templates:
       - openstack-lower-constraints-jobs-neutron
-      - openstack-python36-jobs-neutron
-      - openstack-python37-jobs-neutron
+      - openstack-python3-yoga-jobs-neutron
       - check-requirements

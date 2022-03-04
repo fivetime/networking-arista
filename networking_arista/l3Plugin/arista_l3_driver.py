@@ -270,7 +270,7 @@ class AristaL3Driver(object):
             result = self._run_eos_cmds(cmds, host, log_exception=False,
                                         keep_alive=keep_alive,
                                         update_vrf_commands=False)
-            LOG.info('show version result %s' % result)
+            LOG.info(_LI('show version result %s'), result)
         except Exception:
             # We don't know what exception we got return None
             # At this moment we don't know what command we support for vrf

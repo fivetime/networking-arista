@@ -232,8 +232,7 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
             'ip access-group SG-INGRESS-%s out' % grp1_id,
             'ip access-group SG-EGRESS-%s in' % grp1_id,
             'ip access-group SG-INGRESS-%s out' % grp2_id,
-            'ip access-group SG-EGRESS-%s in' % grp2_id
-            ]
+            'ip access-group SG-EGRESS-%s in' % grp2_id]
         for cmd in unexpected_cmds:
             self.assertNotIn(cmd, self.switch1.received_commands)
             self.assertNotIn(cmd, self.switch2.received_commands)

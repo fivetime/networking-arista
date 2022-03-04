@@ -1007,7 +1007,7 @@ class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
         # Check that the dynamic segment was created
         network_segments = [level['bound_segment']
                             for level in port_ctx.binding_levels]
-        self.assertTrue(len(network_segments) == 2)
+        self.assertEqual(len(network_segments), 2)
         for segment in network_segments:
             self.assertSegmentCreated(segment['id'])
 
@@ -1050,7 +1050,7 @@ class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
         self.assertPortBindingCreated((port['id'], port_host_1))
         network_segments = [level['bound_segment']
                             for level in port_ctx.binding_levels]
-        self.assertTrue(len(network_segments) == 2)
+        self.assertEqual(len(network_segments), 2)
         for segment in network_segments:
             self.assertSegmentCreated(segment['id'])
 
@@ -1063,7 +1063,7 @@ class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
         self.assertPortBindingCreated((port['id'], port_host_2))
         network_segments = [level['bound_segment']
                             for level in port_ctx.binding_levels]
-        self.assertTrue(len(network_segments) == 2)
+        self.assertEqual(len(network_segments), 2)
         for segment in network_segments:
             self.assertSegmentCreated(segment['id'])
 
@@ -1114,7 +1114,7 @@ class UnmanagedFabricUnmanagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
         # Check that the dynamic segment was created
         network_segments = [level['bound_segment']
                             for level in port_ctx.binding_levels]
-        self.assertTrue(len(network_segments) == 2)
+        self.assertEqual(len(network_segments), 2)
         for segment in network_segments:
             self.assertSegmentCreated(segment['id'])
 
@@ -1170,7 +1170,7 @@ class ManagedFabricUnmanagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
         # Check that the dynamic segment was created
         network_segments = [level['bound_segment']
                             for level in port_ctx.binding_levels]
-        self.assertTrue(len(network_segments) == 2)
+        self.assertEqual(len(network_segments), 2)
         for segment in network_segments:
             self.assertSegmentCreated(segment['id'])
 
@@ -1230,7 +1230,7 @@ class UnmanagedFabricManagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
         # Check that the dynamic segment was created
         network_segments = [level['bound_segment']
                             for level in port_ctx.binding_levels]
-        self.assertTrue(len(network_segments) == 2)
+        self.assertEqual(len(network_segments), 2)
         for segment in network_segments:
             self.assertSegmentCreated(segment['id'])
 
@@ -1286,7 +1286,7 @@ class ManagedFabricManagedFabricHpbTestCase(ml2_test_base.MechTestBase):
         # Check that the dynamic segment was created
         network_segments = [level['bound_segment']
                             for level in port_ctx.binding_levels]
-        self.assertTrue(len(network_segments) == 2)
+        self.assertEqual(len(network_segments), 2)
         for segment in network_segments:
             self.assertSegmentCreated(segment['id'])
 
