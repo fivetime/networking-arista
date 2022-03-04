@@ -22,7 +22,11 @@ class TestFabricDriver(driver_api.MechanismDriver):
 
     def __init__(self):
         self.vif_details = {portbindings.VIF_DETAILS_CONNECTIVITY:
-                            portbindings.CONNECTIVITY_L2}
+                            self.connectivity}
+
+    @property
+    def connectivity(self):
+        return portbindings.CONNECTIVITY_L2
 
     def initialize(self):
         pass

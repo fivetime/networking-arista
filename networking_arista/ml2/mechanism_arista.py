@@ -111,7 +111,11 @@ class AristaDriver(driver_api.MechanismDriver):
         self.provision_queue = multiprocessing.Queue()
         self.trunk_driver = None
         self.vif_details = {portbindings.VIF_DETAILS_CONNECTIVITY:
-                            portbindings.CONNECTIVITY_L2}
+                            self.connectivity}
+
+    @property
+    def connectivity(self):
+        return portbindings.CONNECTIVITY_L2
 
     def initialize(self):
         self.mlag_pairs = db_lib.get_mlag_physnets()
