@@ -628,38 +628,54 @@ class AristaL3DriverTestCases_v4(base.BaseTestCase):
     def test_add_v4_interface_to_router(self):
         gateway_ip = '10.10.10.1'
         cidrs = ['10.10.10.0/24', '10.11.11.0/24']
-        fixed_id = '10.10.10.15'
+        fixed_ip = '10.10.10.15'
+        segment_id = 123
 
         # Add couple of IPv4 subnets to router
         for cidr in cidrs:
             router = {'id': 'r1',
                       'name': 'test-router-1',
                       'tenant_id': 'ten-a',
-                      'seg_id': '123',
+                      'seg_id': '%s' % segment_id,
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
                       'ip_version': 4,
-                      'fixed_ip': fixed_id}
+                      'fixed_ip': fixed_ip}
 
             self.assertFalse(self.drv.add_router_interface(None, router))
+            for s in self.drv._servers:
+                cmds = ['enable', 'configure', 'ip routing',
+                        'vlan %s' % segment_id, 'exit',
+                        'interface vlan %s' % segment_id,
+                        'ip address %s/%s' % (fixed_ip, cidr.split('/')[1]),
+                        'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
 
     def test_delete_v4_interface_from_router(self):
         gateway_ip = '10.10.10.1'
         cidrs = ['10.10.10.0/24', '10.11.11.0/24']
         fixed_ip = '10.10.10.15'
+        segment_id = 123
 
         # remove couple of IPv4 subnets from router
         for cidr in cidrs:
             router = {'id': 'r1',
                       'name': 'test-router-1',
                       'tenant_id': 'ten-a',
-                      'seg_id': '123',
+                      'seg_id': '%s' % segment_id,
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
                       'ip_version': 4,
                       'fixed_id': fixed_ip}
 
             self.assertFalse(self.drv.remove_router_interface(None, router))
+            for s in self.drv._servers:
+                cmds = ['enable', 'configure',
+                        'no interface vlan %s' % segment_id,
+                        'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
 
 
 class AristaL3DriverTestCases_v6(base.BaseTestCase):
@@ -683,37 +699,156 @@ class AristaL3DriverTestCases_v6(base.BaseTestCase):
         gateway_ip = '3FFE::1'
         cidrs = ['3FFE::/16', '2001::/16']
         fixed_ip = '3FFE::5'
+        segment_id = 123
 
         # Add couple of IPv6 subnets to router
         for cidr in cidrs:
             router = {'id': 'r1',
                       'name': 'test-router-1',
                       'tenant_id': 'ten-a',
-                      'seg_id': '123',
+                      'seg_id': '%s' % segment_id,
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
                       'ip_version': 6,
                       'fixed_ip': fixed_ip}
 
             self.assertFalse(self.drv.add_router_interface(None, router))
+            for s in self.drv._servers:
+                cmds = ['enable', 'configure', 'ipv6 unicast-routing',
+                        'vlan %s' % segment_id, 'exit',
+                        'interface vlan %s' % segment_id, 'ipv6 enable',
+                        'ipv6 address %s/%s' % (fixed_ip, cidr.split('/')[1]),
+                        'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
 
     def test_delete_v6_interface_from_router(self):
         gateway_ip = '3FFE::1'
         cidrs = ['3FFE::/16', '2001::/16']
         fixed_ip = '3FFE::5'
+        segment_id = 123
 
         # remove couple of IPv6 subnets from router
         for cidr in cidrs:
             router = {'id': 'r1',
                       'name': 'test-router-1',
                       'tenant_id': 'ten-a',
-                      'seg_id': '123',
+                      'seg_id': '%s' % segment_id,
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
                       'ip_version': 6,
                       'fixed_ip': fixed_ip}
 
             self.assertFalse(self.drv.remove_router_interface(None, router))
+            for s in self.drv._servers:
+                cmds = ['enable', 'configure',
+                        'no interface vlan %s' % segment_id,
+                        'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
+
+
+class AristaL3DriverTestCases_MLAG_v4(base.BaseTestCase):
+    """Test cases to test the RPC between Arista Driver and EOS.
+
+    Tests all methods used to send commands between Arista L3 Driver and EOS
+    to program routing functions in Default VRF on MLAG'ed switches using IPv4.
+    """
+
+    def setUp(self):
+        super(AristaL3DriverTestCases_MLAG_v4, self).setUp()
+        setup_arista_config('value', mlag=True)
+        self.drv = arista.AristaL3Driver()
+        self.drv._servers = []
+        self.drv._servers.append(mock.MagicMock())
+        self.drv._servers.append(mock.MagicMock())
+
+    def test_no_exception_on_correct_configuration(self):
+        self.assertIsNotNone(self.drv)
+
+    def test_add_v4_interface_to_router(self):
+        gateway_ip = '10.10.10.1'
+        cidrs = ['10.10.10.0/24', '10.11.11.0/24']
+        fixed_ip = '10.10.10.15'
+        segment_id = 123
+        svi_ips = [['10.10.10.254', '10.10.10.253'],
+                   ['10.11.11.254', '10.11.11.253']]
+
+        # Add couple of IPv6 subnets to router
+        for i, cidr in enumerate(cidrs):
+            router = {'id': 'r1',
+                      'name': 'test-router-1',
+                      'tenant_id': 'ten-a',
+                      'seg_id': '%s' % segment_id,
+                      'cidr': "%s" % cidr,
+                      'gip': "%s" % gateway_ip,
+                      'ip_version': 4,
+                      'fixed_ip': fixed_ip}
+
+            self.assertFalse(self.drv.add_router_interface(None, router))
+            for j, s in enumerate(self.drv._servers):
+                svi_ip = svi_ips[i][j]
+                cmds = ['enable', 'configure', 'ip routing',
+                        'vlan %s' % segment_id, 'exit',
+                        'interface vlan %s' % segment_id,
+                        'ip address %s/%s' % (svi_ip, cidr.split('/')[1]),
+                        'ip virtual-router address %s' % fixed_ip, 'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
+
+    def test_add_v4_interface_to_router_high_fixed_ip(self):
+        gateway_ip = '10.10.10.1'
+        cidrs = ['10.10.10.0/24', '10.11.11.0/24']
+        fixed_ips = ['10.10.10.254', '10.11.11.253']
+        segment_id = 123
+        svi_ips = [['10.10.10.253', '10.10.10.252'],
+                   ['10.11.11.254', '10.11.11.252']]
+
+        # Add couple of IPv6 subnets to router
+        for i, cidr in enumerate(cidrs):
+            fixed_ip = fixed_ips[i]
+            router = {'id': 'r1',
+                      'name': 'test-router-1',
+                      'tenant_id': 'ten-a',
+                      'seg_id': '%s' % segment_id,
+                      'cidr': "%s" % cidr,
+                      'gip': "%s" % gateway_ip,
+                      'ip_version': 4,
+                      'fixed_ip': fixed_ip}
+
+            self.assertFalse(self.drv.add_router_interface(None, router))
+            for j, s in enumerate(self.drv._servers):
+                svi_ip = svi_ips[i][j]
+                cmds = ['enable', 'configure', 'ip routing',
+                        'vlan %s' % segment_id, 'exit',
+                        'interface vlan %s' % segment_id,
+                        'ip address %s/%s' % (svi_ip, cidr.split('/')[1]),
+                        'ip virtual-router address %s' % fixed_ip, 'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
+
+    def test_delete_v4_interface_from_router(self):
+        gateway_ip = '10.10.10.1'
+        cidrs = ['10.10.10.0/24', '10.11.11.0/24']
+        segment_id = 123
+
+        # remove couple of IPv6 subnets from router
+        for cidr in cidrs:
+            router = {'id': 'r1',
+                      'name': 'test-router-1',
+                      'tenant_id': 'ten-a',
+                      'seg_id': '%s' % segment_id,
+                      'cidr': "%s" % cidr,
+                      'gip': "%s" % gateway_ip,
+                      'ip_version': 4}
+
+            self.assertFalse(self.drv.remove_router_interface(None, router))
+            for s in self.drv._servers:
+                cmds = ['enable', 'configure',
+                        'no interface vlan %s' % segment_id,
+                        'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
 
 
 class AristaL3DriverTestCases_MLAG_v6(base.BaseTestCase):
@@ -736,37 +871,87 @@ class AristaL3DriverTestCases_MLAG_v6(base.BaseTestCase):
 
     def test_add_v6_interface_to_router(self):
         gateway_ip = '3FFE::1'
-        cidrs = ['3FFE::/16', '2001::/16']
+        cidrs = ['3FFE::/112', '2001::/112']
         fixed_ip = '3FFE::5'
+        segment_id = 123
+        svi_ips = [['3ffe::fffe', '3ffe::fffd'],
+                   ['2001::fffe', '2001::fffd']]
 
         # Add couple of IPv6 subnets to router
-        for cidr in cidrs:
+        for i, cidr in enumerate(cidrs):
             router = {'id': 'r1',
                       'name': 'test-router-1',
                       'tenant_id': 'ten-a',
-                      'seg_id': '123',
+                      'seg_id': '%s' % segment_id,
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
                       'ip_version': 6,
                       'fixed_ip': fixed_ip}
 
             self.assertFalse(self.drv.add_router_interface(None, router))
+            for j, s in enumerate(self.drv._servers):
+                svi_ip = svi_ips[i][j]
+                cmds = ['enable', 'configure', 'ipv6 unicast-routing',
+                        'vlan %s' % segment_id, 'exit',
+                        'interface vlan %s' % segment_id, 'ipv6 enable',
+                        'ipv6 address %s/%s' % (svi_ip, cidr.split('/')[1]),
+                        'ipv6 virtual-router address %s' % fixed_ip, 'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
+
+    def test_add_v6_interface_to_router_high_fixed_ip(self):
+        gateway_ip = '3FFE::1'
+        cidrs = ['3FFE::/112', '2001::/112']
+        fixed_ips = ['3FFE::FFFE', '2001::FFFD']
+        segment_id = 123
+        svi_ips = [['3ffe::fffd', '3ffe::fffc'],
+                   ['2001::fffe', '2001::fffc']]
+
+        # Add couple of IPv6 subnets to router
+        for i, cidr in enumerate(cidrs):
+            fixed_ip = fixed_ips[i]
+            router = {'id': 'r1',
+                      'name': 'test-router-1',
+                      'tenant_id': 'ten-a',
+                      'seg_id': '%s' % segment_id,
+                      'cidr': "%s" % cidr,
+                      'gip': "%s" % gateway_ip,
+                      'ip_version': 6,
+                      'fixed_ip': fixed_ip}
+
+            self.assertFalse(self.drv.add_router_interface(None, router))
+            for j, s in enumerate(self.drv._servers):
+                svi_ip = svi_ips[i][j]
+                cmds = ['enable', 'configure', 'ipv6 unicast-routing',
+                        'vlan %s' % segment_id, 'exit',
+                        'interface vlan %s' % segment_id, 'ipv6 enable',
+                        'ipv6 address %s/%s' % (svi_ip, cidr.split('/')[1]),
+                        'ipv6 virtual-router address %s' % fixed_ip, 'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
 
     def test_delete_v6_interface_from_router(self):
         gateway_ip = '3FFE::1'
         cidrs = ['3FFE::/16', '2001::/16']
+        segment_id = 123
 
         # remove couple of IPv6 subnets from router
         for cidr in cidrs:
             router = {'id': 'r1',
                       'name': 'test-router-1',
                       'tenant_id': 'ten-a',
-                      'seg_id': '123',
+                      'seg_id': '%s' % segment_id,
                       'cidr': "%s" % cidr,
                       'gip': "%s" % gateway_ip,
                       'ip_version': 6}
 
             self.assertFalse(self.drv.remove_router_interface(None, router))
+            for s in self.drv._servers:
+                cmds = ['enable', 'configure',
+                        'no interface vlan %s' % segment_id,
+                        'exit']
+                s.execute.assert_called_once_with(cmds, keep_alive=True)
+                s.reset_mock()
 
 
 class AristaL3DriverTestCasesMlag_one_switch_failed(base.BaseTestCase):
