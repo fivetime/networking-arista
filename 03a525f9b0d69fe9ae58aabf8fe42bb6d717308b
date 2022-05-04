@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacedc39_1198a589",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-05-04T01:10:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be svi_ip \u003d svi_ips[j][i]? as self.drv._servers has two entities.",
+      "revId": "03a525f9b0d69fe9ae58aabf8fe42bb6d717308b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5965da_e0c73c95",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-05-04T01:10:15Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "03a525f9b0d69fe9ae58aabf8fe42bb6d717308b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
