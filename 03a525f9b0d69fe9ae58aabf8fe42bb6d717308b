@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c55db06_562bf213",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-05-04T01:30:05Z",
+      "side": 1,
+      "message": "No, the way I constructed the svi_ips list was \n\n svi_ips \u003d [[\u00273ffe::fffe\u0027, \u00273ffe::fffd\u0027],\n            [\u00272001::fffe\u0027, \u00272001::fffd\u0027]]\n\nThe outer list elements correspond to the CIDRs (3FFE::/112 and 2001::/112), then the inner elements correspond to each of the servers/MLAG peers. If svi_ips had been constructed as:\n\n svi_ips \u003d [[\u00273ffe::fffe\u0027, \u00272001::fffe\u0027,\n            [\u00273ffe::fffd\u0027, \u00272001::fffd\u0027]]\n\nThen svi_ips[j][i] would be correct",
+      "parentUuid": "bacedc39_1198a589",
+      "revId": "03a525f9b0d69fe9ae58aabf8fe42bb6d717308b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5965da_e0c73c95",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-04T01:10:15Z",
       "side": 1,
       "message": "ditto",
+      "revId": "03a525f9b0d69fe9ae58aabf8fe42bb6d717308b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "624ca6ea_b4e061f2",
+        "filename": "networking_arista/tests/unit/l3Plugin/test_arista_l3_driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-05-04T01:30:05Z",
+      "side": 1,
+      "message": "See above response",
+      "parentUuid": "0b5965da_e0c73c95",
       "revId": "03a525f9b0d69fe9ae58aabf8fe42bb6d717308b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
