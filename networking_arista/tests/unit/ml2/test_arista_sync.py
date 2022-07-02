@@ -177,14 +177,38 @@ class SyncServiceTest(testlib_api.SqlTestCase):
     def test_sync_lock_release_on_failure(self):
         self.sync_service.initialize()
         self.sync_service._rpc = mock.MagicMock()
+        self.sync_service._rpc.get_cvx_uuid.return_value = 'cvx-id'
         self.sync_service.update_neutron_resource = mock.Mock(
             side_effect=arista_exc.AristaRpcError(msg='fail'))
         resource = MechResource('tid', a_const.TENANT_RESOURCE, a_const.CREATE)
         self.sync_service.start()
         self.sync_service._last_sync_time = time.time()
         self.sync_service._cvx_uuid = 'cvx-id'
+        self.sync_service._synchronizing_uuid = 'cvx-id'
         self.mech_queue.put(resource)
         greenthread.sleep(0)
         self.sync_service.stop()
         self.sync_service.wait()
         self.sync_service._rpc.sync_end.assert_called_once()
+
+    def test_failure_after_switchover(self):
+        """Test behaviour of sync fail after CVX switchover
+
+        On sync failure, we should retain old sync UUID and we should not set
+        sync complete on CVX to avoid publishing config based on incomplete
+        state.
+        """
+        self.sync_service.initialize()
+        self.sync_service._rpc = mock.MagicMock()
+        self.sync_service._rpc.get_cvx_uuid.return_value = 'new-id'
+        self.sync_service.start()
+        self.sync_service._cvx_uuid = 'old-id'
+        self.sync_service.tenants.delete_cvx_resources = mock.Mock(
+            side_effect=arista_exc.AristaRpcError(msg='fail'))
+        greenthread.sleep(0)
+        self.sync_service.stop()
+        self.sync_service.wait()
+        self.sync_service._rpc.sync_start.assert_called()
+        self.sync_service._rpc.sync_end.assert_not_called()
+        self.assertEqual(self.sync_service._cvx_uuid, 'old-id')
+        self.assertIsNone(self.sync_service._synchronizing_uuid, 'new-id')
