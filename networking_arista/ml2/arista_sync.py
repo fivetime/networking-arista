@@ -46,6 +46,7 @@ class AristaSyncWorker(worker.BaseWorker):
         self._last_sync_time = 0
         self._cvx_uuid = None
         self._synchronizing_uuid = None
+        self._in_full_sync = False
         self._resources_to_update = list()
 
         self.tenants = resources.Tenants(self._rpc)
@@ -142,6 +143,7 @@ class AristaSyncWorker(worker.BaseWorker):
                                                    resource.action)
 
     def force_full_sync(self):
+        self._in_full_sync = True
         for resource_type in reversed(self.sync_order):
             resource_type.clear_all_data()
 
@@ -255,12 +257,11 @@ class AristaSyncWorker(worker.BaseWorker):
         self._rpc.sync_end()
 
         # Update local uuid if this was a full sync
-        if self._synchronizing_uuid:
+        if self._in_full_sync:
             LOG.info("%(pid)s Full sync for cvx uuid %(uuid)s complete",
                      {'uuid': self._synchronizing_uuid,
                       'pid': os.getpid()})
             self._cvx_uuid = self._synchronizing_uuid
-            self._synchronizing_uuid = None
 
     def sync_loop(self):
         while self._running:
@@ -275,10 +276,11 @@ class AristaSyncWorker(worker.BaseWorker):
                 # Release sync lock if held and at least one full sync was
                 # successful with the current cvx uuid
                 if (self._rpc.current_sync_name is not None and
-                        self._cvx_uuid is not None):
+                        self._cvx_uuid is not None and
+                        self._cvx_uuid == self._synchronizing_uuid):
                     self._rpc.sync_end()
-                self._cvx_uuid = None
                 self._synchronizing_uuid = None
+            self._in_full_sync = False
 
             # Yield to avoid starvation
             greenthread.sleep(random.random())

@@ -3,7 +3,7 @@ FROM registry.access.redhat.com/rhosp13/openstack-neutron-server
 MAINTAINER Arista Networks <openstack-dev@arista.com>
 
 # Modify these values for each Arista ML2 release
-ARG ARISTA_ML2_DRIVER_VERSION="2018.1.19"
+ARG ARISTA_ML2_DRIVER_VERSION="2018.1.21"
 
 ###Required Labels
 LABEL name="rhosp13/openstack-neutron-server-arista-ml2" \
