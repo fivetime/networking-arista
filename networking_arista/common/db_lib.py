@@ -222,7 +222,7 @@ def get_networks(network_id=None):
                                       l3ha_network.network_id == model.id))
         if network_id is not None:
             networks = networks.filter(model.id == network_id)
-    return networks.all()
+        return networks.all()
 
 
 def get_segments(segment_id=None):
@@ -233,7 +233,7 @@ def get_segments(segment_id=None):
         segments = session.query(model).filter_network_type()
         if segment_id is not None:
             segments = segments.filter(model.id == segment_id)
-    return segments.all()
+        return segments.all()
 
 
 def get_instances(device_owners=None, vnic_type=None, instance_id=None):
@@ -258,7 +258,7 @@ def get_instances(device_owners=None, vnic_type=None, instance_id=None):
                      .filter_unnecessary_ports(device_owners, vnic_type))
         if instance_id is not None:
             instances = instances.filter(port_model.device_id == instance_id)
-    return instances.all()
+        return instances.all()
 
 
 def get_dhcp_instances(instance_id=None):
@@ -301,7 +301,7 @@ def get_ports(device_owners=None, vnic_type=None, port_id=None, active=True):
                  .filter_unnecessary_ports(device_owners, vnic_type, active))
         if port_id is not None:
             ports = ports.filter(port_model.id == port_id)
-    return ports.all()
+        return ports.all()
 
 
 def get_dhcp_ports(port_id=None):
@@ -400,9 +400,9 @@ def get_port_bindings(binding_key=None):
                 dist_bindings = dist_bindings.filter(and_(
                     dist_binding_model.port_id == port_id,
                     dist_binding_model.host == host_id))
-    binding_levels = collections.defaultdict(list)
-    for binding, level in bindings.all() + dist_bindings.all():
-        binding_levels[binding].append(level)
+        binding_levels = collections.defaultdict(list)
+        for binding, level in bindings.all() + dist_bindings.all():
+            binding_levels[binding].append(level)
     bindings_with_levels = list()
     for binding, levels in binding_levels.items():
         binding.levels = levels
