@@ -191,56 +191,6 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         self.assertRouterPortDeleted(port['id'])
         self.assertPortBindingDeleted((port['id'], port_host_1))
 
-    def test_dvr_port_race(self):
-        network_tenant = 'net-ten'
-        net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
-                                'admin_state_up': True,
-                                'shared': False,
-                                'provider:physical_network': self.physnet,
-                                'provider:network_type': 'vlan'}}
-        network, net_ctx = self.create_network(net_dict)
-
-        # Create DVR port
-        device_id = 'router-1'
-        port_tenant = 'port-ten'
-        port_host_1 = self.host1
-        port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
-                     'network_id': network['id'],
-                     'admin_state_up': True,
-                     'fixed_ips': [],
-                     'device_id': device_id,
-                     'device_owner': n_const.DEVICE_OWNER_DVR_INTERFACE}
-        port, _ = self.create_port(port_dict)
-        port, port_ctx = self.bind_dvr_to_host(port, port_host_1)
-        self.assertTenantCreated(port_tenant)
-        self.assertRouterCreated(device_id)
-        self.assertRouterPortCreated(port['id'])
-        self.assertPortBindingCreated((port['id'], port_host_1))
-
-        # Bring up a second DVR host, but don't notify the mech_plugin
-        port_host_2 = self.host2
-        port, port_ctx = self.bind_dvr_to_host(
-            port, port_host_2, notify_ml2=False,
-            seg_id=net_ctx.network_segments[0]['id'])
-        self.assertPortBindingCreated((port['id'], port_host_2))
-
-        # Removed the second host
-        self.unbind_dvr_from_host(port, port_host_2)
-        self.assertPortBindingDeleted((port['id'], port_host_2))
-        self.assertTenantCreated(port_tenant)
-        self.assertRouterCreated(device_id)
-        self.assertRouterPortCreated(port['id'])
-        self.assertPortBindingCreated((port['id'], port_host_1))
-
-        # Delete the port
-        self.delete_port(port['id'])
-        self.assertTenantDeleted(port_tenant)
-        self.assertRouterDeleted(device_id)
-        self.assertRouterPortDeleted(port['id'])
-        self.assertPortBindingDeleted((port['id'], port_host_1))
-
     def test_basic_vm_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
