@@ -147,14 +147,6 @@ class AristaSyncWorker(worker.BaseWorker):
         for resource_type in reversed(self.sync_order):
             resource_type.clear_all_data()
 
-    def port_bindings_missing(self):
-        # Check for any DVR port bindings that weren't synced
-        current_port_bindings = self.port_bindings.get_neutron_ids()
-        self.port_bindings.neutron_data_stale = True
-        if current_port_bindings != self.port_bindings.get_neutron_ids():
-            return True
-        return False
-
     def check_if_out_of_sync(self):
         cvx_uuid = self._rpc.get_cvx_uuid()
         out_of_sync = False
@@ -167,11 +159,6 @@ class AristaSyncWorker(worker.BaseWorker):
             self.force_full_sync()
             self._synchronizing_uuid = cvx_uuid
             out_of_sync = True
-        elif self.port_bindings_missing():
-            LOG.info("%(pid)s DVR port bindings out of sync. Triggering sync.",
-                     {'pid': os.getpid()})
-            out_of_sync = True
-
         self._last_sync_time = time.time()
         return out_of_sync
 
