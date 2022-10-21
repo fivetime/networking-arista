@@ -1,0 +1,8 @@
+Code-Review+2: nlahouti <nader.lahouti@gmail.com>
+Workflow+1: nlahouti <nader.lahouti@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Fri, 21 Oct 2022 00:39:55 +0000
+Reviewed-on: https://review.opendev.org/c/x/networking-arista/+/862188
+Project: x/networking-arista
+Branch: refs/heads/stable/ussuri
