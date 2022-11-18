@@ -1,8 +1,8 @@
-FROM registry.redhat.io/rhosp-rhel8/openstack-neutron-server:16.1
+FROM registry.redhat.io/rhosp-rhel8/openstack-neutron-server:16.2
 MAINTAINER Arista Networks <openstack-dev@arista.com>
 
 # Modify these values for each Arista ML2 release
-ARG ARISTA_ML2_DRIVER_VERSION="2019.2.8"
+ARG ARISTA_ML2_DRIVER_VERSION="2019.2.9"
 
 ###Required Labels
 LABEL name="rhosp16/openstack-neutron-server-arista-ml2" \
