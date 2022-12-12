@@ -13,14 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import itertools
-
 import mock
 from mock import patch
-from neutron_lib.db import api as db_api
+from neutron_lib import context
 from oslo_config import cfg
 
-from neutron.db.models.plugins.ml2 import vlanallocation
 from neutron.tests.unit.plugins.ml2.drivers import test_helpers
 from neutron.tests.unit import testlib_api
 
@@ -84,50 +81,119 @@ class AristaTypeDriverHelpersTest(test_helpers.HelpersTest):
 class VlanSyncServiceTest(testlib_api.SqlTestCase):
     """Test that VLANs are synchronized between EOS and Neutron."""
 
-    def _ensure_in_db(self, assigned, allocated, available):
-        session = db_api.get_reader_session()
-        with session.begin():
-            vlans = session.query(vlanallocation.VlanAllocation).all()
-            for vlan in vlans:
-                self.assertIn(vlan.vlan_id, assigned)
+    def setUp(self):
+        super(VlanSyncServiceTest, self).setUp()
+        self.rpc = mock.MagicMock()
+        self.sync_service = VlanSyncService(self.rpc)
+        self.ctx = context.get_admin_context()
 
-                if vlan.vlan_id in available:
-                    self.assertFalse(vlan.allocated)
-                elif vlan.vlan_id in allocated:
-                    self.assertTrue(vlan.allocated)
+    def tearDown(self):
+        super(VlanSyncServiceTest, self).tearDown()
+        # Cleanup the db
+        utils.delete_vlan_allocation(self.ctx)
+
+    def _ensure_in_db(self, assigned, allocated, available):
+        vlans = utils.get_vlan_allocation(self.ctx)
+        self.assertEqual(len(vlans), len(assigned))
+        used_vlans = []
+        available_vlans = []
+        for vlan in vlans:
+            self.assertIn(vlan.vlan_id, assigned)
+            if vlan.vlan_id in available:
+                self.assertFalse(vlan.allocated)
+                available_vlans.append(vlan.vlan_id)
+            elif vlan.vlan_id in allocated:
+                self.assertTrue(vlan.allocated)
+                used_vlans.append(vlan.vlan_id)
+        self.assertEqual(set(used_vlans), set(allocated))
+        self.assertEqual(set(available_vlans), set(available))
+
+    def _get_vlan_allocations(self):
+        vlan_allocations = {
+            'available_vlans': [],
+            'allocated_vlans': [],
+        }
+        vlans = utils.get_vlan_allocation(self.ctx)
+        for vlan in vlans:
+            if vlan.allocated:
+                vlan_allocations['allocated_vlans'].append(vlan.vlan_id)
+            else:
+                vlan_allocations['available_vlans'].append(vlan.vlan_id)
+        return vlan_allocations
+
+    def test_synchronization_before_region_sync(self):
+        """Test VLAN sync with empty data from CVX"""
+
+        # Populated VlanAllocations before starting the sync
+        for seg_id in range(2, 500):
+            utils.create_vlan_allocation(self.ctx, segmentation_id=seg_id)
+
+        self.rpc.get_vlan_allocation.return_value = {
+            'assignedVlans': '10, 100',
+            'availableVlans': '',
+            'allocatedVlans': ''
+        }
+        self.sync_service.synchronize()
+
+        self.assertTrue(self.sync_service._force_sync)
+
+        # Verify only assignedVlans exist in the db
+        vlans = self._get_vlan_allocations()
+        assigned_vlans = [10, 100]
+        allocated_vlans = []
+        self.assertEqual(set(vlans['available_vlans']), set(assigned_vlans))
+        self.assertEqual(set(vlans['allocated_vlans']), set(allocated_vlans))
 
     def test_synchronization_test(self):
-        rpc = mock.MagicMock()
+        """Test VLAN sync based on allocated VLANs in db and CVX"""
 
-        rpc.get_vlan_allocation.return_value = {
-            'assignedVlans': '1-10,21-30',
-            'availableVlans': '1-5,21,23,25,27,29',
-            'allocatedVlans': '6-10,22,24,26,28,30'
+        # Add entries to vlan allocation table
+        VLAN_MIN = 100
+        VLAN_MAX = 300
+        for seg_id in range(VLAN_MIN, VLAN_MAX + 1):
+            allocated = seg_id in [VLAN_MIN, VLAN_MAX]
+            utils.create_vlan_allocation(self.ctx, segmentation_id=seg_id,
+                                         allocated=allocated)
+
+        # Test case that vlan resource pool does not have allocated vlans
+        self.rpc.get_vlan_allocation.return_value = {
+            'assignedVlans': '10-20, 50-60, %s, %s' % (VLAN_MIN, VLAN_MAX),
+            'availableVlans': '10-20, 50-60',
+            'allocatedVlans': ''
         }
+        self.sync_service.synchronize()
 
-        assigned = list(itertools.chain(range(1, 11), range(21, 31)))
+        self.assertFalse(self.sync_service._force_sync)
 
-        available = [1, 2, 3, 4, 5, 21, 23, 25, 27, 29]
-        allocated = list(set(assigned) - set(available))
+        allocated_vlans = [VLAN_MIN, VLAN_MAX]
+        available_vlans = list(set(range(10, 21)) | set(range(50, 61)))
+        assigned_vlans = list(set(available_vlans) | set(allocated_vlans))
+        self._ensure_in_db(assigned_vlans, allocated_vlans, available_vlans)
 
-        sync_service = VlanSyncService(rpc)
-        sync_service.synchronize()
+        # Test case that vlan resource pool has updated resources
+        self.rpc.get_vlan_allocation.return_value = {
+            'assignedVlans': '200-220, %s, %s' % (VLAN_MIN, VLAN_MAX),
+            'availableVlans': '200-220',
+            'allocatedVlans': '%s, %s' % (VLAN_MIN, VLAN_MAX)
+        }
+        available_vlans = list(set(range(200, 221)))
+        assigned_vlans = list(set(available_vlans) | set(allocated_vlans))
+        self.sync_service.synchronize()
+        self._ensure_in_db(assigned_vlans, allocated_vlans, available_vlans)
 
-        self._ensure_in_db(assigned, allocated, available)
+    def test_synchronization_test_with_data_from_cvx(self):
+        """Test VLAN sync based on data from CVX"""
 
-        # Call synchronize again which returns different data
-        rpc.get_vlan_allocation.return_value = {
+        self.rpc.get_vlan_allocation.return_value = {
             'assignedVlans': '51-60,71-80',
             'availableVlans': '51-55,71,73,75,77,79',
             'allocatedVlans': '56-60,72,74,76,78,80'
         }
+        assigned_vlans = list(set(range(51, 61)) | set(range(71, 81)))
+        available_vlans = [51, 52, 53, 54, 55, 71, 73, 75, 77, 79]
+        allocated_vlans = list(set(assigned_vlans) - set(available_vlans))
+        self.sync_service.synchronize()
 
-        assigned = list(itertools.chain(range(51, 61), range(71, 81)))
+        self.assertFalse(self.sync_service._force_sync)
 
-        available = [51, 52, 53, 54, 55, 71, 73, 75, 77, 79]
-        allocated = list(set(assigned) - set(available))
-
-        sync_service = VlanSyncService(rpc)
-        sync_service.synchronize()
-
-        self._ensure_in_db(assigned, allocated, available)
+        self._ensure_in_db(assigned_vlans, allocated_vlans, available_vlans)
