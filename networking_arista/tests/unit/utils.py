@@ -27,6 +27,7 @@ from neutron.db.models import l3 as l3_models
 from neutron.db.models import l3ha as l3ha_models
 from neutron.db.models import segment as segment_models
 from neutron.db import models_v2
+from neutron.objects.plugins.ml2 import vlanallocation as vlan_alloc_obj
 from neutron.plugins.ml2 import models as ml2_models
 from neutron.services.trunk import models as t_models
 
@@ -816,3 +817,22 @@ def setup_scenario():
     create_ports(ports)
     create_trunks(trunks)
     create_subports(subports)
+
+
+# VlanAllocation utils
+
+def create_vlan_allocation(ctx, segmentation_id, physical_network='default',
+                           allocated=False):
+    attr = {'physical_network': physical_network,
+            'allocated': allocated,
+            'vlan_id': segmentation_id}
+    alloc = vlan_alloc_obj.VlanAllocation(ctx, **attr)
+    alloc.create()
+
+
+def get_vlan_allocation(ctx):
+    return vlan_alloc_obj.VlanAllocation.get_objects(ctx)
+
+
+def delete_vlan_allocation(ctx):
+    vlan_alloc_obj.VlanAllocation.delete_objects(ctx)
