@@ -13,11 +13,16 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
+import collections
+
+from neutron_lib import constants as n_const
+from neutron_lib import context
 from neutron_lib.db import api as db_api
 from oslo_log import log
 from six import moves
 
-from neutron.db.models.plugins.ml2 import vlanallocation
+from neutron.objects import network as network_obj
+from neutron.objects.plugins.ml2 import vlanallocation as vlanalloc
 
 from networking_arista._i18n import _LI
 from networking_arista.common.constants import EOS_UNREACHABLE_MSG
@@ -104,44 +109,68 @@ class VlanSyncService(object):
             self._force_sync = True
             return
 
+        LOG.debug('vlan_pool %(vlan)s', {'vlan': vlan_pool})
         self._assigned_vlans = {
-            'default': self._parse_vlan_ranges(vlan_pool['assignedVlans'],
-                                               return_as_ranges=True),
+            'default': self._parse_vlan_ranges(vlan_pool['assignedVlans']),
         }
-
-        assigned_vlans = (
-            self._parse_vlan_ranges(vlan_pool['assignedVlans']))
-        available_vlans = frozenset(
+        cvx_available_vlans = frozenset(
             self._parse_vlan_ranges(vlan_pool['availableVlans']))
-        used_vlans = frozenset(
+        cvx_used_vlans = frozenset(
             self._parse_vlan_ranges(vlan_pool['allocatedVlans']))
+        # Force vlan sync if assignedVlans is empty or availableVlans and
+        # allocatedVlans both are empty in the vlan_pool
+        if not(self._assigned_vlans['default'] and
+               (cvx_available_vlans or cvx_used_vlans)):
+            LOG.info(_LI('Force sync, vlan pool is empty'))
+            self.force_sync()
+            return
 
         self._force_sync = False
 
-        session = db_api.get_writer_session()
-        with session.begin(subtransactions=True):
-            allocs = (
-                session.query(vlanallocation.VlanAllocation).with_for_update())
+        allocated_vlans = {}
+        ctx = context.get_admin_context()
+        with db_api.CONTEXT_READER.using(ctx):
+            for physical_network in self._assigned_vlans:
+                filter = {
+                    'network_type': n_const.TYPE_VLAN,
+                    'physical_network': physical_network,
+                }
+                objs = network_obj.NetworkSegment.get_objects(ctx, **filter)
+                allocated_vlans.update(
+                    {physical_network: [obj.segmentation_id for obj in objs]})
+            LOG.debug('allocated vlans %(vlan)s', {'vlan': allocated_vlans})
 
-            for alloc in allocs:
-                if alloc.physical_network != 'default':
-                    session.delete(alloc)
+        with db_api.CONTEXT_WRITER.using(ctx):
+            physnets = vlanalloc.VlanAllocation.get_physical_networks(ctx)
+            physnets_unconfigured = physnets - set(self._assigned_vlans)
+            if physnets_unconfigured:
+                vlanalloc.VlanAllocation.delete_physical_networks(
+                        ctx, physnets_unconfigured)
 
-                try:
-                    assigned_vlans.remove(alloc.vlan_id)
-                except KeyError:
-                    session.delete(alloc)
-                    continue
+            allocations = collections.defaultdict(list)
+            for alloc in vlanalloc.VlanAllocation.get_objects(ctx):
+                allocations[alloc.physical_network].append(alloc)
 
-                if alloc.allocated and alloc.vlan_id in available_vlans:
-                    alloc.update({"allocated": False})
-                elif not alloc.allocated and alloc.vlan_id in used_vlans:
-                    alloc.update({"allocated": True})
-
-            for vlan_id in sorted(assigned_vlans):
-                allocated = vlan_id in used_vlans
-                alloc = vlanallocation.VlanAllocation(
-                    physical_network='default',
-                    vlan_id=vlan_id,
-                    allocated=allocated)
-                session.add(alloc)
+            for physical_network, vlan_ranges in self._assigned_vlans.items():
+                if physical_network in allocations:
+                    for alloc in allocations[physical_network]:
+                        try:
+                            vlan_ranges.remove(alloc.vlan_id)
+                        except KeyError:
+                            alloc.delete()
+                vlanalloc.VlanAllocation.bulk_create(ctx, physical_network,
+                                                     vlan_ranges)
+                LOG.debug('vlan_ranges: %(vlan)s', {'vlan': vlan_ranges})
+                for vlan_id in vlan_ranges:
+                    allocated = (vlan_id not in cvx_available_vlans and
+                                 (vlan_id in cvx_used_vlans or vlan_id in
+                                 allocated_vlans[physical_network]))
+                    LOG.debug('Updating %(phys)s %(vlan)s %(alloc)s',
+                              {'phys': physical_network, 'vlan': vlan_id,
+                               'alloc': allocated})
+                    vlanalloc.VlanAllocation.update_objects(ctx,
+                                values={'allocated': allocated,
+                                        'vlan_id': vlan_id,
+                                        'physical_network': physical_network},
+                                physical_network=physical_network,
+                                vlan_id=vlan_id)
