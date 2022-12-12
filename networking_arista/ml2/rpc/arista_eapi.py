@@ -157,7 +157,7 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
                   VLANs for the region
         """
         if not self.cli_commands['resource-pool']:
-            LOG.warning(_('The version of CVX you are using does not support'
+            LOG.warning(_('The version of CVX you are using does not support '
                           'arista VLAN type driver.'))
         else:
             cmd = ['show openstack resource-pools region %s' % self.region]
