@@ -27,6 +27,7 @@ from neutron.db.models import l3 as l3_models
 from neutron.db.models import l3ha as l3ha_models
 from neutron.db.models import segment as segment_models
 from neutron.db import models_v2
+from neutron.objects.plugins.ml2 import vlanallocation as vlan_alloc_obj
 from neutron.plugins.ml2 import models as ml2_models
 from neutron.services.trunk import models as t_models
 
@@ -339,6 +340,7 @@ def create_networks(networks):
     with session.begin():
         for network in networks:
             session.add(models_v2.Network(**network))
+    session.commit()
 
 
 def delete_network(network_id):
@@ -347,6 +349,7 @@ def delete_network(network_id):
         network_model = models_v2.Network
         session.query(network_model).filter(
             network_model.id == network_id).delete()
+    session.commit()
 
 
 def delete_networks_for_tenant(tenant_id):
@@ -358,6 +361,7 @@ def delete_networks_for_tenant(tenant_id):
         for network in networks:
             delete_ports_on_network(network.id)
             session.delete(network)
+    session.commit()
 
 
 # Segment utils #
@@ -368,6 +372,7 @@ def create_segments(segments):
     with session.begin():
         for segment in segments:
             session.add(segment_models.NetworkSegment(**segment))
+    session.commit()
 
 
 def delete_segment(segment_id):
@@ -376,6 +381,7 @@ def delete_segment(segment_id):
         segment_model = segment_models.NetworkSegment
         session.query(segment_model).filter(
             segment_model.id == segment_id).delete()
+    session.commit()
 
 
 def delete_segments_for_network(network_id):
@@ -384,6 +390,7 @@ def delete_segments_for_network(network_id):
         segment_model = segment_models.NetworkSegment
         session.query(segment_model).filter(
             segment_model.network_id == network_id).delete()
+    session.commit()
 
 
 def delete_segments_for_tenant(tenant_id):
@@ -396,6 +403,7 @@ def delete_segments_for_tenant(tenant_id):
         for network in networks:
             session.query(segment_model).filter(
                 segment_model.network_id == network.id).delete()
+    session.commit()
 
 
 # Port utils #
@@ -423,6 +431,7 @@ def create_ports(ports):
             for binding_level in binding_levels:
                 binding_level['port_id'] = port['id']
                 session.add(ml2_models.PortBindingLevel(**binding_level))
+    session.commit()
 
 
 def delete_port(port_id):
@@ -431,6 +440,7 @@ def delete_port(port_id):
         port_model = models_v2.Port
         session.query(port_model).filter(
             port_model.id == port_id).delete()
+    session.commit()
 
 
 def delete_ports_on_network(network_id):
@@ -439,6 +449,7 @@ def delete_ports_on_network(network_id):
         port_model = models_v2.Port
         session.query(port_model).filter(
             port_model.network_id == network_id).delete()
+    session.commit()
 
 
 def delete_ports_for_instance(instance_id):
@@ -447,6 +458,7 @@ def delete_ports_for_instance(instance_id):
         port_model = models_v2.Port
         session.query(port_model).filter(
             port_model.device_id == instance_id).delete()
+    session.commit()
 
 
 def delete_ports_for_tenant(tenant_id):
@@ -455,6 +467,7 @@ def delete_ports_for_tenant(tenant_id):
         port_model = models_v2.Port
         session.query(port_model).filter(
             port_model.project_id == tenant_id).delete()
+    session.commit()
 
 
 # Port binding utils #
@@ -483,6 +496,7 @@ def delete_port_binding(port_id, host):
                             dpb_model.host == host))
         for binding in bindings:
             session.delete(binding)
+    session.commit()
 
 
 def remove_switch_binding(port_id, switch_id, intf_id):
@@ -500,6 +514,7 @@ def remove_switch_binding(port_id, switch_id, intf_id):
         binding.profile = json.dumps(profile)
     if len(lli) == 0:
         delete_port_binding(port_id, binding.host)
+    session.commit()
 
 
 # Trunk utils #
@@ -510,6 +525,7 @@ def create_trunks(trunks):
     with session.begin():
         for trunk in trunks:
             session.add(t_models.Trunk(**trunk))
+    session.commit()
 
 
 def create_subports(subports):
@@ -517,6 +533,7 @@ def create_subports(subports):
     with session.begin():
         for subport in subports:
             session.add(t_models.SubPort(**subport))
+    session.commit()
 
 
 # L3 HA Router utils #
@@ -526,6 +543,7 @@ def create_ha_routers(routers):
     with session.begin():
         for router in routers:
             session.add(l3_models.Router(**router))
+    session.commit()
 
 
 def create_ha_router_networks(networks):
@@ -533,6 +551,7 @@ def create_ha_router_networks(networks):
     with session.begin():
         for network in networks:
             session.add(l3ha_models.L3HARouterNetwork(**network))
+    session.commit()
 
 
 def delete_ha_router_for_tenant(tenant_id):
@@ -543,6 +562,7 @@ def delete_ha_router_for_tenant(tenant_id):
             router_model.project_id == tenant_id).all()
         for router in routers:
             session.delete(router)
+    session.commit()
 
 
 def setup_scenario():
@@ -816,3 +836,22 @@ def setup_scenario():
     create_ports(ports)
     create_trunks(trunks)
     create_subports(subports)
+
+
+# VlanAllocation utils
+
+def create_vlan_allocation(ctx, segmentation_id, physical_network='default',
+                           allocated=False):
+    attr = {'physical_network': physical_network,
+            'allocated': allocated,
+            'vlan_id': segmentation_id}
+    alloc = vlan_alloc_obj.VlanAllocation(ctx, **attr)
+    alloc.create()
+
+
+def get_vlan_allocation(ctx):
+    return vlan_alloc_obj.VlanAllocation.get_objects(ctx)
+
+
+def delete_vlan_allocation(ctx):
+    vlan_alloc_obj.VlanAllocation.delete_objects(ctx)
