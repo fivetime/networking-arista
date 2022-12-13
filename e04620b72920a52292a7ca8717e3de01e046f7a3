@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3254ce9_eb3f871f",
+        "filename": "networking_arista/tests/unit/ml2/type_drivers/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-13T02:10:00Z",
+      "side": 0,
+      "message": "I think it\u0027d be good to keep coverage for parsing more complex ranges. Can we add the new test cases in addition to the existing ones? (Possibly as a separate test function)",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "e04620b72920a52292a7ca8717e3de01e046f7a3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

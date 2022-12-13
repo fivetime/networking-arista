@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71be893_f63be052",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-13T02:10:00Z",
+      "side": 1,
+      "message": "I think we should probably update all the sessions in networking_arista/tests/unit/utils.py to call session.commit() - I\u0027m not completely sure how/why they\u0027re passing right now, but I think we shouldn\u0027t rely on that continuing to be the case (and it\u0027s possible that the answer is that we\u0027re not getting the test coverage we think we are.)",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b258f3ef_d0126947",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-13T02:10:00Z",
+      "side": 1,
+      "message": "What does p stand for? Would n_const make more sense?",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a10443b_e7b74844",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-13T02:10:00Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand why we need to copy this here. In theory, the loop that makes use of this is always going to be a no-op. Either the VLAN was previously:\n\n1. Allocated and in the new assignment (we should leave it as is)\n2. Allocated and not in the new assignment (there\u0027s a bug with this, see below)\n3. Not allocated and in the new assignment (we should leave it as is)\n4. Not allocated and not in the new assignment (we delete it on line 160)\n5. Neither allocated, nor assigned and in the new assignment (we create it on line 161)\n6. Neither allocated, nor assigned and not in the new assignment (we should leave it as is)\n\nNone of that handling depends on making any changes in the loop on line 163, so I\u0027m not clear on whether I\u0027m missing something or if we can get rid of this copy and that loop.",
+      "range": {
+        "startLine": 148,
+        "startChar": 16,
+        "endLine": 148,
+        "endChar": 53
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c328a6d3_868cd223",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-13T02:10:00Z",
+      "side": 1,
+      "message": "This is going to create a problem for us. If the network associated with this VLAN is deleted, we need to delete the VLAN from the database, however, if I\u0027m not mistaken, release_segment is just going to mark this as unallocated, thus allowing a future reservation to grab this VLAN even though it\u0027s potentially not in the range configured on CVX.\n\nI think we need to unconditionally delete the VLAN here instead. With it deleted, any attempt to create a network with that VLAN specified should fail, so I think that still works to resolve this bug (while not introducing a new one.)",
+      "range": {
+        "startLine": 154,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a89d085_c668689b",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-13T02:10:00Z",
+      "side": 1,
+      "message": "I\u0027m a bit uneasy about changing the single source of truth for allocated vs. unallocated from CVX to the neutron DB. I think this should probably be logical OR wherein we mark it allocated if it\u0027s allocated in either the neutron DB or CVX (and we should treat all VLANs as allocated on CVX if we get an empty range back for available VLANs (ie. vlan_id not in available_vlans)",
+      "range": {
+        "startLine": 164,
+        "startChar": 20,
+        "endLine": 164,
+        "endChar": 76
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a9811b_44a2476d",
+        "filename": "networking_arista/tests/unit/ml2/type_drivers/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-13T02:10:00Z",
+      "side": 1,
+      "message": "n_const?",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
