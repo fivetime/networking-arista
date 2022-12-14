@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9899221_a2ea8c01",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-14T22:43:47Z",
+      "side": 1,
+      "message": "I think we want to proceed into the loop in this case don\u0027t we? Otherwise, the type_driver is going to be able to assign VLANs that may not actually be available on CVX",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "1573c7e37503ee8f60eb7d13eebc2a87a8a45ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e18aba_dab8d44f",
+        "filename": "networking_arista/tests/unit/ml2/type_drivers/test_arista_type_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2022-12-14T22:43:47Z",
+      "side": 1,
+      "message": "We should also assert that the DB is in the state we expect",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 54
+      },
+      "revId": "1573c7e37503ee8f60eb7d13eebc2a87a8a45ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
