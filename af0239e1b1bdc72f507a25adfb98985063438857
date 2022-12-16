@@ -1,0 +1,57 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de474697_2785b014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T23:06:34Z",
+      "side": 1,
+      "message": "recheck",
+      "revId": "af0239e1b1bdc72f507a25adfb98985063438857",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2ed733_3b353a41",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T23:06:34Z",
+      "side": 1,
+      "message": "\u003e pep8: W292 no newline at end of file\n\nPlease fix.",
+      "parentUuid": "c38337a6_9044613d",
+      "revId": "af0239e1b1bdc72f507a25adfb98985063438857",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3206f43b_6fecf281",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T23:06:34Z",
+      "side": 1,
+      "message": "\u003e pep8: W292 no newline at end of file\n\nPlease fix.",
+      "parentUuid": "9fc5a367_90b6ef06",
+      "revId": "af0239e1b1bdc72f507a25adfb98985063438857",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
