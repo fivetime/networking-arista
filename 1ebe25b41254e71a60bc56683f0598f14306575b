@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf2abf7_a8b69c76",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T22:50:26Z",
+      "side": 1,
+      "message": "\u003e pep8: W391 blank line at end of file\n\nPlease fix.",
+      "parentUuid": "d2acc55c_e10d72fd",
+      "revId": "1ebe25b41254e71a60bc56683f0598f14306575b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd678cf_9c68c713",
+        "filename": "networking_arista/tests/unit/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T22:50:26Z",
+      "side": 1,
+      "message": "\u003e pep8: W391 blank line at end of file\n\nPlease fix.",
+      "parentUuid": "3824775c_522fc0af",
+      "revId": "1ebe25b41254e71a60bc56683f0598f14306575b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
