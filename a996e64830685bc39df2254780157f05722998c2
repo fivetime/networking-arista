@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bea21c9_f9907534",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T21:54:39Z",
+      "side": 1,
+      "message": "\u003e pep8: E126 continuation line over-indented for hanging indent\n\nPlease fix.",
+      "parentUuid": "3d739d53_c10394d1",
+      "revId": "a996e64830685bc39df2254780157f05722998c2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
