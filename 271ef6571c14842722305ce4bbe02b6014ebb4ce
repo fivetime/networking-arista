@@ -48,6 +48,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c524f06_69c0cb3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0fc83c_1a072d9b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b258f3ef_d0126947",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "changed it to n_const",
       "parentUuid": "b258f3ef_d0126947",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbeb613a_e45362ba",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766c7273_ae33e293",
       "range": {
         "startLine": 18,
         "startChar": 37,
@@ -142,6 +190,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e76940_38bfb0ca",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfd74a3_cc0c4e33",
+      "range": {
+        "startLine": 148,
+        "startChar": 16,
+        "endLine": 148,
+        "endChar": 53
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c328a6d3_868cd223",
@@ -189,6 +261,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b27e2c2_51a7b2c0",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50691575_1c6c111d",
+      "range": {
+        "startLine": 154,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a89d085_c668689b",
@@ -226,6 +322,30 @@
       "side": 1,
       "message": "Changed the condition to:\n```\nallocated \u003d (vlan_id not in cvx_available_vlans and \n             vlan_id in cvx_used_vlans or \n             vlan_id in allocated_vlans[physical_network])\n```",
       "parentUuid": "3a89d085_c668689b",
+      "range": {
+        "startLine": 164,
+        "startChar": 20,
+        "endLine": 164,
+        "endChar": 76
+      },
+      "revId": "271ef6571c14842722305ce4bbe02b6014ebb4ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd96162_cc4a7854",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e902fbc_81766ba6",
       "range": {
         "startLine": 164,
         "startChar": 20,

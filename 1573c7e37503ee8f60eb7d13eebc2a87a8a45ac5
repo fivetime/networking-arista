@@ -48,6 +48,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43174c3_95cda87e",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8cb904e_3f53f262",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "1573c7e37503ee8f60eb7d13eebc2a87a8a45ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e18aba_dab8d44f",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The code in line 182-187 verifying that.",
       "parentUuid": "d2e18aba_dab8d44f",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 54
+      },
+      "revId": "1573c7e37503ee8f60eb7d13eebc2a87a8a45ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bb7c5f_4e05698e",
+        "filename": "networking_arista/tests/unit/ml2/type_drivers/test_arista_type_driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5c4866_ec3be612",
       "range": {
         "startLine": 179,
         "startChar": 8,

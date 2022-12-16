@@ -46,6 +46,30 @@
       },
       "revId": "e04620b72920a52292a7ca8717e3de01e046f7a3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9770098_4965cef6",
+        "filename": "networking_arista/tests/unit/ml2/type_drivers/test_arista_type_driver.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T20:09:10Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d0b8988a_6a2b9bb0",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "e04620b72920a52292a7ca8717e3de01e046f7a3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
