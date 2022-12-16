@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4c412d_d81ac3bf",
+        "filename": "networking_arista/ml2/type_drivers/driver_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2022-12-16T21:52:15Z",
+      "side": 1,
+      "message": "\u003e pep8: E128 continuation line under-indented for visual indent\n\nPlease fix.",
+      "parentUuid": "627a99d8_1bc52dfc",
+      "revId": "33c02311249e76c11d42dc0c035fcc8b456dd51e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
