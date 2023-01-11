@@ -16,7 +16,7 @@ SQLAlchemy>=1.4.23 # MIT
 
 # These repos are installed from git in OpenStack CI if the job
 # configures them as required-projects
-neutron # Apache-2.0
+-e git+https://git.openstack.org/openstack/neutron#egg=neutron
 
 # The comment below indicates this project repo is current with neutron-lib
 # and should receive neutron-lib consumption patches as they are released
