@@ -1,6 +1,5 @@
 - project:
     name: x/networking-arista
     templates:
-      - openstack-lower-constraints-jobs-neutron
-      - openstack-python3-zed-jobs-neutron
+      - openstack-python3-antelope-jobs-neutron
       - check-requirements
