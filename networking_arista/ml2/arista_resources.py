@@ -336,17 +336,6 @@ class Dhcps(AristaResourcesBase):
 
 class Routers(AristaResourcesBase):
 
-    def set_router_host_id(device_owner, resource):
-        if device_owner == n_const.DEVICE_OWNER_ROUTER_HA_INTF:
-            return 'HA Router'
-
-        if device_owner == n_const.DEVICE_OWNER_DVR_INTERFACE:
-            return 'distributed'
-
-        if device_owner == n_const.DEVICE_OWNER_ROUTER_INTF:
-            portbinding = getattr(resource, 'PortBinding')
-            return utils.hostname(portbinding.host) if portbinding else ''
-
     def modify_blank_project_id(project_id, resource):
         if len(project_id) == 0:
             l3ha_router = getattr(resource, 'Router')
@@ -357,7 +346,7 @@ class Routers(AristaResourcesBase):
     formatter = [AttributeFormatter('device_id', 'id',
                                     submodel='Port'),
                  AttributeFormatter('device_owner', 'hostId',
-                                    set_router_host_id,
+                                    lambda *args: '(see router ports)',
                                     submodel='Port'),
                  AttributeFormatter('project_id', 'tenantId',
                                     modify_blank_project_id,
