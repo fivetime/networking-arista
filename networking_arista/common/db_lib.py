@@ -264,7 +264,8 @@ def get_router_instances(instance_id=None):
     """Returns filtered list of routers that may be relevant on CVX"""
     return get_instances(device_owners=[n_const.DEVICE_OWNER_DVR_INTERFACE,
                                         n_const.DEVICE_OWNER_ROUTER_HA_INTF,
-                                        n_const.DEVICE_OWNER_ROUTER_INTF],
+                                        n_const.DEVICE_OWNER_ROUTER_INTF,
+                                        n_const.DEVICE_OWNER_ROUTER_GW],
                          instance_id=instance_id)
 
 
@@ -307,7 +308,8 @@ def get_router_ports(port_id=None):
     """Returns filtered list of routers that may be relevant on CVX"""
     return get_ports(device_owners=[n_const.DEVICE_OWNER_DVR_INTERFACE,
                                     n_const.DEVICE_OWNER_ROUTER_HA_INTF,
-                                    n_const.DEVICE_OWNER_ROUTER_INTF],
+                                    n_const.DEVICE_OWNER_ROUTER_INTF,
+                                    n_const.DEVICE_OWNER_ROUTER_GW],
                      port_id=port_id)
 
 
