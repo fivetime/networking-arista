@@ -166,6 +166,7 @@ class AristaDriver(driver_api.MechanismDriver):
             n_const.DEVICE_OWNER_DVR_INTERFACE: a_const.ROUTER_RESOURCE,
             n_const.DEVICE_OWNER_ROUTER_INTF: a_const.ROUTER_RESOURCE,
             n_const.DEVICE_OWNER_ROUTER_HA_INTF: a_const.ROUTER_RESOURCE,
+            n_const.DEVICE_OWNER_ROUTER_GW: a_const.ROUTER_RESOURCE,
             trunk_consts.TRUNK_SUBPORT_OWNER: a_const.VM_RESOURCE}
         if port['device_owner'] in owner_to_type.keys():
             return owner_to_type[port['device_owner']]

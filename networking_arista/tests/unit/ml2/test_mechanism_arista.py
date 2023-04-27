@@ -16,6 +16,7 @@
 import mock
 
 from neutron.tests.common import helpers
+from neutron_lib.api.definitions import external_net as extnet_const
 from neutron_lib import constants as n_const
 from oslo_config import cfg
 
@@ -1325,41 +1326,57 @@ class ManagedPhysnetNoHpbTestCase(ml2_test_base.MechTestBase):
 class BasicL3HARouterTests(object):
 
     def test_create_delete_router(self):
-        ha_router_ports = []
-        router = self.create_router(ha=True)
+        router_ports = []
+        ext_net = None
+        if self.ext_net:
+            ext_net, ext_net_ctx = self.create_network(self.ext_net)
+        router = self.create_router(ha=True, ext_net=ext_net)
         for l3_agent in self.l3_agents:
             port = self.update_routers_states(router['id'], l3_agent)
-            ha_router_ports.append(port)
+            router_ports.append(port)
         ha_network_id = self.get_ha_network(router)
-        ha_segments = self.get_network_segments(ha_network_id)
+        segments = self.get_network_segments(ha_network_id)
+        if self.ext_net:
+            segments.extend(self.get_network_segments(ext_net['id']))
+            router_ports.append(self.plugin.get_port(self.context,
+                                                     router['gw_port_id']))
         self.assertTenantCreated(router['project_id'])
         self.assertL3HANetworkCreated(router, ha_network_id)
         self.assertRouterCreated(router['id'])
         self.assertL3HARouterCreated(router)
-        for port in ha_router_ports:
-            self.assertL3HAPortCreated(router, port['id'])
+        for port in router_ports:
+            if port['device_owner'] != n_const.DEVICE_OWNER_ROUTER_GW:
+                self.assertL3HAPortCreated(router, port['id'])
+            else:
+                self.assertRouterPortCreated(port['id'])
             self.assertPortBindingCreated((port['id'],
                                            port[portbindings.HOST_ID]))
-        self.assertSegmentsCreated(ha_segments)
+        self.assertSegmentsCreated(segments)
 
         # Delete the router
         self.delete_router(router['id'])
-        self.assertRouterPortsDeleted([p['id'] for p in ha_router_ports])
+        if self.ext_net:
+            self.delete_network(ext_net['id'])
+        self.assertRouterPortsDeleted([p['id'] for p in router_ports])
         self.assertRouterDeleted(router['id'])
-        self.assertSegmentsDeleted(ha_segments)
+        self.assertSegmentsDeleted(segments)
         self.assertNetworkDeleted(ha_network_id)
         self.assertTenantDeleted(router['project_id'])
-        for port in ha_router_ports:
+        for port in router_ports:
             self.assertPortBindingDeleted((port['id'],
                                            port[portbindings.HOST_ID]))
 
 
 class BasicRouterTests(object):
+
     def test_create_delete_router(self):
-        router = self.create_router()
         net_list = []
         port_list = []
         segment_list = []
+        ext_net = None
+        if self.ext_net:
+            ext_net, ext_net_ctx = self.create_network(self.ext_net)
+        router = self.create_router(ext_net=ext_net)
         for net in self.net_dict:
             network, net_ctx = self.create_network(net)
             net_list.append((network, net_ctx))
@@ -1369,6 +1386,11 @@ class BasicRouterTests(object):
             intf = self.add_router_interface(router, interface_info)
             self.sync_routers(router['id'], self.l3_agent1['host'])
             port = self.get_legacy_router_port(intf['port_id'])
+            self.assertNotEqual(len(port), 0)
+            port_list.append(port)
+        if self.ext_net:
+            net_list.append((ext_net, ext_net_ctx))
+            port = self.get_legacy_router_port(router['gw_port_id'])
             self.assertNotEqual(len(port), 0)
             port_list.append(port)
         self.assertLegacyRouterCreated(router, self.l3_agent1['host'])
@@ -1396,9 +1418,21 @@ class BasicRouterTests(object):
         network, net_ctx = net_list[1]
         interface_info = {'subnet_id': net_ctx.current['subnets'][0]}
         intf = self.remove_router_interface(router, interface_info)
-        self.assertRouterDeleted(router['id'])
+        # If there's still an external gateway port, the router will
+        # still exist on CVX. Otherwise, it will be deleted
+        if not self.ext_net:
+            self.assertRouterDeleted(router['id'])
+        else:
+            self.assertRouterCreated(router['id'])
         self.assertRouterPortDeleted(intf['port_id'])
         self.assertPortBindingDeleted((intf['port_id'],
+                                       port[portbindings.HOST_ID]))
+
+        # Delete router to delete external gateway port
+        self.delete_router(router['id'])
+        self.assertRouterDeleted(router['id'])
+        self.assertRouterPortDeleted(router['gw_port_id'])
+        self.assertPortBindingDeleted((router['gw_port_id'],
                                        port[portbindings.HOST_ID]))
 
         for network, _ in net_list:
@@ -1483,3 +1517,47 @@ class BasicHpbRouterTestCases(ml2_test_base.L3HARouterTestFramework,
                          for r in range(1, 3)]
         self.total_segments = 4
         self.l3_agents = [self.l3_agent1]
+
+
+class RouterGatewayTestCases(ml2_test_base.L3HARouterTestFramework,
+                             BasicRouterTests):
+    def setUp(self):
+        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        super(RouterGatewayTestCases, self).setUp()
+        self.l3_agent1 = self._register_l3_agent(host=self.host1)
+        self.ext_net = {'network': {'name': 'ext_net',
+                                    'tenant_id': self._tenant_id,
+                                    'admin_state_up': True,
+                                    'shared': False,
+                                    'provider:physical_network': self.physnet,
+                                    'provider:network_type': 'vlan',
+                                    extnet_const.EXTERNAL: True}}
+        self.net_dict = [
+            {'network': {'name': 'net-%d' % r,
+                         'tenant_id': self._tenant_id,
+                         'admin_state_up': True,
+                         'shared': False,
+                         'provider:physical_network': self.physnet,
+                         'provider:network_type': 'vlan'}}
+            for r in range(1, 3)]
+        self.total_segments = 3
+        self.l3_agents = [self.l3_agent1]
+
+
+class RouterGatewayL3HARouterTestCases(ml2_test_base.L3HARouterTestFramework,
+                                       BasicL3HARouterTests):
+
+    def setUp(self):
+        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        super(RouterGatewayL3HARouterTestCases, self).setUp()
+        cfg.CONF.set_override('max_l3_agents_per_router', 2)
+        self.l3_agent1 = self._register_l3_agent(host=self.host1)
+        self.l3_agent2 = self._register_l3_agent(host=self.host2)
+        self.l3_agents = [self.l3_agent1, self.l3_agent2]
+        self.ext_net = {'network': {'name': 'ext_net',
+                                    'tenant_id': self._tenant_id,
+                                    'admin_state_up': True,
+                                    'shared': False,
+                                    'provider:physical_network': self.physnet,
+                                    'provider:network_type': 'vlan',
+                                    extnet_const.EXTERNAL: True}}
