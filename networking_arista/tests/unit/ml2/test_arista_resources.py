@@ -580,23 +580,23 @@ class AristaRouterTest(AristaInstancesTestBase):
         legacy_id_base = n_const.DEVICE_OWNER_ROUTER_INTF + 'normal'
         expect_created = {'%s1' % id_base:
                           {'tenantId': 't1',
-                           'hostId': 'distributed',
+                           'hostId': '(see router ports)',
                            'id': '%s1' % id_base},
                           '%s2' % id_base:
                           {'tenantId': 't2',
-                           'hostId': 'distributed',
+                           'hostId': '(see router ports)',
                            'id': '%s2' % id_base},
                           '%s' % ha_id_base:
                           {'tenantId': 'ha-router-project',
-                           'hostId': 'HA Router',
+                           'hostId': '(see router ports)',
                            'id': '%s' % ha_id_base},
                           '%s1' % legacy_id_base:
                           {'tenantId': 't1',
-                           'hostId': 'host1',
+                           'hostId': '(see router ports)',
                            'id': '%s1' % legacy_id_base},
                           '%s2' % legacy_id_base:
                           {'tenantId': 't2',
-                           'hostId': 'host2',
+                           'hostId': '(see router ports)',
                            'id': '%s2' % legacy_id_base}}
         self.run_scenario(expect_created)
 
@@ -607,15 +607,15 @@ class AristaRouterTest(AristaInstancesTestBase):
         ha_id_base = n_const.DEVICE_OWNER_ROUTER_HA_INTF + 'normal'
         expect_created = {'%s2' % id_base:
                           {'tenantId': 't2',
-                           'hostId': 'distributed',
+                           'hostId': '(see router ports)',
                            'id': '%s2' % id_base},
                           '%s2' % legacy_id_base:
                           {'id': '%s2' % legacy_id_base,
                            'tenantId': 't2',
-                           'hostId': 'host2'},
+                           'hostId': '(see router ports)'},
                           '%s' % ha_id_base:
                           {'tenantId': 'ha-router-project',
-                           'hostId': 'HA Router',
+                           'hostId': '(see router ports)',
                            'id': '%s' % ha_id_base}}
         self.run_scenario(expect_created)
 
