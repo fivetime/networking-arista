@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9552c7_18f67baf",
+        "filename": "networking_arista/tests/unit/ml2/test_mechanism_arista.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2023-05-02T18:34:01Z",
+      "side": 1,
+      "message": "typo: an",
+      "range": {
+        "startLine": 1421,
+        "startChar": 27,
+        "endLine": 1421,
+        "endChar": 30
+      },
+      "revId": "a6bdf69dea60a19824c10c69572c726b9750b2f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
