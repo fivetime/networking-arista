@@ -273,7 +273,6 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                    'device_owner': '',
                    'binding:host_id': None,
                    'binding:profile': None,
-                   'binding:vnic_type': None,
                    'status': n_const.PORT_STATUS_DOWN,
                    portbindings.VIF_TYPE: portbindings.VIF_TYPE_UNBOUND}}
         self.plugin.update_port(self.context, port_id, p_dict)

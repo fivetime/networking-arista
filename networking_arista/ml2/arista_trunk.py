@@ -106,7 +106,6 @@ class AristaTrunkDriver(base.DriverBase):
                 ctx, subport_id,
                 {p_api.RESOURCE_NAME:
                  {portbindings.HOST_ID: None,
-                  portbindings.VNIC_TYPE: None,
                   portbindings.PROFILE: None,
                   'device_owner': '',
                   'device_id': '',
