@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda51fa4_270cd87a",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 10393
+      },
+      "writtenOn": "2024-04-23T18:22:08Z",
+      "side": 1,
+      "message": "\u003e The project template \"openstack-python3-caracal-jobs-neutron\" was not\n\u003e found.\n\nPlease fix.",
+      "parentUuid": "07de62e2_9417de19",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "c31ab79a3be642e409762174d83b491115615ee8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
