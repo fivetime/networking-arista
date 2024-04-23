@@ -1,5 +1,5 @@
 - project:
     name: x/networking-arista
     templates:
-      - openstack-python3-jobs-neutron
+      - openstack-python3-caracal-jobs-neutron
       - check-requirements
