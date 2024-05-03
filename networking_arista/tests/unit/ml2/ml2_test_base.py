@@ -99,6 +99,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                 self.ar_sync.provision_queue = self.drv.provision_queue
             worker.start()
         self.trunk_plugin = directory.get_plugin('trunk')
+        self.trunk_plugin.start_rpc_listeners()
         self.net_count = 0
 
     def tearDown(self):
@@ -135,7 +136,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
             device_list = []
             device_list.append(port['id'])
             if port.get('trunk_details'):
-                trunk_rpc = self.trunk_plugin._rpc_backend._skeleton
+                trunk_rpc = self.trunk_plugin._rpc_server
                 for s in port['trunk_details']['sub_ports']:
                     s['trunk_id'] = port['trunk_details']['trunk_id']
                     trunk_rpc.update_subport_bindings(
@@ -166,7 +167,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                 rpc_plugin.update_device_list(context, **devices_dict)
 
             if port.get('trunk_details'):
-                trunk_rpc = self.trunk_plugin._rpc_backend._skeleton
+                trunk_rpc = self.trunk_plugin._rpc_server
                 trunk_rpc.update_trunk_status(
                     self.context, port['trunk_details']['trunk_id'], 'ACTIVE')
         elif (port.get(portbindings.VNIC_TYPE) == 'normal' and
