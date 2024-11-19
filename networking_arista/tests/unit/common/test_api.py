@@ -33,9 +33,10 @@ class TestEAPIClientInit(testtools.TestCase):
         client = api.EAPIClient(host_ip)
         self.assertEqual(client.host, host_ip)
         self.assertEqual(client.url, 'https://10.20.30.40/command-api')
-        self.assertDictContainsSubset(
-            {'Content-Type': 'application/json', 'Accept': 'application/json'},
-            client.session.headers
+        self.assertLessEqual(
+            {'Content-Type': 'application/json',
+             'Accept': 'application/json'}.items(),
+            client.session.headers.items()
         )
 
     def test_init_enable_verify(self):
