@@ -76,6 +76,9 @@ function configure_arista() {
         iniset $ARISTA_ML2_CONF_FILE arista_type_driver sync_interval $ARISTA_TYPE_DRIVER_SYNC_INTERVAL
     fi
     neutron_server_config_add $ARISTA_ML2_CONF_FILE
+    local all_conf_files
+    all_conf_files=$( echo $NEUTRON_CONF /$Q_PLUGIN_CONF_FILE $ARISTA_ML2_CONF_FILE | sed -e 's/ /;/g' )
+    iniset_multiline $NEUTRON_UWSGI_CONF uwsgi env OS_NEUTRON_CONFIG_DIR= OS_NEUTRON_CONFIG_FILES=$all_conf_files
 }
 
 if [[ "$1" == "stack" && "$2" == "pre-install" ]]; then
