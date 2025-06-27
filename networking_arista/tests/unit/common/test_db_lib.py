@@ -46,7 +46,7 @@ class DbLibTest(testlib_api.SqlTestCase):
         tenants = db_lib.get_tenants()
         expected_tenants = [{'project_id': tenant_1_id},
                             {'project_id': tenant_2_id}]
-        self.assertItemsEqual(tenants, expected_tenants)
+        self.assertCountEqual(tenants, expected_tenants)
 
     def test_get_network_with_no_tenant(self):
         tenant_1_id = 't1'
@@ -76,7 +76,7 @@ class DbLibTest(testlib_api.SqlTestCase):
         tenants = db_lib.get_tenants()
         expected_tenants = [{'project_id': tenant_1_id},
                             {'project_id': tenant_2_id}]
-        self.assertItemsEqual(tenants, expected_tenants)
+        self.assertCountEqual(tenants, expected_tenants)
 
     def test_get_tenants_uniqueness(self):
         tenant_1_id = 't1'
@@ -104,7 +104,7 @@ class DbLibTest(testlib_api.SqlTestCase):
         tenants = db_lib.get_tenants()
         expected_tenants = [{'project_id': tenant_1_id},
                             {'project_id': tenant_2_id}]
-        self.assertItemsEqual(tenants, expected_tenants)
+        self.assertCountEqual(tenants, expected_tenants)
 
     def test_get_tenants_port_network_union(self):
         tenant_1_id = 't1'
@@ -137,7 +137,7 @@ class DbLibTest(testlib_api.SqlTestCase):
                             {'project_id': tenant_2_id},
                             {'project_id': tenant_3_id},
                             {'project_id': tenant_4_id}]
-        self.assertItemsEqual(tenants, expected_tenants)
+        self.assertCountEqual(tenants, expected_tenants)
 
     def test_tenant_provisioned(self):
         tenant_1_id = 't1'
@@ -305,4 +305,4 @@ class DbLibTest(testlib_api.SqlTestCase):
                                   'driver': 'arista'}]}])
         expected_instances = []
         instances = db_lib.get_baremetal_instances(instance_id='')
-        self.assertItemsEqual(instances, expected_instances)
+        self.assertCountEqual(instances, expected_instances)

@@ -34,9 +34,9 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
             self.arista_sec_gp_plugin._port_group_info)
 
     def assertAclsEqual(self, expected_acls, switch_acls):
-        self.assertItemsEqual(expected_acls.keys(), switch_acls.keys())
+        self.assertCountEqual(expected_acls.keys(), switch_acls.keys())
         for acl in expected_acls.keys():
-            self.assertItemsEqual(expected_acls[acl], switch_acls[acl])
+            self.assertCountEqual(expected_acls[acl], switch_acls[acl])
 
     def assertBindingsEqual(self, expected_bindings, switch_bindings):
         switch_intf_to_acl = collections.defaultdict(list)
@@ -45,10 +45,10 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
                 for intf in intfs:
                     switch_intf_to_acl[intf].append(
                         'ip access-group %s %s' % (acl, direction))
-        self.assertItemsEqual(expected_bindings.keys(),
+        self.assertCountEqual(expected_bindings.keys(),
                               switch_intf_to_acl.keys())
         for intf in expected_bindings.keys():
-            self.assertItemsEqual(expected_bindings[intf],
+            self.assertCountEqual(expected_bindings[intf],
                                   switch_intf_to_acl[intf])
 
     def test_synchronize(self):
