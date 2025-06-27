@@ -194,7 +194,7 @@ class AristaResourcesBaseTest(base.BaseTestCase):
         ar.get_neutron_ids = mock.MagicMock()
         ar.get_neutron_ids.return_value = neutron_ids
         # Check that the return is the list of ids in cvx but not neutron
-        self.assertItemsEqual(ar.resource_ids_to_delete(),
+        self.assertCountEqual(ar.resource_ids_to_delete(),
                               cvx_ids - neutron_ids)
 
     def test_resource_ids_to_create(self):
@@ -290,7 +290,7 @@ class AristaResourcesTestBase(testlib_api.SqlTestCase):
         utils.setup_scenario()
         # Create resource tests
         resources_created = self.ar.create_cvx_resources()
-        self.assertItemsEqual(resources_created,
+        self.assertCountEqual(resources_created,
                               expect_created.values())
         self.ar.clear_cvx_data()
 
