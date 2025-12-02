@@ -17,9 +17,10 @@ import logging
 from oslo_log import fixture as log_fixture
 
 import cProfile
-from eventlet import queue
+import functools
 import mock
 from pstats import Stats
+import queue
 
 from neutron_lib.api.definitions import l3 as l3_const
 from neutron_lib.api.definitions import portbindings
@@ -43,6 +44,34 @@ from networking_arista.tests.unit import utils
 
 ENABLE_PROFILER = False
 ENABLE_LOGGING = False
+
+import sqlalchemy
+import threading
+import os
+active = set()
+@sqlalchemy.event.listens_for(sqlalchemy.engine.Engine, "checkout")
+def checkout(dbapi_connection, connection_record, connection_proxy):
+    active.add(threading.current_thread())
+    if len(active) >1:
+        a = list(active)
+
+    #print('> checkout', threading.current_thread())
+
+@sqlalchemy.event.listens_for(sqlalchemy.engine.Engine, "checkin")
+def checkin(dbapi_connection, connection_record):
+    #print('< checkin', threading.current_thread())
+    try:
+       active.remove(threading.current_thread())
+    except KeyError:
+        pass
+
+
+def _serialize_sync(f):
+    @functools.wraps(f)
+    def wrapper(self, *args, **kwargs):
+        with self.cvx.pause_sync_ctx():
+            return f(self, *args, **kwargs)
+    return wrapper
 
 
 class MechTestBase(test_plugin.Ml2PluginV2TestCase):
@@ -90,8 +119,8 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         self.cvx = utils.MockCvx(self.region)
         self.drv = self.driver.mechanism_manager.mech_drivers['arista'].obj
         # multiprocessing.Queue's get() fails to wake up a thread, swap
-        # it out for a LightQueue for testing purposes
-        self.drv.provision_queue = queue.LightQueue()
+        # it out for a stdlib queue.Queue for testing purposes
+        self.drv.provision_queue = queue.Queue()
         for worker in self.driver._workers:
             if isinstance(worker, arista_sync.AristaSyncWorker):
                 self.ar_sync = worker
@@ -114,6 +143,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
             p.sort_stats('cumtime')
             p.print_stats()
 
+    @_serialize_sync
     def _mock_port_update(self, context, port, network_type, segmentation_id,
                           physical_network):
         '''Simulates an L2 agent's response to a port_update notification
@@ -177,6 +207,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                            'host': port.get(portbindings.HOST_ID)}
             rpc_plugin.update_device_down(context, **device_dict)
 
+    @_serialize_sync
     def create_network(self, net_dict):
         network = net_dict.get('network', {})
         network['mtu'] = network.get('mtu', 1450)
@@ -197,9 +228,11 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         n_ctxs = self.plugin.get_network_contexts(self.context, [net['id']])
         return net, n_ctxs[net['id']]
 
+    @_serialize_sync
     def delete_network(self, net_id):
         self.plugin.delete_network(self.context, net_id)
 
+    @_serialize_sync
     def create_port(self, port_dict):
         minimal_port = {'port':
                         {'name': port_dict.get('name'),
@@ -215,12 +248,14 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         p_ctx = self.plugin.get_bound_port_context(self.context, port['id'])
         return port, p_ctx
 
+    @_serialize_sync
     def migrate_port(self, port_id, new_host):
         port_dict = {'port': {'binding:host_id': new_host}}
         port = self.plugin.update_port(self.context, port_id, port_dict)
         p_ctx = self.plugin.get_bound_port_context(self.context, port_id)
         return port, p_ctx
 
+    @_serialize_sync
     def migrate_dhcp_device(self, port_id, new_device):
         port_dict = {'port':
                      {'device_id': n_const.DEVICE_ID_RESERVED_DHCP_PORT}}
@@ -230,6 +265,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         p_ctx = self.plugin.get_bound_port_context(self.context, port_id)
         return port, p_ctx
 
+    @_serialize_sync
     def bind_trunk_to_host(self, port, device_id, host):
         p_dict = {'port':
                   {'device_owner': n_const.DEVICE_OWNER_COMPUTE_PREFIX,
@@ -239,6 +275,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         p_ctx = self.plugin.get_bound_port_context(self.context, port['id'])
         return port, p_ctx
 
+    @_serialize_sync
     def bind_subport_to_trunk(self, port, trunk):
         parent = self.plugin.get_port(self.context, trunk['port_id'])
         p_dict = {'port':
@@ -248,6 +285,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         self.plugin.update_port_status(self.context, port['id'],
                                        n_const.PORT_STATUS_ACTIVE)
 
+    @_serialize_sync
     def unbind_port_from_host(self, port_id):
         p_dict = {'port':
                   {portbindings.HOST_ID: None,
@@ -255,6 +293,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         port = self.plugin.update_port(self.context, port_id, p_dict)
         return port
 
+    @_serialize_sync
     def bind_trunk_to_baremetal(self, port_id, device_id, host,
                                 switch_id, switch_port):
         p_dict = {'port':
@@ -268,6 +307,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         port = self.plugin.update_port(self.context, port_id, p_dict)
         return port
 
+    @_serialize_sync
     def unbind_trunk_from_baremetal(self, port_id):
         p_dict = {'port':
                   {'device_id': '',
@@ -278,6 +318,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                    portbindings.VIF_TYPE: portbindings.VIF_TYPE_UNBOUND}}
         self.plugin.update_port(self.context, port_id, p_dict)
 
+    @_serialize_sync
     def bind_dvr_to_host(self, port, host):
         p_dict = {'port':
                   {'device_id': port['device_id'],
@@ -292,16 +333,27 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                                                    host)
         return port, p_ctx
 
+    @_serialize_sync
     def unbind_dvr_from_host(self, port, host):
         self.plugin.update_port_status(
             self.context, port['id'], n_const.PORT_STATUS_DOWN, host)
 
+    @_serialize_sync
     def set_port_to_error_state(self, port):
         self.plugin.update_port_status(
             self.context, port['id'], n_const.PORT_STATUS_ERROR)
 
+    @_serialize_sync
     def delete_port(self, port_id):
         self.plugin.delete_port(self.context, port_id)
+
+    @_serialize_sync
+    def create_trunk(self, trunk_dict):
+        return self.trunk_plugin.create_trunk(self.context, trunk_dict)
+
+    @_serialize_sync
+    def delete_trunk(self, trunk_id):
+        return self.trunk_plugin.delete_trunk(self.context, trunk_id)
 
     def _get_endpoint(self, resource_type):
         endpoint_map = {
@@ -323,14 +375,16 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         endpoint = self._get_endpoint(resource_type)
 
         def resource_created():
-            return resource_id in self.cvx.endpoint_data[endpoint].keys()
+            with self.cvx.pause_sync_ctx():
+                return resource_id in self.cvx.endpoint_data[endpoint].keys()
         common_utils.wait_until_true(resource_created)
 
     def _assertResourceDeleted(self, resource_type, resource_id):
         endpoint = self._get_endpoint(resource_type)
 
         def resource_deleted():
-            return resource_id not in self.cvx.endpoint_data[endpoint].keys()
+            with self.cvx.pause_sync_ctx():
+                return resource_id not in self.cvx.endpoint_data[endpoint].keys()
         common_utils.wait_until_true(resource_deleted)
 
     def assertTenantCreated(self, tenant_id):
@@ -428,10 +482,11 @@ class L3HARouterTestFramework(MechTestBase):
         self.l3_rpc_cb = l3_rpc.L3RpcCallback()
         self.ext_net = None
 
+    @_serialize_sync
     def create_router(self, ha=False, ext_net=None):
         router_dict = {'router': {'name': 'router',
                                   'admin_state_up': True,
-                                  'tenant_id': self._tenant_id,
+                                  'tenant_id': self._project_id,
                                   'ha': ha,
                                   'distributed': False}}
         if ext_net:
@@ -443,6 +498,7 @@ class L3HARouterTestFramework(MechTestBase):
             self.sync_routers(router['id'], host['host'])
         return router
 
+    @_serialize_sync
     def sync_routers(self, router_id, host):
         """Call to L3 Agent plugin sync_routers
 
@@ -455,29 +511,35 @@ class L3HARouterTestFramework(MechTestBase):
         self.l3_rpc_cb.sync_routers(self.context, host=host,
                                     router_ids=[router_id])
 
+    @_serialize_sync
     def add_router_interface(self, router, interface_info):
         return self.l3_plugin.add_router_interface(self.context, router['id'],
                                                    interface_info)
 
+    @_serialize_sync
     def remove_router_interface(self, router, interface_info):
         return self.l3_plugin.remove_router_interface(self.context,
                                                       router['id'],
                                                       interface_info)
 
+    @_serialize_sync
     def delete_router(self, router_id):
         return self.l3_plugin.delete_router(self.context, router_id)
 
+    @_serialize_sync
     def get_ha_network(self, router):
         networks = [getattr(net, 'Network') for net in db_lib.get_networks()]
         HA_network_name = n_const.HA_NETWORK_NAME % router['project_id']
         net_id = [net.id for net in networks if net.name == HA_network_name]
         return net_id[0]
 
+    @_serialize_sync
     def get_network_segments(self, network_id):
         segments = db_lib.get_segments()
         net_segs = [seg.id for seg in segments if seg.network_id == network_id]
         return net_segs
 
+    @_serialize_sync
     def update_routers_states(self, router_id, l3_agent):
         binding_l3_agent_host = l3_agent['host']
         binding_l3_agent_id = l3_agent['id']
@@ -490,6 +552,7 @@ class L3HARouterTestFramework(MechTestBase):
                    if binding.l3_agent_id == binding_l3_agent_id][0]
         return self.plugin.get_port(self.context, binding.port_id)
 
+    @_serialize_sync
     def get_legacy_router_port(self, port_id):
         return self.plugin.get_port(self.context, port_id)
 
@@ -498,31 +561,34 @@ class L3HARouterTestFramework(MechTestBase):
         HA_network_name = n_const.HA_NETWORK_NAME % router['project_id']
 
         def resource_created():
-            cvx_data = self.cvx.endpoint_data[endpoint]
-            return (cvx_data and net_id in cvx_data and
-                    HA_network_name == cvx_data[net_id]['name'])
+            with self.cvx.pause_sync_ctx():
+                cvx_data = self.cvx.endpoint_data[endpoint]
+                return (cvx_data and net_id in cvx_data and
+                        HA_network_name == cvx_data[net_id]['name'])
         common_utils.wait_until_true(resource_created)
 
     def assertLegacyRouterCreated(self, router, host):
         endpoint = self._get_endpoint('router')
 
         def resource_created():
-            cvx_data = list(self.cvx.endpoint_data[endpoint].values())
-            expected_data = {'hostId': '(see router ports)',
-                             'tenantId': router['project_id'],
-                             'id': router['id']}
-            return cvx_data and cvx_data[0] == expected_data
+            with self.cvx.pause_sync_ctx():
+                cvx_data = list(self.cvx.endpoint_data[endpoint].values())
+                expected_data = {'hostId': '(see router ports)',
+                                 'tenantId': router['project_id'],
+                                 'id': router['id']}
+                return cvx_data and cvx_data[0] == expected_data
         common_utils.wait_until_true(resource_created)
 
     def assertL3HARouterCreated(self, router):
         endpoint = self._get_endpoint('router')
 
         def resource_created():
-            cvx_data = list(self.cvx.endpoint_data[endpoint].values())
-            expected_data = {'hostId': '(see router ports)',
-                             'tenantId': router['project_id'],
-                             'id': router['id']}
-            return cvx_data and cvx_data[0] == expected_data
+            with self.cvx.pause_sync_ctx():
+                cvx_data = list(self.cvx.endpoint_data[endpoint].values())
+                expected_data = {'hostId': '(see router ports)',
+                                 'tenantId': router['project_id'],
+                                 'id': router['id']}
+                return cvx_data and cvx_data[0] == expected_data
         common_utils.wait_until_true(resource_created)
 
     def assertL3HAPortCreated(self, router, port_id):
@@ -530,34 +596,38 @@ class L3HARouterTestFramework(MechTestBase):
         port_name = n_const.HA_PORT_NAME % router['project_id']
 
         def resource_created():
-            cvx_data = self.cvx.endpoint_data[endpoint]
-            return (cvx_data and port_id in cvx_data and all(
-                [cvx_data[port_id]['tenantId'] == router['project_id'],
-                 cvx_data[port_id]['portName'] == port_name,
-                 cvx_data[port_id]['instanceId'] == router['id']]))
+            with self.cvx.pause_sync_ctx():
+                cvx_data = self.cvx.endpoint_data[endpoint]
+                return (cvx_data and port_id in cvx_data and all(
+                    [cvx_data[port_id]['tenantId'] == router['project_id'],
+                     cvx_data[port_id]['portName'] == port_name,
+                     cvx_data[port_id]['instanceId'] == router['id']]))
         common_utils.wait_until_true(resource_created)
 
     def assertSegmentsCreated(self, segments):
         segment_endpoint = self._get_endpoint('segment')
 
         def resource_created():
-            cvx_segments = self.cvx.endpoint_data[segment_endpoint].keys()
-            return cvx_segments and set(cvx_segments) == set(segments)
+            with self.cvx.pause_sync_ctx():
+                cvx_segments = self.cvx.endpoint_data[segment_endpoint].keys()
+                return cvx_segments and set(cvx_segments) == set(segments)
         common_utils.wait_until_true(resource_created)
 
     def assertSegmentsDeleted(self, segments):
         segment_endpoint = self._get_endpoint('segment')
 
         def resource_deleted():
-            cvx_data = self.cvx.endpoint_data[segment_endpoint]
-            cvx_segments = cvx_data.keys()
-            return all(seg not in cvx_segments for seg in segments)
+            with self.cvx.pause_sync_ctx():
+                cvx_data = self.cvx.endpoint_data[segment_endpoint]
+                cvx_segments = cvx_data.keys()
+                return all(seg not in cvx_segments for seg in segments)
         common_utils.wait_until_true(resource_deleted)
 
     def assertRouterPortsDeleted(self, ports):
         endpoint = self._get_endpoint('router_port')
 
         def resource_deleted():
-            cvx_data = self.cvx.endpoint_data[endpoint]
-            return all(port not in cvx_data for port in ports)
+            with self.cvx.pause_sync_ctx():
+                cvx_data = self.cvx.endpoint_data[endpoint]
+                return all(port not in cvx_data for port in ports)
         common_utils.wait_until_true(resource_deleted)

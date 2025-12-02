@@ -16,6 +16,7 @@
 from collections import defaultdict
 import json
 import re
+import threading
 
 from oslo_log import log as logging
 
@@ -55,7 +56,9 @@ class MockCvx(object):
         self.endpoint_data = {}
         self.endpoint_to_id = {}
         self.endpoint_to_class = {}
+        self.current_sync_name = None
         self.region = region
+        self._sync_lock = threading.RLock()
         for cls in resources.__dict__.values():
             if (isinstance(cls, type) and
                     cls.__module__ == resources.__name__ and
@@ -90,10 +93,15 @@ class MockCvx(object):
         return None
 
     def sync_start(self):
+        self._sync_lock.acquire()
         return True
 
     def sync_end(self):
+        self._sync_lock.release()
         return True
+
+    def pause_sync_ctx(self):
+        return self._sync_lock
 
 
 class MockSwitch(object):

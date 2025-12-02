@@ -15,10 +15,9 @@
 
 import os
 import random
+import threading
 import time
 
-from eventlet import event
-from eventlet import greenthread
 from six.moves.queue import Empty
 
 from neutron_lib import worker
@@ -39,7 +38,6 @@ class AristaSyncWorker(worker.BaseWorker):
         self.provision_queue = provision_queue
         self._thread = None
         self._running = False
-        self.done = event.Event()
         self._sync_interval = cfg.CONF.ml2_arista.sync_interval
 
     def initialize(self):
@@ -78,31 +76,33 @@ class AristaSyncWorker(worker.BaseWorker):
                            self.baremetal_ports,
                            self.port_bindings]
 
-    def _on_done(self, gt, *args, **kwargs):
-        self._thread = None
-        self._running = False
-
     def start(self):
         if self._thread is not None:
-            LOG.warning('Arista sync loop has already been started')
-            return
+            # allow any potentially pending threads chance to start
+            time.sleep(1 + random.random())
+
+            if self._thread.is_alive():
+                LOG.warning('Arista sync loop has already been started')
+                return
 
         LOG.info("Arista sync worker started")
         super(AristaSyncWorker, self).start()
         self.initialize()
         self._running = True
         LOG.info("Spawning Arista sync loop")
-        self._thread = greenthread.spawn(self.sync_loop)
-        self._thread.link(self._on_done)
+        self._thread = threading.Thread(target=self.sync_loop)
+        self._thread.start()
 
-    def stop(self, graceful=True):
-        if graceful:
-            self._running = False
-        else:
-            self._thread.kill()
+    def stop(self):
+        self._running = False
 
     def wait(self):
-        return self.done.wait()
+        if self._thread:
+            self._thread.join()
+
+    @property
+    def done(self):
+        return self._thread is None and not self._thread.is_alive()
 
     def reset(self):
         self.stop()
@@ -270,6 +270,4 @@ class AristaSyncWorker(worker.BaseWorker):
             self._in_full_sync = False
 
             # Yield to avoid starvation
-            greenthread.sleep(random.random())
-
-        self.done.send(True)
+            time.sleep(random.random())
