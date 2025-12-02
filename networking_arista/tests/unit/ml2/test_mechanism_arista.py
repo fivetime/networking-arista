@@ -452,7 +452,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'vlan',
                                                'segmentation_id': 123}]}}
-        trunk = self.trunk_plugin.create_trunk(self.context, trunk_dict)
+        trunk = self.create_trunk(trunk_dict)
         self.bind_trunk_to_host(trunkport, device_id, port_host)
         self.assertTenantCreated(port_tenant)
         self.assertVmCreated(device_id)
@@ -463,7 +463,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
 
         # Delete the trunk and subport
         self.unbind_port_from_host(trunkport['id'])
-        self.trunk_plugin.delete_trunk(self.context, trunk['id'])
+        self.delete_trunk(trunk['id'])
         self.delete_port(trunkport['id'])
         self.delete_port(subport['id'])
         self.assertTenantDeleted(port_tenant)
@@ -530,7 +530,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                          'fixed_ips': [],
                          'device_id': '',
                          'device_owner': ''}
-        trunk = self.trunk_plugin.create_trunk(self.context, trunk_dict)
+        trunk = self.create_trunk(trunk_dict)
         self.bind_trunk_to_host(trunkport, device_id, port_host)
         subport2, _ = self.create_port(subport_dict2)
         self.trunk_plugin.add_subports(self.context, trunk['id'],
@@ -557,7 +557,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
 
         # Delete the trunk and remaining subport
         self.unbind_port_from_host(trunkport['id'])
-        self.trunk_plugin.delete_trunk(self.context, trunk['id'])
+        self.delete_trunk(trunk['id'])
         self.delete_port(trunkport['id'])
         self.delete_port(subport['id'])
         self.delete_port(subport2['id'])
@@ -613,7 +613,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
-        self.trunk_plugin.create_trunk(self.context, trunk_dict)
+        self.create_trunk(trunk_dict)
         self.bind_trunk_to_baremetal(trunkport['id'], device_id, port_host,
                                      switch_id, switch_port)
         self.assertTenantCreated(port_tenant)
@@ -685,7 +685,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
-        trunk = self.trunk_plugin.create_trunk(self.context, trunk_dict)
+        trunk = self.create_trunk(trunk_dict)
         self.bind_trunk_to_baremetal(trunkport['id'], device_id, port_host,
                                      switch_id, switch_port)
         self.assertTenantCreated(port_tenant)
@@ -775,7 +775,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                                                'segmentation_id': 'inherit'}]}}
         self.bind_trunk_to_baremetal(trunkport['id'], device_id, port_host,
                                      switch_id, switch_port)
-        self.trunk_plugin.create_trunk(self.context, trunk_dict)
+        self.create_trunk(trunk_dict)
         self.assertTenantCreated(port_tenant)
         self.assertBaremetalCreated(device_id)
         self.assertBaremetalPortCreated(trunkport['id'])
@@ -1487,7 +1487,7 @@ class BasicRouterTestCases(ml2_test_base.L3HARouterTestFramework,
         self.l3_agent1 = self._register_l3_agent(host=self.host1)
         self.net_dict = [
             {'network': {'name': 'net-%d' % r,
-                         'tenant_id': self._tenant_id,
+                         'tenant_id': self._project_id,
                          'admin_state_up': True,
                          'shared': False,
                          'provider:physical_network': self.physnet,
@@ -1511,7 +1511,7 @@ class BasicHpbRouterTestCases(ml2_test_base.L3HARouterTestFramework,
         ghp = mock.patch.object(self.drv.eapi, 'get_host_physnet').start()
         ghp.side_effect = get_host_physnet
         self.net_dict = [{'network': {'name': 'hpb_net-%d' % r,
-                                      'tenant_id': self._tenant_id,
+                                      'tenant_id': self._project_id,
                                       'admin_state_up': True,
                                       'shared': False}}
                          for r in range(1, 3)]
@@ -1526,7 +1526,7 @@ class RouterGatewayTestCases(ml2_test_base.L3HARouterTestFramework,
         super(RouterGatewayTestCases, self).setUp()
         self.l3_agent1 = self._register_l3_agent(host=self.host1)
         self.ext_net = {'network': {'name': 'ext_net',
-                                    'tenant_id': self._tenant_id,
+                                    'tenant_id': self._project_id,
                                     'admin_state_up': True,
                                     'shared': False,
                                     'provider:physical_network': self.physnet,
@@ -1534,7 +1534,7 @@ class RouterGatewayTestCases(ml2_test_base.L3HARouterTestFramework,
                                     extnet_const.EXTERNAL: True}}
         self.net_dict = [
             {'network': {'name': 'net-%d' % r,
-                         'tenant_id': self._tenant_id,
+                         'tenant_id': self._project_id,
                          'admin_state_up': True,
                          'shared': False,
                          'provider:physical_network': self.physnet,
@@ -1555,7 +1555,7 @@ class RouterGatewayL3HARouterTestCases(ml2_test_base.L3HARouterTestFramework,
         self.l3_agent2 = self._register_l3_agent(host=self.host2)
         self.l3_agents = [self.l3_agent1, self.l3_agent2]
         self.ext_net = {'network': {'name': 'ext_net',
-                                    'tenant_id': self._tenant_id,
+                                    'tenant_id': self._project_id,
                                     'admin_state_up': True,
                                     'shared': False,
                                     'provider:physical_network': self.physnet,
