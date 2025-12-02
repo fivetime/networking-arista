@@ -17,8 +17,8 @@ import logging
 from oslo_log import fixture as log_fixture
 
 import cProfile
-from eventlet import queue
 import mock
+import queue
 from pstats import Stats
 
 from neutron_lib.api.definitions import l3 as l3_const
@@ -90,8 +90,8 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         self.cvx = utils.MockCvx(self.region)
         self.drv = self.driver.mechanism_manager.mech_drivers['arista'].obj
         # multiprocessing.Queue's get() fails to wake up a thread, swap
-        # it out for a LightQueue for testing purposes
-        self.drv.provision_queue = queue.LightQueue()
+        # it out for a stdlib queue.Queue for testing purposes
+        self.drv.provision_queue = queue.Queue()
         for worker in self.driver._workers:
             if isinstance(worker, arista_sync.AristaSyncWorker):
                 self.ar_sync = worker
