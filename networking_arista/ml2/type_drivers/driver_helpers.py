@@ -81,9 +81,9 @@ class VlanSyncService(object):
 
     def _region_in_sync(self):
         eos_vlan_assignment_uuid = self._rpc.get_vlan_assignment_uuid()
-        return (self._vlan_assignment_uuid and
-                (self._vlan_assignment_uuid['uuid'] ==
-                 eos_vlan_assignment_uuid['uuid']))
+        return (self._vlan_assignment_uuid
+                and (self._vlan_assignment_uuid['uuid']
+                     == eos_vlan_assignment_uuid['uuid']))
 
     def _set_vlan_assignment_uuid(self):
         try:
@@ -118,8 +118,8 @@ class VlanSyncService(object):
             self._parse_vlan_ranges(vlan_pool['allocatedVlans']))
         # Force vlan sync if assignedVlans is empty or availableVlans and
         # allocatedVlans both are empty in the vlan_pool
-        if not (self._assigned_vlans['default'] and
-               (cvx_available_vlans or cvx_used_vlans)):
+        if not (self._assigned_vlans['default']
+               and (cvx_available_vlans or cvx_used_vlans)):
             LOG.info('Force sync, vlan pool is empty')
             self.force_sync()
         else:
@@ -160,8 +160,8 @@ class VlanSyncService(object):
                                                      vlan_ranges)
                 LOG.debug('vlan_ranges: %(vlan)s', {'vlan': vlan_ranges})
                 for vlan_id in vlan_ranges:
-                    allocated = (vlan_id not in cvx_available_vlans and
-                                 (vlan_id in cvx_used_vlans or vlan_id in
+                    allocated = (vlan_id not in cvx_available_vlans
+                                 and (vlan_id in cvx_used_vlans or vlan_id in
                                  allocated_vlans[physical_network]))
                     LOG.debug('Updating %(phys)s %(vlan)s %(alloc)s',
                               {'phys': physical_network, 'vlan': vlan_id,

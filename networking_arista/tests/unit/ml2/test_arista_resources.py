@@ -49,9 +49,9 @@ class AristaResourcesClassAttrTest(base.BaseTestCase):
                      'PortResourcesBase',
                      'AttributeFormatter']
         for cls in resources.__dict__.values():
-            if (isinstance(cls, type) and
-                    cls.__module__ == resources.__name__ and
-                    cls.__name__ not in whitelist):
+            if (isinstance(cls, type)
+                    and cls.__module__ == resources.__name__
+                    and cls.__name__ not in whitelist):
                 self.assertIsNotNone(cls.formatter)
                 self.assertIsNotNone(cls.id_key)
                 self.assertIsNotNone(cls.endpoint)

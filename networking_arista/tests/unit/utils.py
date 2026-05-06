@@ -58,9 +58,9 @@ class MockCvx(object):
         self.current_sync_name = None
         self.region = region
         for cls in resources.__dict__.values():
-            if (isinstance(cls, type) and
-                    cls.__module__ == resources.__name__ and
-                    cls.__name__ not in whitelist):
+            if (isinstance(cls, type)
+                    and cls.__module__ == resources.__name__
+                    and cls.__name__ not in whitelist):
                 region_endpoint = cls.endpoint % {'region': region}
                 self.endpoint_data[region_endpoint] = {}
                 self.endpoint_to_id[region_endpoint] = cls.id_key
@@ -673,15 +673,15 @@ def setup_scenario():
         hpb_host = 'host2'
         binding_profile = ''
         if vnic_type == 'baremetal':
-            binding_profile = ('{"local_link_information": ' +
-                               '[{"switch_id": "00:11:22:33:44:55", ' +
-                               '"port_id": "Ethernet1"}, ' +
-                               '{"switch_id": "00:11:22:33:44:55", ' +
-                               '"port_id": "Ethernet2"}, ' +
-                               '{"switch_id": "55:44:33:22:11:00", ' +
-                               '"port_id": "Ethernet1/1"}, ' +
-                               '{"switch_id": "55:44:33:22:11:00", ' +
-                               '"port_id": "Ethernet1/2"}]}')
+            binding_profile = ('{"local_link_information": '
+                                 '[{"switch_id": "00:11:22:33:44:55", '
+                                 '"port_id": "Ethernet1"}, '
+                                 '{"switch_id": "00:11:22:33:44:55", '
+                                 '"port_id": "Ethernet2"}, '
+                                 '{"switch_id": "55:44:33:22:11:00", '
+                                 '"port_id": "Ethernet1/1"}, '
+                                 '{"switch_id": "55:44:33:22:11:00", '
+                                 '"port_id": "Ethernet1/2"}]}')
 
         if device_owner == n_const.DEVICE_OWNER_DVR_INTERFACE:
             vif_type = 'distributed'

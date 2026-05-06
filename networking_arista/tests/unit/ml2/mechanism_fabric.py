@@ -36,8 +36,9 @@ class TestFabricDriver(driver_api.MechanismDriver):
         port = context.current
         for segment in context.segments_to_bind:
             physnet = segment.get(driver_api.PHYSICAL_NETWORK)
-            if (not physnet and
-                    segment[driver_api.NETWORK_TYPE] == constants.TYPE_VXLAN):
+            if (not physnet
+                    and (segment[driver_api.NETWORK_TYPE]
+                         == constants.TYPE_VXLAN)):
                 physnet_map = {'host1': 'physnet1',
                                'host2': 'physnet2'}
                 physnet = physnet_map.get(port[portbindings.HOST_ID],

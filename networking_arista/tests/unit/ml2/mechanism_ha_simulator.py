@@ -94,6 +94,6 @@ class AristaHAScaleSimulationDriver(AristaHASimulationDriver):
                        'host': host}
         if vif_type == 'ovs':
             self.plugin_rpc.update_device_up(self.context, **device_dict)
-        elif (port.get(portbindings.VNIC_TYPE) == 'normal' and
-              vif_type == 'unbound'):
+        elif (port.get(portbindings.VNIC_TYPE) == 'normal'
+              and vif_type == 'unbound'):
             self.plugin_rpc.update_device_down(self.context, **device_dict)

@@ -141,8 +141,8 @@ def filter_by_vnic_type(query, vnic_type):
                  dst_binding_model,
                  port_model.id == dst_binding_model.port_id)
              .filter(
-                 (binding_model.vnic_type == vnic_type) |
-                 (dst_binding_model.vnic_type == vnic_type)))
+                 (binding_model.vnic_type == vnic_type)
+                 | (dst_binding_model.vnic_type == vnic_type)))
     return query
 
 
@@ -355,32 +355,32 @@ def get_port_bindings(binding_key=None):
         bindings = (session.query(port_binding_model, aliased_blm)
                     .join(binding_level_model,
                           and_(
-                              port_binding_model.port_id ==
-                              binding_level_model.port_id,
-                              port_binding_model.host ==
-                              binding_level_model.host))
+                              port_binding_model.port_id
+                              == binding_level_model.port_id,
+                              port_binding_model.host
+                              == binding_level_model.host))
                     .filter_unnecessary_ports()
                     .join(aliased_blm,
-                          and_(port_binding_model.port_id ==
-                               aliased_blm.port_id,
-                               port_binding_model.host ==
-                               aliased_blm.host)))
+                          and_(port_binding_model.port_id
+                               == aliased_blm.port_id,
+                               port_binding_model.host
+                               == aliased_blm.host)))
         dist_bindings = (session.query(dist_binding_model, aliased_blm)
                          .join(
                              binding_level_model,
-                             and_(dist_binding_model.port_id ==
-                                  binding_level_model.port_id,
-                                  dist_binding_model.host ==
-                                  binding_level_model.host))
+                             and_(dist_binding_model.port_id
+                                  == binding_level_model.port_id,
+                                  dist_binding_model.host
+                                  == binding_level_model.host))
                          .filter_unnecessary_ports()
                          .filter(dist_binding_model.status.in_([
                                  n_const.PORT_STATUS_BUILD,
                                  n_const.PORT_STATUS_ACTIVE]))
                          .join(aliased_blm,
-                               and_(dist_binding_model.port_id ==
-                                    aliased_blm.port_id,
-                                    dist_binding_model.host ==
-                                    aliased_blm.host)))
+                               and_(dist_binding_model.port_id
+                                    == aliased_blm.port_id,
+                                    dist_binding_model.host
+                                    == aliased_blm.host)))
         if binding_key:
             port_id = binding_key[0]
             if isinstance(binding_key[1], tuple):
@@ -556,10 +556,10 @@ def get_subnet_gateway_ipv4(subnet_id):
                          port_model.network_id,
                          ip_allocation_model.ip_address)
                   .filter(and_(router_model.gw_port_id == port_model.id,
-                               port_model.network_id ==
-                               subnet_model.network_id,
-                               ip_allocation_model.network_id ==
-                               subnet_model.network_id,
+                               port_model.network_id
+                               == subnet_model.network_id,
+                               ip_allocation_model.network_id
+                               == subnet_model.network_id,
                                subnet_model.ip_version == 4,
                                subnet_model.id == subnet_id)).first())
     return _format_gateway_result(result)
@@ -582,10 +582,10 @@ def get_network_gateway_ipv4(network_id):
                          port_model.network_id,
                          ip_allocation_model.ip_address)
                   .filter(and_(router_model.gw_port_id == port_model.id,
-                               port_model.network_id ==
-                               subnet_model.network_id,
-                               ip_allocation_model.network_id ==
-                               subnet_model.network_id,
+                               port_model.network_id
+                               == subnet_model.network_id,
+                               ip_allocation_model.network_id
+                               == subnet_model.network_id,
                                port_model.network_id == network_id,
                                subnet_model.ip_version == 4)).first())
     return _format_gateway_result(result)

@@ -177,8 +177,8 @@ class AristaSyncWorker(worker.BaseWorker):
         return len(self._resources_to_update) > 0
 
     def wait_for_sync_required(self):
-        timeout = (self._sync_interval -
-                   (time.time() - self._last_sync_time))
+        timeout = (self._sync_interval
+                   - (time.time() - self._last_sync_time))
         LOG.info("%(pid)s Arista Sync time %(time)s last sync %(last_sync)s "
                  "timeout %(timeout)s", {'time': time.time(),
                                          'last_sync': self._last_sync_time,
@@ -266,9 +266,9 @@ class AristaSyncWorker(worker.BaseWorker):
                               {'pid': os.getpid()})
                 # Release sync lock if held and at least one full sync was
                 # successful with the current cvx uuid
-                if (self._rpc.current_sync_name is not None and
-                        self._cvx_uuid is not None and
-                        self._cvx_uuid == self._synchronizing_uuid):
+                if (self._rpc.current_sync_name is not None
+                        and self._cvx_uuid is not None
+                        and self._cvx_uuid == self._synchronizing_uuid):
                     self._rpc.sync_end()
                 self._synchronizing_uuid = None
             self._in_full_sync = False

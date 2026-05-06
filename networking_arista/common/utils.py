@@ -56,9 +56,9 @@ LOG = logging.getLogger(__name__)
 def supported_device_owner(device_owner):
 
     if (any([device_owner.startswith(supported_owner) for
-             supported_owner in SUPPORTED_DEVICE_OWNERS]) and
-        not any([device_owner.startswith(unsupported_owner) for
-                 unsupported_owner in UNSUPPORTED_DEVICE_OWNERS])):
+             supported_owner in SUPPORTED_DEVICE_OWNERS])
+        and not any([device_owner.startswith(unsupported_owner) for
+                     unsupported_owner in UNSUPPORTED_DEVICE_OWNERS])):
         return True
 
     LOG.debug('Unsupported device owner: %s', device_owner)

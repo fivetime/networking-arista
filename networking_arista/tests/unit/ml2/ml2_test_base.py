@@ -183,8 +183,8 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
                 trunk_rpc = self.trunk_plugin._rpc_server
                 trunk_rpc.update_trunk_status(
                     self.context, port['trunk_details']['trunk_id'], 'ACTIVE')
-        elif (port.get(portbindings.VNIC_TYPE) == 'normal' and
-              vif_type == 'unbound'):
+        elif (port.get(portbindings.VNIC_TYPE) == 'normal'
+              and vif_type == 'unbound'):
             device_dict = {'agent_id': agent_id,
                            'device': port['id'],
                            'host': port.get(portbindings.HOST_ID)}
@@ -535,8 +535,8 @@ class L3HARouterTestFramework(MechTestBase):
         def resource_created():
             self._drive_sync()
             cvx_data = self.cvx.endpoint_data[endpoint]
-            return (cvx_data and net_id in cvx_data and
-                    HA_network_name == cvx_data[net_id]['name'])
+            return (cvx_data and net_id in cvx_data
+                    and HA_network_name == cvx_data[net_id]['name'])
         common_utils.wait_until_true(resource_created)
 
     def assertLegacyRouterCreated(self, router, host):

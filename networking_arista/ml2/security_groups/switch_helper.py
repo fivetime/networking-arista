@@ -485,8 +485,8 @@ class AristaSecurityGroupSyncHelper(AristaSecurityGroupSwitchHelper):
             rules_to_delete = switch_rules - expected_rules
             rules_to_add = expected_rules - switch_rules
             # Check if ACL requires create or rule changes
-            if (acl in switch_acls and
-                    len(rules_to_add | rules_to_delete) == 0):
+            if (acl in switch_acls
+                    and len(rules_to_add | rules_to_delete) == 0):
                 continue
             switch_cmds.append('ip access-list %s dynamic' % acl)
             # Delete any stale rules

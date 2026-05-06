@@ -109,8 +109,8 @@ class AristaL3SyncWorker(worker.BaseWorker):
         return routers, router_interfaces
 
     def _get_ext_gateway_ip(self, router):
-        if ('external_gateway_info' not in router or
-                router['external_gateway_info'] is None):
+        if ('external_gateway_info' not in router
+                or router['external_gateway_info'] is None):
             return None
         return router.get('gip')
 
@@ -181,10 +181,10 @@ class AristaL3SyncWorker(worker.BaseWorker):
         return eos_vlans
 
     def _get_vrf_default_route(self, vrf, vrf_routes):
-        if (not vrf_routes or
-                'routes' not in vrf_routes or
-                '0.0.0.0/0' not in vrf_routes['routes'] or
-                'vias' not in vrf_routes['routes']['0.0.0.0/0']):
+        if (not vrf_routes
+                or 'routes' not in vrf_routes
+                or '0.0.0.0/0' not in vrf_routes['routes']
+                or 'vias' not in vrf_routes['routes']['0.0.0.0/0']):
             return set()
         result = set()
         for via in vrf_routes['routes']['0.0.0.0/0']['vias']:
@@ -208,10 +208,10 @@ class AristaL3SyncWorker(worker.BaseWorker):
         for server in self._servers:
             eos_svis = self.get_svis(server)
             eos_vlans = self.get_vlans(server)
-            svis_to_delete = (eos_svis - self._protected_vlans -
-                              expected_vlans)
-            vlans_to_delete = (eos_vlans - self._protected_vlans -
-                               expected_vlans)
+            svis_to_delete = (eos_svis - self._protected_vlans
+                              - expected_vlans)
+            vlans_to_delete = (eos_vlans - self._protected_vlans
+                               - expected_vlans)
             delete_cmds = []
             delete_cmds.extend('no interface vlan %s' % svi
                                for svi in svis_to_delete)
@@ -226,8 +226,8 @@ class AristaL3SyncWorker(worker.BaseWorker):
                 if self._vrf_default_route:
                     eos_vrf_gateway = self.get_vrf_default_routes(server)
 
-                    vrf_gw_to_delete = (eos_vrf_gateway -
-                                        expected_vrf_default_routes)
+                    vrf_gw_to_delete = (eos_vrf_gateway
+                                        - expected_vrf_default_routes)
 
                     delete_cmds.extend(
                         'no ip route vrf %s 0.0.0.0/0' % vrf

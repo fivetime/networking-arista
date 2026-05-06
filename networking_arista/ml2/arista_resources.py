@@ -284,8 +284,8 @@ class Networks(AristaResourcesBase):
 
     def _is_shared(rbac_entries, resource):
         for entry in rbac_entries:
-            if (entry.action == 'access_as_shared' and
-                    entry.target_project == '*'):
+            if (entry.action == 'access_as_shared'
+                    and entry.target_project == '*'):
                 return True
         return False
 
@@ -458,8 +458,9 @@ class VmPorts(AristaResourcesBase):
 class BaremetalPorts(AristaResourcesBase):
 
     def _get_vlan_type(device_owner, resource):
-        if (device_owner.startswith(n_const.DEVICE_OWNER_BAREMETAL_PREFIX) or
-                device_owner.startswith(n_const.DEVICE_OWNER_COMPUTE_PREFIX)):
+        if (device_owner.startswith(n_const.DEVICE_OWNER_BAREMETAL_PREFIX)
+                or device_owner.startswith(
+                    n_const.DEVICE_OWNER_COMPUTE_PREFIX)):
             return 'native'
         else:
             return 'allowed'

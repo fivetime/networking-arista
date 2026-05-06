@@ -256,8 +256,8 @@ class AristaDriver(driver_api.MechanismDriver):
                 self.create_network(network, segments)
             self.create_port_binding(port, context.host)
         else:
-            if (context.original_host and
-                    context.status != context.original_status):
+            if (context.original_host
+                    and context.status != context.original_status):
                 self.delete_port_binding(orig_port, context.original_host)
                 self._try_to_release_dynamic_segment(context, migration=True)
 
@@ -355,10 +355,10 @@ class AristaDriver(driver_api.MechanismDriver):
                 if (segment_type == n_const.TYPE_VXLAN and self.manage_fabric):
                     if self._bind_fabric(context, segment):
                         continue
-            elif (port.get(portbindings.VNIC_TYPE) ==
-                  portbindings.VNIC_BAREMETAL):
-                if (not self.managed_physnets or
-                        physnet in self.managed_physnets):
+            elif (port.get(portbindings.VNIC_TYPE)
+                  == portbindings.VNIC_BAREMETAL):
+                if (not self.managed_physnets
+                        or physnet in self.managed_physnets):
                     if self._bind_baremetal_port(context, segment):
                         continue
             LOG.debug("Arista mech driver unable to bind port %(port)s to "
