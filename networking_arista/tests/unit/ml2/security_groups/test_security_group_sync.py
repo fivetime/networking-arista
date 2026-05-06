@@ -85,14 +85,14 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
         self.create_sg_rule('ingress', proto2, cidr, default=False,
                             sg_id=grp2_id)
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port1_dict = {'name': 'port1',
-                      'tenant_id': 't1',
+                      'project_id': 't1',
                       'network_id': network['id'],
                       'admin_state_up': True,
                       'fixed_ips': [],
@@ -107,7 +107,7 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
                       'security_groups': [grp1_id]}
         port1, _ = self.create_port(port1_dict)
         port2_dict = {'name': 'port2',
-                      'tenant_id': 't1',
+                      'project_id': 't1',
                       'network_id': network['id'],
                       'admin_state_up': True,
                       'fixed_ips': [],
@@ -166,14 +166,14 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
         cidr = '10.0.0.0/24'
         grp_id, _ = self.create_sg_rule('egress', proto, cidr)
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -203,14 +203,14 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
         grp2_id, _ = self.create_sg_rule('ingress', proto, cidr,
                                          default=False)
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -317,14 +317,14 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
         switch_info = 'TOR1'
         grp_id, _ = self.create_sg_rule('egress', 'tcp', None)
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -376,14 +376,14 @@ class SecurityGroupSyncTestCase(sg_test_base.SecurityGroupTestBase):
         switch_info = 'TOR1'
         grp_id, _ = self.create_sg_rule('egress', 'tcp', None)
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -424,7 +424,8 @@ class SecurityGroupSyncWorkerTestCase(base.BaseTestCase):
 
     def tearDown(self):
         if self.sync_worker._loop is not None:
-            self.sync_worker._loop.stop()
+            self.sync_worker.stop()
+            self.sync_worker.wait()
         super(SecurityGroupSyncWorkerTestCase, self).tearDown()
 
     def test_start(self):

@@ -29,42 +29,42 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
 
     def test_create_network(self):
         # Test create regular network
-        tenant_id = 'tid'
+        project_id = 'tid'
         reg_net_dict = {'network': {'name': 'net1',
-                                    'tenant_id': tenant_id,
+                                    'project_id': project_id,
                                     'admin_state_up': True,
                                     'shared': False,
                                     'provider:physical_network': self.physnet,
                                     'provider:network_type': 'vlan'}}
         reg_network, reg_n_ctx = self.create_network(reg_net_dict)
-        self.assertTenantCreated(tenant_id)
+        self.assertTenantCreated(project_id)
         self.assertNetworkCreated(reg_network['id'])
         for segment in reg_n_ctx.network_segments:
             self.assertSegmentCreated(segment['id'])
 
         # Test create shared network
         shrd_net_dict = {'network': {'name': 'shared_net',
-                                     'tenant_id': tenant_id,
+                                     'project_id': project_id,
                                      'admin_state_up': True,
                                      'shared': True,
                                      'provider:physical_network': self.physnet,
                                      'provider:network_type': 'vlan'}}
         shared_network, shared_n_ctx = self.create_network(shrd_net_dict)
-        self.assertTenantCreated(tenant_id)
+        self.assertTenantCreated(project_id)
         self.assertNetworkCreated(shared_network['id'])
         for segment in shared_n_ctx.network_segments:
             self.assertSegmentCreated(segment['id'])
 
         # Test delete regular network
         self.delete_network(reg_network['id'])
-        self.assertTenantCreated(tenant_id)
+        self.assertTenantCreated(project_id)
         self.assertNetworkDeleted(reg_network['id'])
         for segment in reg_n_ctx.network_segments:
             self.assertSegmentDeleted(segment['id'])
 
         # Test delete shared network
         self.delete_network(shared_network['id'])
-        self.assertTenantDeleted(tenant_id)
+        self.assertTenantDeleted(project_id)
         self.assertNetworkDeleted(shared_network['id'])
         for segment in shared_n_ctx.network_segments:
             self.assertSegmentDeleted(segment['id'])
@@ -72,7 +72,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_basic_dhcp_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -84,7 +84,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -107,7 +107,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_basic_dvr_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -119,7 +119,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host_1 = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -148,7 +148,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_dvr_port_host_bind_unbind(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -160,7 +160,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host_1 = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -196,7 +196,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_basic_vm_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -208,7 +208,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -231,7 +231,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_basic_baremetal_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -245,7 +245,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         switch_id = '00:11:22:33:44:55'
         switch_port = 'Ethernet1/1'
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -272,7 +272,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_basic_baremetal_mlag(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -288,7 +288,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         switch_2_id = '55:44:33:22:11:00'
         switch_2_port = 'Ethernet2'
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -323,7 +323,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_host_migration(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -335,7 +335,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -367,7 +367,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_dhcp_migration(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': 'physnet1',
@@ -379,7 +379,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -412,14 +412,14 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_vm_trunk_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net1',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network1, _ = self.create_network(net_dict)
         net_dict = {'network': {'name': 'net2',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -431,7 +431,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         trunkport_dict = {'name': 'port1',
-                          'tenant_id': port_tenant,
+                          'project_id': port_tenant,
                           'network_id': network1['id'],
                           'admin_state_up': True,
                           'fixed_ips': [],
@@ -439,7 +439,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                           'device_owner': ''}
         trunkport, _ = self.create_port(trunkport_dict)
         subport_dict = {'name': 'port2',
-                        'tenant_id': port_tenant,
+                        'project_id': port_tenant,
                         'network_id': network2['id'],
                         'admin_state_up': True,
                         'fixed_ips': [],
@@ -448,7 +448,6 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
                                 'project_id': port_tenant,
-                                'tenant_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'vlan',
                                                'segmentation_id': 123}]}}
@@ -476,21 +475,21 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_trunk_add_remove_subport(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net1',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network1, _ = self.create_network(net_dict)
         net_dict = {'network': {'name': 'net2',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network2, _ = self.create_network(net_dict)
         net_dict = {'network': {'name': 'net3',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -502,7 +501,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         trunkport_dict = {'name': 'port1',
-                          'tenant_id': port_tenant,
+                          'project_id': port_tenant,
                           'network_id': network1['id'],
                           'admin_state_up': True,
                           'fixed_ips': [],
@@ -510,7 +509,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                           'device_owner': ''}
         trunkport, _ = self.create_port(trunkport_dict)
         subport_dict = {'name': 'port2',
-                        'tenant_id': port_tenant,
+                        'project_id': port_tenant,
                         'network_id': network2['id'],
                         'admin_state_up': True,
                         'fixed_ips': [],
@@ -519,12 +518,11 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
                                 'project_id': port_tenant,
-                                'tenant_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'vlan',
                                                'segmentation_id': 123}]}}
         subport_dict2 = {'name': 'port3',
-                         'tenant_id': port_tenant,
+                         'project_id': port_tenant,
                          'network_id': network3['id'],
                          'admin_state_up': True,
                          'fixed_ips': [],
@@ -571,14 +569,14 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_baremetal_trunk_basic(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net1',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network1, _ = self.create_network(net_dict)
         net_dict = {'network': {'name': 'net2',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -592,7 +590,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         switch_id = '00:11:22:33:44:55'
         switch_port = 'Ethernet1/1'
         trunkport_dict = {'name': 'port1',
-                          'tenant_id': port_tenant,
+                          'project_id': port_tenant,
                           'network_id': network1['id'],
                           'admin_state_up': True,
                           'fixed_ips': [],
@@ -600,7 +598,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                           'device_owner': ''}
         trunkport, _ = self.create_port(trunkport_dict)
         subport_dict = {'name': 'port2',
-                        'tenant_id': port_tenant,
+                        'project_id': port_tenant,
                         'network_id': network2['id'],
                         'admin_state_up': True,
                         'fixed_ips': [],
@@ -609,7 +607,6 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
                                 'project_id': port_tenant,
-                                'tenant_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
@@ -636,21 +633,21 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_baremetal_trunk_bind_unbind(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net1',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network1, _ = self.create_network(net_dict)
         net_dict = {'network': {'name': 'net2',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network2, _ = self.create_network(net_dict)
         net_dict = {'network': {'name': 'net3',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -664,7 +661,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         switch_id = '00:11:22:33:44:55'
         switch_port = 'Ethernet1/1'
         trunkport_dict = {'name': 'port1',
-                          'tenant_id': port_tenant,
+                          'project_id': port_tenant,
                           'network_id': network1['id'],
                           'admin_state_up': True,
                           'fixed_ips': [],
@@ -672,7 +669,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                           'device_owner': ''}
         trunkport, _ = self.create_port(trunkport_dict)
         subport_dict = {'name': 'port2',
-                        'tenant_id': port_tenant,
+                        'project_id': port_tenant,
                         'network_id': network2['id'],
                         'admin_state_up': True,
                         'fixed_ips': [],
@@ -681,7 +678,6 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
                                 'project_id': port_tenant,
-                                'tenant_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
@@ -698,7 +694,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
             (subport['id'], (switch_id, switch_port)))
 
         subport_dict2 = {'name': 'port3',
-                         'tenant_id': port_tenant,
+                         'project_id': port_tenant,
                          'network_id': network3['id'],
                          'admin_state_up': True,
                          'fixed_ips': [],
@@ -731,14 +727,14 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_baremetal_trunk_pre_bound(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net1',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network1, _ = self.create_network(net_dict)
         net_dict = {'network': {'name': 'net2',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -752,7 +748,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         switch_id = '00:11:22:33:44:55'
         switch_port = 'Ethernet1/1'
         trunkport_dict = {'name': 'port1',
-                          'tenant_id': port_tenant,
+                          'project_id': port_tenant,
                           'network_id': network1['id'],
                           'admin_state_up': True,
                           'fixed_ips': [],
@@ -760,7 +756,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
                           'device_owner': ''}
         trunkport, _ = self.create_port(trunkport_dict)
         subport_dict = {'name': 'port2',
-                        'tenant_id': port_tenant,
+                        'project_id': port_tenant,
                         'network_id': network2['id'],
                         'admin_state_up': True,
                         'fixed_ips': [],
@@ -769,7 +765,6 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         subport, _ = self.create_port(subport_dict)
         trunk_dict = {'trunk': {'port_id': trunkport['id'],
                                 'project_id': port_tenant,
-                                'tenant_id': port_tenant,
                                 'sub_ports': [{'port_id': subport['id'],
                                                'segmentation_type': 'inherit',
                                                'segmentation_id': 'inherit'}]}}
@@ -796,7 +791,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_error_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -808,7 +803,7 @@ class BasicMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -840,7 +835,7 @@ class FQDNFalseTestCase(ml2_test_base.MechTestBase):
     def test_fqdn_false(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -852,7 +847,7 @@ class FQDNFalseTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.fqdnHost
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -884,7 +879,7 @@ class FQDNTrueTestCase(ml2_test_base.MechTestBase):
     def test_fqdn_true(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
@@ -896,7 +891,7 @@ class FQDNTrueTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.fqdnHost
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -926,7 +921,7 @@ class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_basic_hpb_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': None,
@@ -939,7 +934,7 @@ class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -972,7 +967,7 @@ class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
     def test_hpb_dvr_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': None,
@@ -984,7 +979,7 @@ class BasicHpbMechDriverTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host_1 = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -1040,7 +1035,7 @@ class UnmanagedFabricUnmanagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
     def test_unmanaged_fabric_unmanaged_hpb_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': None,
@@ -1053,7 +1048,7 @@ class UnmanagedFabricUnmanagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -1093,7 +1088,7 @@ class ManagedFabricUnmanagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
     def test_managed_fabric_unmanaged_hpb_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': None,
@@ -1106,7 +1101,7 @@ class ManagedFabricUnmanagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -1152,7 +1147,7 @@ class UnmanagedFabricManagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
     def test_unmanaged_fabric_managed_hpb_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': None,
@@ -1165,7 +1160,7 @@ class UnmanagedFabricManagedPhysnetHpbTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -1205,7 +1200,7 @@ class ManagedFabricManagedFabricHpbTestCase(ml2_test_base.MechTestBase):
     def test_managed_fabric_managed_hpb_port(self):
         network_tenant = 'net-ten'
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': network_tenant,
+                                'project_id': network_tenant,
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': None,
@@ -1218,7 +1213,7 @@ class ManagedFabricManagedFabricHpbTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host = self.host1
         port_dict = {'name': 'port1',
-                     'tenant_id': port_tenant,
+                     'project_id': port_tenant,
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -1261,7 +1256,7 @@ class ManagedPhysnetNoHpbTestCase(ml2_test_base.MechTestBase):
         network_tenant = 'net-ten'
         net_dict = {'network':
                     {'name': 'net',
-                     'tenant_id': network_tenant,
+                     'project_id': network_tenant,
                      'admin_state_up': True,
                      'shared': False,
                      'provider:physical_network': self.physnet,
@@ -1270,7 +1265,7 @@ class ManagedPhysnetNoHpbTestCase(ml2_test_base.MechTestBase):
 
         other_net_dict = {'network':
                           {'name': 'net',
-                           'tenant_id': network_tenant,
+                           'project_id': network_tenant,
                            'admin_state_up': True,
                            'shared': False,
                            'provider:physical_network': self.physnet2,
@@ -1282,7 +1277,7 @@ class ManagedPhysnetNoHpbTestCase(ml2_test_base.MechTestBase):
         port_tenant = 'port-ten'
         port_host_1 = self.host1
         port_dict_1 = {'name': 'port1',
-                       'tenant_id': port_tenant,
+                       'project_id': port_tenant,
                        'network_id': network['id'],
                        'admin_state_up': True,
                        'fixed_ips': [],
@@ -1299,7 +1294,7 @@ class ManagedPhysnetNoHpbTestCase(ml2_test_base.MechTestBase):
         device_id_2 = 'vm-2'
         port_host_2 = self.host3
         port_dict_2 = {'name': 'port2',
-                       'tenant_id': port_tenant,
+                       'project_id': port_tenant,
                        'network_id': other_network['id'],
                        'admin_state_up': True,
                        'fixed_ips': [],
@@ -1445,7 +1440,7 @@ class BasicL3HARouterTestCases(ml2_test_base.L3HARouterTestFramework,
                                BasicL3HARouterTests):
 
     def setUp(self):
-        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        cfg.CONF.set_override('project_network_types', 'vlan', 'ml2')
         super(BasicL3HARouterTestCases, self).setUp()
         cfg.CONF.set_override('max_l3_agents_per_router', 2)
         self.l3_agent1 = self._register_l3_agent(host=self.host1)
@@ -1457,7 +1452,7 @@ class BasicHpbL3HARouterTestCases(ml2_test_base.L3HARouterTestFramework,
                                   BasicL3HARouterTests):
     def setUp(self):
         cfg.CONF.set_override('manage_fabric', True, 'ml2_arista')
-        cfg.CONF.set_override('tenant_network_types', 'vxlan', 'ml2')
+        cfg.CONF.set_override('project_network_types', 'vxlan', 'ml2')
         super(BasicHpbL3HARouterTestCases, self).setUp()
         cfg.CONF.set_override('l3_ha', True)
         cfg.CONF.set_override('max_l3_agents_per_router', 3)
@@ -1482,12 +1477,12 @@ class BasicRouterTestCases(ml2_test_base.L3HARouterTestFramework,
                            BasicRouterTests):
 
     def setUp(self):
-        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        cfg.CONF.set_override('project_network_types', 'vlan', 'ml2')
         super(BasicRouterTestCases, self).setUp()
         self.l3_agent1 = self._register_l3_agent(host=self.host1)
         self.net_dict = [
             {'network': {'name': 'net-%d' % r,
-                         'tenant_id': self._tenant_id,
+                         'project_id': self._project_id,
                          'admin_state_up': True,
                          'shared': False,
                          'provider:physical_network': self.physnet,
@@ -1502,7 +1497,7 @@ class BasicHpbRouterTestCases(ml2_test_base.L3HARouterTestFramework,
 
     def setUp(self):
         cfg.CONF.set_override('manage_fabric', True, 'ml2_arista')
-        cfg.CONF.set_override('tenant_network_types', 'vxlan', 'ml2')
+        cfg.CONF.set_override('project_network_types', 'vxlan', 'ml2')
         super(BasicHpbRouterTestCases, self).setUp()
         self.l3_agent1 = self._register_l3_agent(host=self.host1)
 
@@ -1511,7 +1506,7 @@ class BasicHpbRouterTestCases(ml2_test_base.L3HARouterTestFramework,
         ghp = mock.patch.object(self.drv.eapi, 'get_host_physnet').start()
         ghp.side_effect = get_host_physnet
         self.net_dict = [{'network': {'name': 'hpb_net-%d' % r,
-                                      'tenant_id': self._tenant_id,
+                                      'project_id': self._project_id,
                                       'admin_state_up': True,
                                       'shared': False}}
                          for r in range(1, 3)]
@@ -1522,11 +1517,11 @@ class BasicHpbRouterTestCases(ml2_test_base.L3HARouterTestFramework,
 class RouterGatewayTestCases(ml2_test_base.L3HARouterTestFramework,
                              BasicRouterTests):
     def setUp(self):
-        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        cfg.CONF.set_override('project_network_types', 'vlan', 'ml2')
         super(RouterGatewayTestCases, self).setUp()
         self.l3_agent1 = self._register_l3_agent(host=self.host1)
         self.ext_net = {'network': {'name': 'ext_net',
-                                    'tenant_id': self._tenant_id,
+                                    'project_id': self._project_id,
                                     'admin_state_up': True,
                                     'shared': False,
                                     'provider:physical_network': self.physnet,
@@ -1534,7 +1529,7 @@ class RouterGatewayTestCases(ml2_test_base.L3HARouterTestFramework,
                                     extnet_const.EXTERNAL: True}}
         self.net_dict = [
             {'network': {'name': 'net-%d' % r,
-                         'tenant_id': self._tenant_id,
+                         'project_id': self._project_id,
                          'admin_state_up': True,
                          'shared': False,
                          'provider:physical_network': self.physnet,
@@ -1548,14 +1543,14 @@ class RouterGatewayL3HARouterTestCases(ml2_test_base.L3HARouterTestFramework,
                                        BasicL3HARouterTests):
 
     def setUp(self):
-        cfg.CONF.set_override('tenant_network_types', 'vlan', 'ml2')
+        cfg.CONF.set_override('project_network_types', 'vlan', 'ml2')
         super(RouterGatewayL3HARouterTestCases, self).setUp()
         cfg.CONF.set_override('max_l3_agents_per_router', 2)
         self.l3_agent1 = self._register_l3_agent(host=self.host1)
         self.l3_agent2 = self._register_l3_agent(host=self.host2)
         self.l3_agents = [self.l3_agent1, self.l3_agent2]
         self.ext_net = {'network': {'name': 'ext_net',
-                                    'tenant_id': self._tenant_id,
+                                    'project_id': self._project_id,
                                     'admin_state_up': True,
                                     'shared': False,
                                     'provider:physical_network': self.physnet,
