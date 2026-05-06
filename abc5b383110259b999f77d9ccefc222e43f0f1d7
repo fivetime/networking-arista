@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acea0203_aec7843f",
+        "filename": "networking_arista/tests/unit/ml2/ml2_test_base.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2592
+      },
+      "writtenOn": "2026-05-06T19:23:57Z",
+      "side": 1,
+      "message": "\u003e pep8: E402 module level import not at top of file\n\nPlease fix.",
+      "parentUuid": "1344db34_9788503c",
+      "revId": "abc5b383110259b999f77d9ccefc222e43f0f1d7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
