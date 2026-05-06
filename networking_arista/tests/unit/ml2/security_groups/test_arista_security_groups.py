@@ -23,7 +23,7 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
     def test_create_security_group(self):
         sec_group = {'security_group':
                      {'name': 'sg1',
-                      'tenant_id': 't1',
+                      'project_id': 't1',
                       'description': ''}}
         grp = self.plugin.create_security_group(self.context, sec_group,
                                                 default_sg=True)
@@ -42,7 +42,7 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
     def test_delete_security_group(self):
         sec_group = {'security_group':
                      {'name': 'sg1',
-                      'tenant_id': 't1',
+                      'project_id': 't1',
                       'description': ''}}
         grp = self.plugin.create_security_group(self.context, sec_group,
                                                 default_sg=True)
@@ -249,14 +249,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
         for switch in self.switches.values():
             switch.clear_received_commands()
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -296,14 +296,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
         for switch in self.switches.values():
             switch.clear_received_commands()
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -345,14 +345,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
         for switch in self.switches.values():
             switch.clear_received_commands()
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -392,14 +392,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
         switch_info = 'TOR1'
         grp_id, rule = self.create_sg_rule('egress', 'tcp', '10.0.0.0/24')
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -437,14 +437,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
         self.create_port_channel(switch_info, switch_port, port_channel)
         grp_id, rule = self.create_sg_rule('egress', 'tcp', '10.0.0.0/24')
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -484,14 +484,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
         self.create_port_channel(switch2_info, switch_port, port_channel)
         grp_id, rule = self.create_sg_rule('egress', 'tcp', '10.0.0.0/24')
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -528,14 +528,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
     def test_apply_security_group_vm(self):
         grp_id, rule = self.create_sg_rule('egress', 'tcp', '10.0.0.0/24')
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],
@@ -560,14 +560,14 @@ class SecurityGroupCallbacksTestCase(sg_test_base.SecurityGroupTestBase):
         grp2_id, _ = self.create_sg_rule('ingress', proto, cidr,
                                          default=False)
         net_dict = {'network': {'name': 'net',
-                                'tenant_id': 't1',
+                                'project_id': 't1',
                                 'admin_state_up': True,
                                 'shared': False,
                                 'provider:physical_network': self.physnet,
                                 'provider:network_type': 'vlan'}}
         network, _ = self.create_network(net_dict)
         port_dict = {'name': 'port1',
-                     'tenant_id': 't1',
+                     'project_id': 't1',
                      'network_id': network['id'],
                      'admin_state_up': True,
                      'fixed_ips': [],

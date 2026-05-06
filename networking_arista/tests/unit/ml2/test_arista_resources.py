@@ -402,7 +402,7 @@ class AristaNetworkTest(AristaResourcesTestBase):
         # Shared network
         shared_rbac = rbac_models.NetworkRBAC(**{'id': 1,
                                                  'project_id': 't2',
-                                                 'target_tenant': '*',
+                                                 'target_project': '*',
                                                  'action': 'access_as_shared'})
         net2_neutron = {'id': 'n2',
                         'project_id': 't2',
@@ -416,11 +416,11 @@ class AristaNetworkTest(AristaResourcesTestBase):
         # Other RBAC
         other_rbac1 = rbac_models.NetworkRBAC(**{'id': 2,
                                                  'project_id': 't3',
-                                                 'target_tenant': 't1',
+                                                 'target_project': 't1',
                                                  'action': 'access_as_shared'})
         other_rbac2 = rbac_models.NetworkRBAC(**{'id': 3,
                                                  'project_id': 't3',
-                                                 'target_tenant': 't2',
+                                                 'target_project': 't2',
                                                  'action': 'access_as_shared'})
         net3_neutron = {'id': 'n3',
                         'project_id': 't3',

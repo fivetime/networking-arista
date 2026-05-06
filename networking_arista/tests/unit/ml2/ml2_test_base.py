@@ -13,13 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import logging
-from oslo_log import fixture as log_fixture
-
 import cProfile
-from eventlet import queue
+import logging
 import mock
 from pstats import Stats
+import queue
+
+from oslo_log import fixture as log_fixture
 
 from neutron_lib.api.definitions import l3 as l3_const
 from neutron_lib.api.definitions import portbindings
@@ -89,21 +89,34 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         self.region = 'region'
         self.cvx = utils.MockCvx(self.region)
         self.drv = self.driver.mechanism_manager.mech_drivers['arista'].obj
-        # multiprocessing.Queue's get() fails to wake up a thread, swap
-        # it out for a LightQueue for testing purposes
-        self.drv.provision_queue = queue.LightQueue()
+        self.drv.provision_queue = queue.Queue()
         for worker in self.driver._workers:
             if isinstance(worker, arista_sync.AristaSyncWorker):
                 self.ar_sync = worker
                 self.ar_sync._rpc = self.cvx
                 self.ar_sync.provision_queue = self.drv.provision_queue
-            worker.start()
+                # Initialize sync worker state without spawning its
+                # background thread. Tests drive synchronize_resources()
+                # inline from the assertion helpers below to avoid SQLite
+                # races between the worker thread and the test thread on
+                # the shared in-memory DB.
+                self.ar_sync.initialize()
+                self.ar_sync._running = False
+            else:
+                worker.start()
         self.trunk_plugin = directory.get_plugin('trunk')
         self.trunk_plugin.start_rpc_listeners()
         self.net_count = 0
 
     def tearDown(self):
         for worker in self.driver._workers:
+            if isinstance(worker, arista_sync.AristaSyncWorker):
+                while True:
+                    try:
+                        worker.provision_queue.get_nowait()
+                    except queue.Empty:
+                        break
+                continue
             worker.stop()
             worker.wait()
         self.cvx.endpoint_data.clear()
@@ -183,7 +196,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         net = self.plugin.create_network(self.context, net_dict)
         self.plugin.create_subnet(self.context,
                                   {'subnet':
-                                   {'tenant_id': net['tenant_id'],
+                                   {'project_id': net['project_id'],
                                     'name': net['name'],
                                     'network_id': net['id'],
                                     'ip_version': 4,
@@ -203,7 +216,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
     def create_port(self, port_dict):
         minimal_port = {'port':
                         {'name': port_dict.get('name'),
-                         'tenant_id': port_dict.get('tenant_id'),
+                         'project_id': port_dict.get('project_id'),
                          'device_id': port_dict.get('device_id'),
                          'fixed_ips': port_dict.get('fixed_ips'),
                          'network_id': port_dict.get('network_id'),
@@ -319,10 +332,31 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
             'port_binding': 'region/%s/portbinding' % self.region}
         return endpoint_map[resource_type]
 
+    def _drive_sync(self):
+        """Pump queued provisioning events through the sync worker.
+
+        Called from the assertion helpers to advance worker state
+        synchronously on the test thread. This avoids cross-thread SQLite
+        contention on the shared in-memory DB used by the test fixtures.
+        """
+        drained = False
+        while True:
+            try:
+                resource = self.ar_sync.provision_queue.get_nowait()
+            except queue.Empty:
+                break
+            if resource is None:
+                continue
+            self.ar_sync._resources_to_update.append(resource)
+            drained = True
+        if drained or self.ar_sync._resources_to_update:
+            self.ar_sync.synchronize_resources()
+
     def _assertResourceCreated(self, resource_type, resource_id):
         endpoint = self._get_endpoint(resource_type)
 
         def resource_created():
+            self._drive_sync()
             return resource_id in self.cvx.endpoint_data[endpoint].keys()
         common_utils.wait_until_true(resource_created)
 
@@ -330,6 +364,7 @@ class MechTestBase(test_plugin.Ml2PluginV2TestCase):
         endpoint = self._get_endpoint(resource_type)
 
         def resource_deleted():
+            self._drive_sync()
             return resource_id not in self.cvx.endpoint_data[endpoint].keys()
         common_utils.wait_until_true(resource_deleted)
 
@@ -431,7 +466,7 @@ class L3HARouterTestFramework(MechTestBase):
     def create_router(self, ha=False, ext_net=None):
         router_dict = {'router': {'name': 'router',
                                   'admin_state_up': True,
-                                  'tenant_id': self._tenant_id,
+                                  'project_id': self._project_id,
                                   'ha': ha,
                                   'distributed': False}}
         if ext_net:
@@ -498,6 +533,7 @@ class L3HARouterTestFramework(MechTestBase):
         HA_network_name = n_const.HA_NETWORK_NAME % router['project_id']
 
         def resource_created():
+            self._drive_sync()
             cvx_data = self.cvx.endpoint_data[endpoint]
             return (cvx_data and net_id in cvx_data and
                     HA_network_name == cvx_data[net_id]['name'])
@@ -507,6 +543,7 @@ class L3HARouterTestFramework(MechTestBase):
         endpoint = self._get_endpoint('router')
 
         def resource_created():
+            self._drive_sync()
             cvx_data = list(self.cvx.endpoint_data[endpoint].values())
             expected_data = {'hostId': '(see router ports)',
                              'tenantId': router['project_id'],
@@ -518,6 +555,7 @@ class L3HARouterTestFramework(MechTestBase):
         endpoint = self._get_endpoint('router')
 
         def resource_created():
+            self._drive_sync()
             cvx_data = list(self.cvx.endpoint_data[endpoint].values())
             expected_data = {'hostId': '(see router ports)',
                              'tenantId': router['project_id'],
@@ -530,6 +568,7 @@ class L3HARouterTestFramework(MechTestBase):
         port_name = n_const.HA_PORT_NAME % router['project_id']
 
         def resource_created():
+            self._drive_sync()
             cvx_data = self.cvx.endpoint_data[endpoint]
             return (cvx_data and port_id in cvx_data and all(
                 [cvx_data[port_id]['tenantId'] == router['project_id'],
@@ -541,6 +580,7 @@ class L3HARouterTestFramework(MechTestBase):
         segment_endpoint = self._get_endpoint('segment')
 
         def resource_created():
+            self._drive_sync()
             cvx_segments = self.cvx.endpoint_data[segment_endpoint].keys()
             return cvx_segments and set(cvx_segments) == set(segments)
         common_utils.wait_until_true(resource_created)
@@ -549,6 +589,7 @@ class L3HARouterTestFramework(MechTestBase):
         segment_endpoint = self._get_endpoint('segment')
 
         def resource_deleted():
+            self._drive_sync()
             cvx_data = self.cvx.endpoint_data[segment_endpoint]
             cvx_segments = cvx_data.keys()
             return all(seg not in cvx_segments for seg in segments)
@@ -558,6 +599,7 @@ class L3HARouterTestFramework(MechTestBase):
         endpoint = self._get_endpoint('router_port')
 
         def resource_deleted():
+            self._drive_sync()
             cvx_data = self.cvx.endpoint_data[endpoint]
             return all(port not in cvx_data for port in ports)
         common_utils.wait_until_true(resource_deleted)

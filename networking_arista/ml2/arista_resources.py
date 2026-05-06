@@ -285,12 +285,12 @@ class Networks(AristaResourcesBase):
     def _is_shared(rbac_entries, resource):
         for entry in rbac_entries:
             if (entry.action == 'access_as_shared' and
-                    entry.target_tenant == '*'):
+                    entry.target_project == '*'):
                 return True
         return False
 
     def modify_blank_project_id(project_id, resource):
-        if len(project_id) == 0:
+        if not project_id:
             l3ha_network = getattr(resource, 'L3HARouterNetwork')
             if l3ha_network:
                 project_id = l3ha_network.project_id
@@ -337,7 +337,7 @@ class Dhcps(AristaResourcesBase):
 class Routers(AristaResourcesBase):
 
     def modify_blank_project_id(project_id, resource):
-        if len(project_id) == 0:
+        if not project_id:
             l3ha_router = getattr(resource, 'Router')
             if l3ha_router:
                 project_id = l3ha_router.project_id
@@ -403,7 +403,7 @@ class DhcpPorts(AristaResourcesBase):
 class RouterPorts(AristaResourcesBase):
 
     def modify_blank_project_id(project_id, resource):
-        if len(project_id) == 0:
+        if not project_id:
             l3ha_router = getattr(resource, 'Router')
             if l3ha_router:
                 project_id = l3ha_router.project_id

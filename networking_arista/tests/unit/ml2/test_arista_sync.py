@@ -13,9 +13,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from eventlet import greenthread
-from eventlet import queue
 import mock
+import queue
 import time
 
 from neutron_lib.plugins import constants as plugin_constants
@@ -42,7 +41,7 @@ class SyncServiceTest(testlib_api.SqlTestCase):
             "neutron.db.db_base_plugin_v2.NeutronDbPluginV2")
         directory.add_plugin(plugin_constants.CORE, plugin_klass())
         utils.setup_scenario()
-        self.mech_queue = queue.LightQueue()
+        self.mech_queue = queue.Queue()
         self.sync_service = arista_sync.AristaSyncWorker(self.mech_queue)
         self.sync_service._rpc = utils.MockCvx('region')
 
@@ -71,14 +70,15 @@ class SyncServiceTest(testlib_api.SqlTestCase):
         self.sync_service.stop()
         self.sync_service.wait()
         self.assertFalse(self.sync_service._running)
-        self.assertTrue(running_thread.dead)
+        self.assertFalse(running_thread.is_alive())
         self.assertIsNone(self.sync_service._thread)
 
     def test_stop_ungraceful(self):
         self.test_start()
         running_thread = self.sync_service._thread
         self.sync_service.stop(graceful=False)
-        self.assertTrue(running_thread.dead)
+        self.sync_service.wait()
+        self.assertFalse(running_thread.is_alive())
         self.assertIsNone(self.sync_service._thread)
 
     def test_reset(self):
@@ -157,7 +157,7 @@ class SyncServiceTest(testlib_api.SqlTestCase):
         resource = MechResource('tid', a_const.TENANT_RESOURCE, a_const.CREATE)
         self.mech_queue.put(resource)
         # Must yield to allow resource to be available on the queue
-        greenthread.sleep(0)
+        time.sleep(0.05)
         self.assertTrue(self.sync_service.wait_for_mech_driver_update(1))
         self.assertEqual(self.sync_service._resources_to_update, [resource])
 
@@ -181,12 +181,19 @@ class SyncServiceTest(testlib_api.SqlTestCase):
         self.sync_service.update_neutron_resource = mock.Mock(
             side_effect=arista_exc.AristaRpcError(msg='fail'))
         resource = MechResource('tid', a_const.TENANT_RESOURCE, a_const.CREATE)
-        self.sync_service.start()
         self.sync_service._last_sync_time = time.time()
         self.sync_service._cvx_uuid = 'cvx-id'
         self.sync_service._synchronizing_uuid = 'cvx-id'
         self.mech_queue.put(resource)
-        greenthread.sleep(0)
+        # start() calls initialize() internally which would reset the state
+        # set above; patch it out so the thread inherits our preconditions.
+        with mock.patch.object(self.sync_service, 'initialize'):
+            self.sync_service.start()
+        deadline = time.time() + 5
+        while time.time() < deadline:
+            if self.sync_service._rpc.sync_end.called:
+                break
+            time.sleep(0.05)
         self.sync_service.stop()
         self.sync_service.wait()
         self.sync_service._rpc.sync_end.assert_called_once()
@@ -205,7 +212,7 @@ class SyncServiceTest(testlib_api.SqlTestCase):
         self.sync_service._cvx_uuid = 'old-id'
         self.sync_service.tenants.delete_cvx_resources = mock.Mock(
             side_effect=arista_exc.AristaRpcError(msg='fail'))
-        greenthread.sleep(0)
+        time.sleep(0.05)
         self.sync_service.stop()
         self.sync_service.wait()
         self.sync_service._rpc.sync_start.assert_called()
