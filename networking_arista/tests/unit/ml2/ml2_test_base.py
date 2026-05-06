@@ -15,9 +15,9 @@
 
 import cProfile
 import logging
-import mock
 from pstats import Stats
 import queue
+from unittest import mock
 
 from oslo_log import fixture as log_fixture
 

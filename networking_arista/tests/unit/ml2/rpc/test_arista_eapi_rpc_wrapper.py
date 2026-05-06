@@ -13,8 +13,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import mock
 from oslo_config import cfg
+from unittest import mock
 
 from neutron.tests import base
 from neutron.tests.unit import testlib_api

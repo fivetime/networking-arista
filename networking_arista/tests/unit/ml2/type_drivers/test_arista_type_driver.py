@@ -13,10 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import mock
-from mock import patch
 from neutron_lib import context
 from oslo_config import cfg
+from unittest import mock
+from unittest.mock import patch
 
 from neutron.tests.unit.plugins.ml2.drivers import test_helpers
 from neutron.tests.unit import testlib_api

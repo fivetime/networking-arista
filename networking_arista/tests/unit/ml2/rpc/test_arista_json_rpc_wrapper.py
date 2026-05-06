@@ -16,9 +16,9 @@
 import functools
 import operator
 import socket
+from unittest import mock
+from unittest.mock import patch
 
-import mock
-from mock import patch
 from neutron_lib.plugins import constants as plugin_constants
 from neutron_lib.plugins import directory
 from oslo_config import cfg

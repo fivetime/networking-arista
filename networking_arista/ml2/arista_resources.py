@@ -111,7 +111,7 @@ class AristaResourcesBase(object):
                       'pid': os.getpid()})
             return
 
-        assert(len(resource) <= 1)
+        assert len(resource) <= 1
         if resource:
             # Until we start using etcd, we need to unconditionally send the
             # create request because it might have been delete by another
@@ -488,7 +488,7 @@ class PortBindings(AristaResourcesBase):
     @staticmethod
     def maybe_strip_fqdn(id):
         port_id, binding = id
-        if type(binding) != tuple:
+        if not isinstance(binding, tuple):
             binding = utils.hostname(binding)
         return (port_id, binding)
 
@@ -516,7 +516,7 @@ class PortBindings(AristaResourcesBase):
         model = dict()
         port_id, binding = id
         model['portId'] = port_id
-        if type(binding) == tuple:
+        if isinstance(binding, tuple):
             switch, interface = binding
             model['switchBinding'] = [{'switch': switch,
                                        'interface': interface}]

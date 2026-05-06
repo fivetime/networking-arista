@@ -15,8 +15,8 @@
 
 import hashlib
 import itertools
-import mock
 from oslo_config import cfg
+from unittest import mock
 
 from neutron.tests import base
 from neutron.tests.common import test_db_base_plugin_v2

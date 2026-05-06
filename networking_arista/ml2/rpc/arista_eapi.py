@@ -85,7 +85,7 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
             except KeyError:
                 if response.json()['error']['code'] == 1002:
                     for data in response.json()['error']['data']:
-                        if type(data) == dict and 'errors' in data:
+                        if isinstance(data, dict) and 'errors' in data:
                             if const.ERR_CVX_NOT_LEADER in data['errors'][0]:
                                 msg = six.text_type("%s is not the master" % (
                                                     self._server_ip))

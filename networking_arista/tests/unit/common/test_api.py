@@ -13,10 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import mock
 import requests
 from requests import exceptions as requests_exc
 import testtools
+from unittest import mock
 
 from networking_arista.common import api
 

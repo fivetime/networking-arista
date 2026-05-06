@@ -14,7 +14,7 @@
 # limitations under the License.
 
 import copy
-import mock
+from unittest import mock
 
 from neutron.db import rbac_db_models as rbac_models
 from neutron.tests import base
@@ -960,7 +960,7 @@ class AristaPortBindingTest(AristaResourcesTestBase):
         self.ar = resources.PortBindings(self.rpc)
 
     def delete_helper(self, binding_key):
-        if type(binding_key[1]) == tuple:
+        if isinstance(binding_key[1], tuple):
             utils.remove_switch_binding(binding_key[0],
                                         *binding_key[1])
         else:

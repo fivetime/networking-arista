@@ -13,9 +13,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import mock
 import queue
 import time
+from unittest import mock
 
 from neutron_lib.plugins import constants as plugin_constants
 from neutron_lib.plugins import directory

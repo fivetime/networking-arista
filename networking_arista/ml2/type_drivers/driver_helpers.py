@@ -119,7 +119,7 @@ class VlanSyncService(object):
             self._parse_vlan_ranges(vlan_pool['allocatedVlans']))
         # Force vlan sync if assignedVlans is empty or availableVlans and
         # allocatedVlans both are empty in the vlan_pool
-        if not(self._assigned_vlans['default'] and
+        if not (self._assigned_vlans['default'] and
                (cvx_available_vlans or cvx_used_vlans)):
             LOG.info(_LI('Force sync, vlan pool is empty'))
             self.force_sync()

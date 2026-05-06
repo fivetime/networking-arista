@@ -383,7 +383,7 @@ def get_port_bindings(binding_key=None):
                                     aliased_blm.host)))
         if binding_key:
             port_id = binding_key[0]
-            if type(binding_key[1]) == tuple:
+            if isinstance(binding_key[1], tuple):
                 switch_id = binding_key[1][0]
                 switch_port = binding_key[1][1]
                 bindings = bindings.filter(and_(
