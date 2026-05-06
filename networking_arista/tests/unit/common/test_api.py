@@ -13,12 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Importing neutron.tests.common triggers neutron's eventlet monkey_patch util.
-# Without this, the import of requests below will result in an unpatched
-# requests module running in all tests, which will cause strange failures such
-# as maximum recursion depth exceeded in SSL
-import neutron.tests.common  # noqa: F401
-
 import mock
 import requests
 from requests import exceptions as requests_exc

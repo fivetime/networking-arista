@@ -55,6 +55,7 @@ class MockCvx(object):
         self.endpoint_data = {}
         self.endpoint_to_id = {}
         self.endpoint_to_class = {}
+        self.current_sync_name = None
         self.region = region
         for cls in resources.__dict__.values():
             if (isinstance(cls, type) and
@@ -722,7 +723,7 @@ def setup_scenario():
                                     'vif_type': vif_type,
                                     'vnic_type': vnic_type,
                                     'profile': binding_profile},
-                        'tenant_id': 't1',
+                        'project_id': 't1',
                         'id': 'p%d' % port_ctr,
                         'network_id': regular_network['id'],
                         'mac_address': '00:00:00:00:00:%02x' % port_ctr,
@@ -737,7 +738,7 @@ def setup_scenario():
                                 'vif_type': vif_type,
                                 'vnic_type': vnic_type,
                                 'profile': binding_profile},
-                    'tenant_id': 't2',
+                    'project_id': 't2',
                     'id': 'p%d' % port_ctr,
                     'network_id': hpb_network['id'],
                     'mac_address': '00:00:00:00:00:%02x' % port_ctr,
@@ -755,7 +756,7 @@ def setup_scenario():
                                          'vif_type': vif_type,
                                          'vnic_type': vnic_type,
                                          'profile': binding_profile},
-                             'tenant_id': 't1',
+                             'project_id': 't1',
                              'id': 'p%d' % port_ctr,
                              'network_id': regular_network['id'],
                              'mac_address': '10:00:00:00:00:%02x' % port_ctr,
@@ -782,7 +783,7 @@ def setup_scenario():
                                             'vif_type': vif_type,
                                             'vnic_type': vnic_type,
                                             'profile': binding_profile},
-                                'tenant_id': '',
+                                'project_id': '',
                                 'id': 'uuid-ha-%d' % p,
                                 'network_id': ha_network['id'],
                                 'mac_address': '00:00:00:00:00:%02x' % p,
@@ -804,7 +805,7 @@ def setup_scenario():
                              'vif_type': vif_type,
                              'vnic_type': vnic_type,
                              'profile': binding_profile},
-                 'tenant_id': '',
+                 'project_id': '',
                  'id': 'uuid-hpb-ha-%d' % p,
                  'network_id': ha_network['id'],
                  'mac_address': '00:00:00:00:01:%02x' % p,

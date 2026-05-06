@@ -52,7 +52,7 @@ class SecurityGroupTestBase(ml2_test_base.MechTestBase):
         if sg_id is None:
             sec_group = {'security_group':
                          {'name': 'sg1',
-                          'tenant_id': 't1',
+                          'project_id': 't1',
                           'description': ''}}
             grp = self.plugin.create_security_group(self.context, sec_group,
                                                     default_sg=default)
@@ -68,7 +68,7 @@ class SecurityGroupTestBase(ml2_test_base.MechTestBase):
                  'port_range_max': range_max,
                  'security_group_id': sg_id,
                  'remote_group_id': None,
-                 'tenant_id': 't1',
+                 'project_id': 't1',
                  'remote_address_group_id': None}}
         rule = self.plugin.create_security_group_rule(self.context, rule)
         return sg_id, rule

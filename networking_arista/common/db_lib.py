@@ -198,15 +198,15 @@ Query.filter_inactive_ports = filter_inactive_ports
 Query.filter_unnecessary_ports = filter_unnecessary_ports
 
 
-def get_tenants(tenant_id=None):
+def get_tenants(project_id=None):
     """Returns list of all project/tenant ids that may be relevant on CVX"""
     session = db.get_reader_session()
     project_ids = set()
     with session.begin():
         for m in [models_v2.Network, models_v2.Port, l3_models.Router]:
             q = session.query(m.project_id).filter(m.project_id != '')
-            if tenant_id is not None:
-                q = q.filter(m.project_id == tenant_id)
+            if project_id is not None:
+                q = q.filter(m.project_id == project_id)
             project_ids.update(pid[0] for pid in q.distinct())
     return [{'project_id': project_id} for project_id in project_ids]
 
@@ -448,12 +448,12 @@ def segment_bound(segment_id):
     return res
 
 
-def tenant_provisioned(tenant_id):
+def tenant_provisioned(project_id):
     """Returns true if any networks or ports exist for a tenant."""
     session = db.get_reader_session()
     with session.begin():
         res = any(
-            session.query(m).filter(m.tenant_id == tenant_id).count()
+            session.query(m).filter(m.project_id == project_id).count()
             for m in [models_v2.Network, models_v2.Port]
         )
     return res

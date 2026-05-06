@@ -14,12 +14,9 @@
 # limitations under the License.
 
 import os
-import random
+import queue
+import threading
 import time
-
-from eventlet import event
-from eventlet import greenthread
-from six.moves.queue import Empty
 
 from neutron_lib import worker
 from oslo_config import cfg
@@ -34,12 +31,12 @@ LOG = logging.getLogger(__name__)
 
 class AristaSyncWorker(worker.BaseWorker):
     def __init__(self, provision_queue):
-        super(AristaSyncWorker, self).__init__(worker_process_count=1)
+        super(AristaSyncWorker, self).__init__(worker_process_count=0)
         self._rpc = AristaRPCWrapperJSON()
         self.provision_queue = provision_queue
         self._thread = None
         self._running = False
-        self.done = event.Event()
+        self.done = threading.Event()
         self._sync_interval = cfg.CONF.ml2_arista.sync_interval
 
     def initialize(self):
@@ -91,15 +88,20 @@ class AristaSyncWorker(worker.BaseWorker):
         super(AristaSyncWorker, self).start()
         self.initialize()
         self._running = True
+        self.done.clear()
         LOG.info("Spawning Arista sync loop")
-        self._thread = greenthread.spawn(self.sync_loop)
-        self._thread.link(self._on_done)
+
+        def _run():
+            self.sync_loop()
+            self._on_done(self._thread)
+            self.done.set()
+
+        self._thread = threading.Thread(target=_run, daemon=True)
+        self._thread.start()
 
     def stop(self, graceful=True):
-        if graceful:
-            self._running = False
-        else:
-            self._thread.kill()
+        self._running = False
+        self.provision_queue.put(None)
 
     def wait(self):
         return self.done.wait()
@@ -165,10 +167,12 @@ class AristaSyncWorker(worker.BaseWorker):
     def wait_for_mech_driver_update(self, timeout):
         try:
             resource = self.provision_queue.get(timeout=timeout)
+            if resource is None:
+                return False
             LOG.info("%(pid)s Processing %(res)s", {'res': resource,
                                                     'pid': os.getpid()})
             self._resources_to_update.append(resource)
-        except Empty:
+        except queue.Empty:
             pass
         return len(self._resources_to_update) > 0
 
@@ -269,7 +273,4 @@ class AristaSyncWorker(worker.BaseWorker):
                 self._synchronizing_uuid = None
             self._in_full_sync = False
 
-            # Yield to avoid starvation
-            greenthread.sleep(random.random())
-
-        self.done.send(True)
+            time.sleep(0)
