@@ -22,7 +22,7 @@ from six.moves.urllib.parse import quote
 
 from neutron_lib.api.definitions import portbindings
 
-from networking_arista._i18n import _, _LI, _LW, _LE
+from networking_arista._i18n import _
 from networking_arista.common import constants as const
 from networking_arista.common import exceptions as arista_exc
 from networking_arista.common import utils
@@ -79,7 +79,7 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
             LOG.info(msg)
             response = requests.post(url, timeout=self.conn_timeout,
                                      verify=False, data=json.dumps(data))
-            LOG.info(_LI('EAPI response contains: %s'), response.json())
+            LOG.info('EAPI response contains: %s', response.json())
             try:
                 return response.json()['result']
             except KeyError:
@@ -137,7 +137,7 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
         except arista_exc.AristaRpcError:
             self.cli_commands['resource-pool'] = []
             LOG.warning(
-                _LW("'resource-pool' command '%s' is not available on EOS"),
+                "'resource-pool' command '%s' is not available on EOS",
                 cmd)
 
     def get_vlan_assignment_uuid(self):
@@ -157,8 +157,8 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
                   VLANs for the region
         """
         if not self.cli_commands['resource-pool']:
-            LOG.warning(_('The version of CVX you are using does not support '
-                          'arista VLAN type driver.'))
+            LOG.warning('The version of CVX you are using does not support '
+                        'arista VLAN type driver.')
         else:
             cmd = ['show openstack resource-pools region %s' % self.region]
             command_output = self._run_eos_cmds(cmd)
@@ -197,7 +197,7 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
         if commands_to_log:
             log_cmds = commands_to_log
 
-        LOG.info(_LI('Executing command on Arista EOS: %s'), log_cmds)
+        LOG.info('Executing command on Arista EOS: %s', log_cmds)
         # this returns array of return values for every command in
         # full_command list
         try:
@@ -307,8 +307,8 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
             LOG.debug("Physical network not found for %(host)s",
                       {'host': host_id})
         except Exception as exc:
-            LOG.error(_LE('command %(cmd)s failed with '
-                      '%(exc)s'), {'cmd': cmd, 'exc': exc})
+            LOG.error('command %(cmd)s failed with '
+                      '%(exc)s', {'cmd': cmd, 'exc': exc})
         return None
 
     def get_host_physnet(self, context):
@@ -334,6 +334,6 @@ class AristaRPCWrapperEapi(AristaRPCWrapperBase):
             LOG.debug("Physical network not found for %(host)s",
                       {'host': host_id})
         except Exception as exc:
-            LOG.error(_LE('command %(cmd)s failed with '
-                      '%(exc)s'), {'cmd': cmd, 'exc': exc})
+            LOG.error('command %(cmd)s failed with '
+                      '%(exc)s', {'cmd': cmd, 'exc': exc})
         return None

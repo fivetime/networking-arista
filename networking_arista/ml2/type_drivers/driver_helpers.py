@@ -24,7 +24,6 @@ from six import moves
 from neutron.objects import network as network_obj
 from neutron.objects.plugins.ml2 import vlanallocation as vlanalloc
 
-from networking_arista._i18n import _LI
 from networking_arista.common.constants import EOS_UNREACHABLE_MSG
 from networking_arista.common import exceptions as arista_exc
 
@@ -73,7 +72,7 @@ class VlanSyncService(object):
     def _sync_required(self):
         try:
             if not self._force_sync and self._region_in_sync():
-                LOG.info(_LI('VLANs are in sync!'))
+                LOG.info('VLANs are in sync!')
                 return False
         except arista_exc.AristaRpcError:
             LOG.warning(EOS_UNREACHABLE_MSG)
@@ -100,7 +99,7 @@ class VlanSyncService(object):
         self._set_vlan_assignment_uuid()
 
     def synchronize(self):
-        LOG.info(_LI('Syncing VLANs with EOS'))
+        LOG.info('Syncing VLANs with EOS')
         try:
             self._rpc.check_vlan_type_driver_commands()
             vlan_pool = self._rpc.get_vlan_allocation()
@@ -121,7 +120,7 @@ class VlanSyncService(object):
         # allocatedVlans both are empty in the vlan_pool
         if not (self._assigned_vlans['default'] and
                (cvx_available_vlans or cvx_used_vlans)):
-            LOG.info(_LI('Force sync, vlan pool is empty'))
+            LOG.info('Force sync, vlan pool is empty')
             self.force_sync()
         else:
             self._force_sync = False

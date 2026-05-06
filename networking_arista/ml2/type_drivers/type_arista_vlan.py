@@ -23,7 +23,6 @@ from neutron.plugins.ml2.drivers import type_vlan
 
 from neutron_lib.db import api as db_api
 
-from networking_arista._i18n import _LI
 from networking_arista.common import exceptions as exc
 from networking_arista.ml2.rpc.arista_eapi import AristaRPCWrapperEapi
 from networking_arista.ml2.type_drivers import driver_helpers
@@ -53,7 +52,7 @@ class AristaVlanTypeDriver(type_vlan.VlanTypeDriver):
     def initialize(self):
         self.rpc.check_vlan_type_driver_commands()
         self._synchronization_thread()
-        LOG.info(_LI("AristaVlanTypeDriver initialization complete"))
+        LOG.info("AristaVlanTypeDriver initialization complete")
 
     def _synchronization_thread(self):
         self.sync_service.do_synchronize()

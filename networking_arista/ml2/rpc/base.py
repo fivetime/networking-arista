@@ -21,7 +21,7 @@ from oslo_config import cfg
 from oslo_log import log as logging
 import six
 
-from networking_arista._i18n import _, _LW
+from networking_arista._i18n import _
 from networking_arista.common import exceptions as arista_exc
 
 LOG = logging.getLogger(__name__)
@@ -100,7 +100,7 @@ class AristaRPCWrapperBase(object):
                 self.set_cvx_available()
                 return True
         except Exception as exc:
-            LOG.warning(_LW('%s when getting CVX master'), exc)
+            LOG.warning('%s when getting CVX master', exc)
             LOG.warning("Failed to initialize connection with CVX. Please "
                         "ensure CVX is reachable and running EOS 4.18.1 "
                         "or greater.")

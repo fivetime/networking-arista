@@ -21,7 +21,7 @@ import requests
 from requests import exceptions as requests_exc
 from six.moves.urllib import parse
 
-from networking_arista._i18n import _LI, _LW, _LC
+from networking_arista._i18n import _LC, _LW
 from networking_arista.common import exceptions as arista_exc
 
 LOG = logging.getLogger(__name__)
@@ -72,7 +72,7 @@ class EAPIClient(object):
             log_data = data
 
         LOG.info(
-            _LI('EAPI request %(ip)s contains %(data)s'),
+            'EAPI request %(ip)s contains %(data)s',
             {'ip': self.host, 'data': json.dumps(log_data)}
         )
 
@@ -101,7 +101,7 @@ class EAPIClient(object):
         except Exception as e:
             with excutils.save_and_reraise_exception():
                 LOG.warning(
-                    _LW('Error during processing the EAPI request %(error)s'),
+                    'Error during processing the EAPI request %(error)s',
                     {'error': e}
                 )
         finally:
@@ -123,7 +123,7 @@ class EAPIClient(object):
             resp_data = response.json()
             return resp_data['result']
         except ValueError:
-            LOG.info(_LI('Ignoring invalid JSON response'))
+            LOG.info('Ignoring invalid JSON response')
         except KeyError:
             if 'error' in resp_data:
                 for i, d in enumerate(resp_data['error']['data'], 1):
@@ -131,14 +131,14 @@ class EAPIClient(object):
                         continue
                     if 'messages' in d:
                         LOG.info(
-                            _LI('Command %(cmd)s returned message %(msg)s'),
+                            'Command %(cmd)s returned message %(msg)s',
                             {'cmd': i, 'msg': d['messages']})
                     if 'errors' in d:
                         LOG.info(
-                            _LI('Command %(cmd)s returned error %(err)s'),
+                            'Command %(cmd)s returned error %(err)s',
                             {'cmd': i, 'err': d['errors']})
                         if ERR_CVX_NOT_LEADER in d['errors'][0]:
-                            LOG.info(_LI('%(ip)s is not the CVX leader'),
+                            LOG.info('%(ip)s is not the CVX leader',
                                      {'ip': self.host})
                             return
                 msg = resp_data['error'].get('message', '')
@@ -151,6 +151,6 @@ class EAPIClient(object):
         except Exception as e:
             with excutils.save_and_reraise_exception():
                 LOG.warning(
-                    _LW('Error during processing the EAPI response %(error)s'),
+                    'Error during processing the EAPI response %(error)s',
                     {'error': e}
                 )

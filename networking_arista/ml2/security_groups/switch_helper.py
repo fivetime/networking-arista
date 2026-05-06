@@ -21,7 +21,6 @@ from neutron_lib import constants as n_const
 from oslo_config import cfg
 from oslo_log import log as logging
 
-from networking_arista._i18n import _LI
 from networking_arista.common import api
 from networking_arista.common import constants as a_const
 from networking_arista.common import db_lib
@@ -104,13 +103,13 @@ class AristaSecurityGroupSwitchHelper(object):
         :param commands : List of commands to be executed on EOS.
         :param switch: Endpoint on the Arista switch to be configured
         """
-        LOG.info(_LI('Executing command on Arista EOS: %s'), commands)
+        LOG.info('Executing command on Arista EOS: %s', commands)
 
         try:
             # this returns array of return values for every command in
             # commands list
             ret = switch.execute(commands)
-            LOG.info(_LI('Results of execution on Arista EOS: %s'), ret)
+            LOG.info('Results of execution on Arista EOS: %s', ret)
             return ret
         except Exception:
             msg = (_('Error occurred while trying to execute '

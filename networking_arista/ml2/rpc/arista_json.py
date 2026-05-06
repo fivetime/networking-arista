@@ -22,7 +22,7 @@ import requests
 import six
 from six.moves.urllib.parse import quote
 
-from networking_arista._i18n import _, _LI, _LW
+from networking_arista._i18n import _, _LI
 from networking_arista.common import exceptions as arista_exc
 from networking_arista.ml2.rpc.base import AristaRPCWrapperBase
 
@@ -72,7 +72,7 @@ class AristaRPCWrapperJSON(AristaRPCWrapperBase):
             }
             func = func_lookup.get(method)
             if not func:
-                LOG.warning(_LW('Unrecognized HTTP method %s'), method)
+                LOG.warning('Unrecognized HTTP method %s', method)
                 return None
 
             resp = func(url, timeout=self.conn_timeout, verify=False,
@@ -101,7 +101,7 @@ class AristaRPCWrapperJSON(AristaRPCWrapperBase):
                    {'url': self._server_ip})
             LOG.warning(msg)
         except ValueError:
-            LOG.warning(_LW("Ignoring invalid JSON response: %s"), resp.text)
+            LOG.warning("Ignoring invalid JSON response: %s", resp.text)
         except Exception as error:
             msg = six.text_type(error)
             LOG.warning(msg)

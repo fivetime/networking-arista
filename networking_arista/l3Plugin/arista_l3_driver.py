@@ -25,7 +25,7 @@ from neutron_lib import context as nctx
 from oslo_config import cfg
 from oslo_log import log as logging
 
-from networking_arista._i18n import _, _LI
+from networking_arista._i18n import _
 from networking_arista.common import api
 from networking_arista.common import db_lib
 from networking_arista.common import exceptions as arista_exc
@@ -270,7 +270,7 @@ class AristaL3Driver(object):
             result = self._run_eos_cmds(cmds, host, log_exception=False,
                                         keep_alive=keep_alive,
                                         update_vrf_commands=False)
-            LOG.info(_LI('show version result %s'), result)
+            LOG.info('show version result %s', result)
         except Exception:
             # We don't know what exception we got return None
             # At this moment we don't know what command we support for vrf
@@ -289,7 +289,7 @@ class AristaL3Driver(object):
         if new_vrf_support == self._vrf_syntax_v2_supported:
             return
 
-        LOG.info(_LI('Updating VRF command supported: %s'),
+        LOG.info('Updating VRF command supported: %s',
                  'vrf instance' if new_vrf_support else 'vrf definition')
         self._vrf_syntax_v2_supported = new_vrf_support
         if self._vrf_syntax_v2_supported is False:
@@ -651,13 +651,13 @@ class AristaL3Driver(object):
 
     def _run_eos_cmds(self, commands, server, log_exception=True,
                       keep_alive=True, update_vrf_commands=True):
-        LOG.info(_LI('Executing command on Arista EOS: %s'), commands)
+        LOG.info('Executing command on Arista EOS: %s', commands)
 
         try:
             # this returns array of return values for every command in
             # full_command list
             ret = server.execute(commands, keep_alive=keep_alive)
-            LOG.info(_LI('Results of execution on Arista EOS: %s'), ret)
+            LOG.info('Results of execution on Arista EOS: %s', ret)
             return ret
         except arista_exc.AristaServicePluginInvalidCommand:
             msg = (_('VRF creation command unsupported. This request should '

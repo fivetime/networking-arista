@@ -36,7 +36,6 @@ from neutron.db import l3_agentschedulers_db
 from neutron.db import l3_gwmode_db
 from neutron.plugins.ml2.driver_context import NetworkContext  # noqa
 
-from networking_arista._i18n import _LE, _LI
 from networking_arista.l3Plugin import arista_l3_driver
 
 LOG = logging.getLogger(__name__)
@@ -124,7 +123,7 @@ class AristaL3SyncWorker(worker.BaseWorker):
         Uses idempotent properties of EOS configuration, which means
         same commands can be repeated.
         """
-        LOG.info(_LI('Syncing Neutron Router DB <-> EOS'))
+        LOG.info('Syncing Neutron Router DB <-> EOS')
         try:
             if self._use_vrf:
                 self.driver._update_vrf_commands()
@@ -144,17 +143,17 @@ class AristaL3SyncWorker(worker.BaseWorker):
                             for router in routers)
 
                 expected_vlans = set(r['seg_id'] for r in router_interfaces)
-                LOG.info(_LI('Syncing Neutron Router DB - cleanup'))
+                LOG.info('Syncing Neutron Router DB - cleanup')
                 self.do_cleanup(expected_vrfs, expected_vlans,
                                 expected_vrf_default_routes)
-            LOG.info(_LI('Syncing Neutron Router DB - creating routers'))
+            LOG.info('Syncing Neutron Router DB - creating routers')
             self.create_routers(routers)
-            LOG.info(_LI('Syncing Neutron Router DB - creating interfaces'))
+            LOG.info('Syncing Neutron Router DB - creating interfaces')
             self.create_router_interfaces(router_interfaces)
-            LOG.info(_LI('Syncing Neutron Router DB finished'))
+            LOG.info('Syncing Neutron Router DB finished')
         except Exception:
             exc_str = traceback.format_exc()
-            LOG.error(_LE("Error during synchronize processing %s"), exc_str)
+            LOG.error("Error during synchronize processing %s", exc_str)
 
     def get_vrfs(self, server):
         ret = self.driver._run_eos_cmds(['show vrf'], server)
@@ -241,16 +240,16 @@ class AristaL3SyncWorker(worker.BaseWorker):
             try:
                 self.driver.create_router(self, r)
             except Exception:
-                LOG.error(_LE("Error Adding router %(router_id)s "
-                              "on Arista HW"), {'router_id': r})
+                LOG.error("Error Adding router %(router_id)s "
+                          "on Arista HW", {'router_id': r})
 
     def create_router_interfaces(self, router_interfaces):
         for r in router_interfaces:
             try:
                 self.driver.add_router_interface(self, r)
             except Exception:
-                LOG.error(_LE("Error Adding interface %(subnet_id)s "
-                              "to router %(router_id)s on Arista HW"),
+                LOG.error("Error Adding interface %(subnet_id)s "
+                          "to router %(router_id)s on Arista HW",
                           {'subnet_id': r['subnet_id'], 'router_id': r['id']})
 
 
@@ -307,7 +306,7 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
             return new_router
         except Exception:
             with excutils.save_and_reraise_exception():
-                LOG.error(_LE("Error creating router on Arista HW router=%s "),
+                LOG.error("Error creating router on Arista HW router=%s ",
                           new_router)
                 super(AristaL3ServicePlugin, self).delete_router(
                     context,
@@ -330,7 +329,7 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
                                       original_router, new_router)
             return new_router
         except Exception:
-            LOG.error(_LE("Error updating router on Arista HW router=%s "),
+            LOG.error("Error updating router on Arista HW router=%s ",
                       new_router)
 
     @log_helpers.log_method_call
@@ -343,8 +342,8 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
         try:
             self.driver.delete_router(context, router_id, router)
         except Exception as e:
-            LOG.error(_LE("Error deleting router on Arista HW "
-                          "router %(r)s exception=%(e)s"),
+            LOG.error("Error deleting router on Arista HW "
+                      "router %(r)s exception=%(e)s",
                       {'r': router, 'e': e})
 
         super(AristaL3ServicePlugin, self).delete_router(context, router_id)
@@ -393,8 +392,8 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
             return new_router
         except Exception:
             with excutils.save_and_reraise_exception():
-                LOG.error(_LE("Error Adding subnet %(subnet)s to "
-                              "router %(router_id)s on Arista HW"),
+                LOG.error("Error Adding subnet %(subnet)s to "
+                          "router %(router_id)s on Arista HW",
                           {'subnet': subnet, 'router_id': router_id})
                 super(AristaL3ServicePlugin, self).remove_router_interface(
                     context,
@@ -429,8 +428,8 @@ class AristaL3ServicePlugin(service_base.ServicePluginBase,
             self.driver.remove_router_interface(context, router_info)
             return router_to_del
         except Exception as exc:
-            LOG.error(_LE("Error removing interface %(interface)s from "
-                          "router %(router_id)s on Arista HW"
-                          "Exception =(exc)s"),
+            LOG.error("Error removing interface %(interface)s from "
+                      "router %(router_id)s on Arista HW"
+                      "Exception =(exc)s",
                       {'interface': interface_info, 'router_id': router_id,
                        'exc': exc})
