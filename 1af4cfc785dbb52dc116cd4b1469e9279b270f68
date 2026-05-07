@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d8cb44_72a7da26",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 19710
+      },
+      "writtenOn": "2026-05-07T17:56:01Z",
+      "side": 1,
+      "message": "Missing W503?",
+      "revId": "1af4cfc785dbb52dc116cd4b1469e9279b270f68",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
