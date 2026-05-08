@@ -12,16 +12,25 @@
 # License for the specific language governing permissions and limitations
 # under the License.
 
+import warnings
+
 import gettext
 
+from oslo_service import backend as oslo_service_backend
 import pbr.version
 import six
 
 
-__version__ = pbr.version.VersionInfo(
-    'networking_arista').version_string()
+__version__ = pbr.version.VersionInfo('networking_arista').version_string()
 
 if six.PY2:
     gettext.install('networking_arista', unicode=1)
 else:
     gettext.install('networking_arista')
+
+
+try:
+    oslo_service_backend.init_backend(
+        oslo_service_backend.BackendType.THREADING)
+except oslo_service_backend.exceptions.BackendAlreadySelected:
+    warnings.warn('Falling back to  "eventlet"')
